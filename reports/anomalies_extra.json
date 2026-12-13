@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "detector_variables": [
+    "z_tmax",
+    "z_tmin",
+    "z_precip_7d",
+    "z_precip_30d",
+    "z_soil"
+  ],
+  "calidad_datos": {
+    "params": {
+      "window_months": 6,
+      "threshold_std": 5.0,
+      "duration_minimum": 6
+    },
+    "saltos": [],
+    "note": "Los saltos se calculan con ventanas mensuales y solo describen cambios persistentes."
+  },
+  "coastal_el_nino_lift": {
+    "anomaly_rate_true": 0.09223140495867768,
+    "anomaly_rate_false": 0.04150375939849624,
+    "lift": 2.2222421846927776,
+    "true_rows": 12100,
+    "false_rows": 9975,
+    "true_months": 16,
+    "false_months": 13
+  },
+  "seasonality_control": {
+    "months": "May-November",
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "may_nov_2026": {
+      "anomaly_rate": 0.17401869158878505,
+      "rows": 5350,
+      "months": 7,
+      "anomalies": 931
+    },
+    "may_nov_2024_2025": {
+      "anomaly_rate": 0.036294277929155315,
+      "rows": 9175,
+      "months": 12,
+      "anomalies": 333
+    }
+  },
+  "sensitivity": [
+    {
+      "contamination": 0.01,
+      "threshold": 0.6149447071629754,
+      "part2_anomaly_rate": 0.013670459334176148,
+      "holdout_anomaly_rate": 0.041214848143982005
+    },
+    {
+      "contamination": 0.02,
+      "threshold": 0.5835399186934103,
+      "part2_anomaly_rate": 0.02831858407079646,
+      "holdout_anomaly_rate": 0.0719910011248594
+    },
+    {
+      "contamination": 0.05,
+      "threshold": 0.540409520763425,
+      "part2_anomaly_rate": 0.0728023598820059,
+      "holdout_anomaly_rate": 0.13993250843644545
+    },
+    {
+      "contamination": 0.1,
+      "threshold": 0.506053974346295,
+      "part2_anomaly_rate": 0.14402022756005056,
+      "holdout_anomaly_rate": 0.2309111361079865
+    }
+  ],
+  "hyperparameter_selection": [
+    {
+      "n_estimators": 100,
+      "max_samples": 256,
+      "mean_spearman": 0.9699258597327682,
+      "monthly_rate_variation": 0.03690810870293777,
+      "stability": 0.9330177510298304
+    },
+    {
+      "n_estimators": 100,
+      "max_samples": 512,
+      "mean_spearman": 0.9666099182343221,
+      "monthly_rate_variation": 0.0431262064053683,
+      "stability": 0.9234837118289537
+    },
+    {
+      "n_estimators": 100,
+      "max_samples": 1024,
+      "mean_spearman": 0.9714166082359478,
+      "monthly_rate_variation": 0.04713472740965076,
+      "stability": 0.924281880826297
+    },
+    {
+      "n_estimators": 200,
+      "max_samples": 256,
+      "mean_spearman": 0.9889692347519429,
+      "monthly_rate_variation": 0.03802481983338819,
+      "stability": 0.9509444149185546
+    },
+    {
+      "n_estimators": 200,
+      "max_samples": 512,
+      "mean_spearman": 0.9854907996270341,
+      "monthly_rate_variation": 0.04261469204885151,
+      "stability": 0.9428761075781826
+    },
+    {
+      "n_estimators": 200,
+      "max_samples": 1024,
+      "mean_spearman": 0.9884086261150319,
+      "monthly_rate_variation": 0.04729879319941489,
+      "stability": 0.941109832915617
+    },
+    {
+      "n_estimators": 300,
+      "max_samples": 256,
+      "mean_spearman": 0.9919800695632668,
+      "monthly_rate_variation": 0.04029109534113785,
+      "stability": 0.951688974222129
+    },
+    {
+      "n_estimators": 300,
+      "max_samples": 512,
+      "mean_spearman": 0.9898617760330909,
+      "monthly_rate_variation": 0.043849658257770416,
+      "stability": 0.9460121177753205
+    },
+    {
+      "n_estimators": 300,
+      "max_samples": 1024,
+      "mean_spearman": 0.9926490248307209,
+      "monthly_rate_variation": 0.046339945053835416,
+      "stability": 0.9463090797768855
+    }
+  ],
+  "knn": {
+    "selection": [
+      {
+        "k": 5,
+        "threshold": 1.1263770511787856,
+        "elapsed_seconds": 0.3405379999894649
+      },
+      {
+        "k": 10,
+        "threshold": 1.3084142709064137,
+        "elapsed_seconds": 0.5384180999972159
+      },
+      {
+        "k": 20,
+        "threshold": 1.4912766960602206,
+        "elapsed_seconds": 0.5327432999911252
+      }
+    ],
+    "elapsed_seconds": 1.411699399977806,
+    "sample_size": 30000,
+    "holdout_jaccard": {
+      "isolation_zscore": 0.5191233347657929,
+      "isolation_iqr": 0.3551899907321594,
+      "isolation_knn": 0.6011080332409973
+    },
+    "equal_rate_jaccard": {
+      "count": 1600,
+      "isolation_zscore": 0.5230842455973346,
+      "isolation_iqr": 0.5180265654648957,
+      "isolation_knn": 0.6032064128256514
+    }
+  },
+  "counts": {
+    "training_rows": 223700,
+    "part1_rows": 164375,
+    "part2_rows": 59325,
+    "holdout_rows": 22225
+  }
+}
