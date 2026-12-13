@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-13T16:04:54Z",
+  "sources": {
+    "open_meteo_archive": "https://archive-api.open-meteo.com/v1/archive",
+    "open_meteo_provinces_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/era5_provincias",
+    "nasa_power_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/nasa_power",
+    "noaa_sstoi": "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices",
+    "noaa_oni": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+    "noaa_soi": "https://www.cpc.ncep.noaa.gov/data/indices/soi",
+    "noaa_meiv2": "https://psl.noaa.gov/enso/mei/data/meiv2.data"
+  },
+  "temporal_splits": {
+    "start_date": "1982-01-01",
+    "end_date": "2026-12-10",
+    "climatology_start": "1991-01-01",
+    "climatology_end": "2020-12-31",
+    "fit_start": "2000-01-01",
+    "fit_end": "2024-06-30",
+    "holdout_start": "2024-07-01",
+    "timezone": "America/Lima"
+  },
+  "imputed_values": {},
+  "datasets": {
+    "regions_metadata": {
+      "file": "regions_metadata.csv",
+      "rows": 25,
+      "columns": [
+        "region_code",
+        "ubigeo_dep",
+        "region",
+        "nombdep",
+        "capital",
+        "macroregion",
+        "lat",
+        "lon",
+        "area_km2"
+      ],
+      "date_min": null,
+      "date_max": null,
+      "null_counts": {},
+      "size_bytes": 1651,
+      "sha256": "1f4c15065b4057ce7bc3a424cf26978c5a88003b381d68d81fa2000029c17a29"
+    },
+    "provinces_metadata": {
+      "file": "provinces_metadata.csv",
+      "rows": 195,
+      "columns": [
+        "province_code",
+        "ubigeo_prov",
+        "province",
+        "region_code",
+        "region",
+        "macroregion",
+        "lat",
+        "lon"
+      ],
+      "date_min": null,
+      "date_max": null,
+      "null_counts": {},
+      "size_bytes": 12497,
+      "sha256": "9459c0856d643a1ee421532935151342c13297202dffd8b48d3306fff14d1e57"
+    },
+    "enso_indices_monthly": {
+      "file": "enso_indices_monthly.csv",
+      "rows": 539,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "nino34_sst",
+        "nino34_anom",
+        "nino34_anom_3m",
+        "oni",
+        "nino12_sst",
+        "nino12_anom",
+        "icen_approx",
+        "nino3_sst",
+        "nino3_anom",
+        "nino4_sst",
+        "nino4_anom",
+        "soi",
+        "mei_v2",
+        "enso_phase",
+        "is_el_nino_month",
+        "coastal_phase",
+        "is_coastal_el_nino"
+      ],
+      "date_min": "1982-01-01",
+      "date_max": "2026-11-01",
+      "null_counts": {
+        "oni": 1
+      },
+      "size_bytes": 64992,
+      "sha256": "6d316f36e6eceaf5b10e2d3ccd26215799ef63b7819303c13f70db1103e64c12"
+    },
+    "climate_regions_daily": {
+      "file": "climate_regions_daily.csv.gz",
+      "rows": 410375,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "dayofyear",
+        "region_code",
+        "region",
+        "tmean",
+        "tmax",
+        "tmin",
+        "temp_range",
+        "precip",
+        "precip_7d",
+        "precip_max_prov",
+        "soil_moisture",
+        "n_provinces"
+      ],
+      "date_min": "1982-01-01",
+      "date_max": "2026-12-10",
+      "null_counts": {},
+      "size_bytes": 8598740,
+      "sha256": "48e167cb5c5aa5a5e29759789ff8fda2ea77a27733e0c37689da2d2cc4e9bd0f"
+    },
+    "climate_regions_monthly": {
+      "file": "climate_regions_monthly.csv",
+      "rows": 13475,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "region_code",
+        "region",
+        "tmean",
+        "tmax",
+        "tmin",
+        "temp_range",
+        "precip_sum",
+        "precip_max_day",
+        "precip_max_prov",
+        "rainy_days",
+        "soil_moisture",
+        "days_count",
+        "nino34_anom",
+        "oni",
+        "nino12_anom",
+        "icen_approx",
+        "soi",
+        "mei_v2",
+        "enso_phase",
+        "is_el_nino_month",
+        "coastal_phase"
+      ],
+      "date_min": "1982-01-01",
+      "date_max": "2026-11-01",
+      "null_counts": {
+        "oni": 25
+      },
+      "size_bytes": 1900256,
+      "sha256": "f0d6d77db0e9bc3529c449918d9f6bc0d7e785663b3981d78b5c1936a8b4cd87"
+    },
+    "climate_provinces_monthly": {
+      "file": "climate_provinces_monthly.csv.gz",
+      "rows": 105105,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "province_code",
+        "ubigeo_prov",
+        "province",
+        "region_code",
+        "region",
+        "tmean",
+        "tmax",
+        "tmin",
+        "precip_sum",
+        "precip_max_day",
+        "rainy_days",
+        "days_count"
+      ],
+      "date_min": "1982-01-01",
+      "date_max": "2026-11-01",
+      "null_counts": {},
+      "size_bytes": 1886830,
+      "sha256": "b1f1a1be7c4fb116735c11d5bf66fd9c827d68acb81dc6637eb4bbef71ea5c99"
+    },
+    "climate_provinces_daily_recent": {
+      "file": "climate_provinces_daily_recent.csv.gz",
+      "rows": 174135,
+      "columns": [
+        "date",
+        "province_code",
+        "province",
+        "region_code",
+        "region",
+        "tmean",
+        "tmax",
+        "tmin",
+        "temp_range",
+        "precip",
+        "precip_7d"
+      ],
+      "date_min": "2024-07-01",
+      "date_max": "2026-12-10",
+      "null_counts": {},
+      "size_bytes": 2105051,
+      "sha256": "c4b699acb23b25b79748582d820506011c3685070214a35acd703d3edca00ddb"
+    },
+    "climate_regions_nasa_monthly": {
+      "file": "climate_regions_nasa_monthly.csv",
+      "rows": 13450,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "region_code",
+        "region",
+        "tmean_nasa",
+        "tmax_nasa",
+        "tmin_nasa",
+        "days_count"
+      ],
+      "date_min": "1982-01-01",
+      "date_max": "2026-10-01",
+      "null_counts": {},
+      "size_bytes": 719333,
+      "sha256": "b49948de2a5fec769f86d3361af276a91b066e20241199cd6cadf4a61466796e"
+    }
+  },
+  "geojson": {
+    "peru_departamentos.geojson": {
+      "size_bytes": 146788,
+      "sha256": "5ba73a9c54c8bd0c21a03a6f5d2c84b8313d5c627afc7e44f6b186219d743ae6"
+    },
+    "peru_provincias.geojson": {
+      "size_bytes": 825085,
+      "sha256": "3663a2b58e52a6bba9c43acabe33e7d9bb065e54551edd9aa375a411fd0c7fa1"
+    }
+  }
+}

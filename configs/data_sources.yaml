@@ -1,0 +1,49 @@
+# Configuración de fuentes y parámetros del pipeline de datos (Paso 2)
+project: nino-radar-peru
+schema_version: 1
+
+temporal:
+  start_date: "1982-01-01"
+  end_date: "2026-12-10"
+  climatology_start: "1991-01-01"
+  climatology_end: "2020-12-31"
+  fit_start: "2000-01-01"
+  fit_end: "2024-06-30"
+  holdout_start: "2024-07-01"
+  timezone: "America/Lima"
+
+open_meteo:
+  archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  request_delay_seconds: 0.5
+  max_retries: 6
+  timeout_seconds: 60
+  province_batch_size: 50
+  soil_variable: "soil_moisture_0_to_7cm_mean"
+  province_daily_variables:
+    - temperature_2m_mean
+    - temperature_2m_max
+    - temperature_2m_min
+    - precipitation_sum
+
+noaa:
+  sstoi_url: "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices"
+  oni_url: "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
+  soi_url: "https://www.cpc.ncep.noaa.gov/data/indices/soi"
+  meiv2_url: "https://psl.noaa.gov/enso/mei/data/meiv2.data"
+  el_nino_oni_threshold: 0.5
+  la_nina_oni_threshold: -0.5
+  min_consecutive_seasons: 5
+  coastal_el_nino_threshold: 0.4
+  coastal_la_nina_threshold: -1.0
+
+local_import:
+  default_lenguajes_data_dir: "/home/roger/Documents/UNAP/lenguajes/data"
+  provinces_subdir: "raw/era5_provincias"
+  nasa_power_subdir: "raw/nasa_power"
+  geojson_subdir: "geojson"
+  sqlite_db: "ninovision.db"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+

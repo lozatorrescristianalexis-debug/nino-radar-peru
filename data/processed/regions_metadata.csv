@@ -1,0 +1,26 @@
+region_code,ubigeo_dep,region,nombdep,capital,macroregion,lat,lon,area_km2
+PE-AMA,01,Amazonas,AMAZONAS,Chachapoyas,Selva,-5.07,-78.07,39306.5
+PE-ANC,02,Áncash,ANCASH,Huaraz,Sierra,-9.53,-77.53,35962.2
+PE-APU,03,Apurímac,APURIMAC,Abancay,Sierra,-14.05,-73.09,21114.2
+PE-ARE,04,Arequipa,AREQUIPA,Arequipa,Sierra,-16.4,-71.54,63255.9
+PE-AYA,05,Ayacucho,AYACUCHO,Ayacucho,Sierra,-13.16,-74.22,43503.8
+PE-CAJ,06,Cajamarca,CAJAMARCA,Cajamarca,Sierra,-6.87,-78.51,33044.7
+PE-CAL,07,Callao,CALLAO,Callao,Costa,-12.06,-77.12,141.4
+PE-CUS,08,Cusco,CUSCO,Cusco,Sierra,-13.53,-71.97,72076.1
+PE-HUV,09,Huancavelica,HUANCAVELICA,Huancavelica,Sierra,-12.79,-74.97,22065.0
+PE-HUC,10,Huánuco,HUANUCO,Huánuco,Sierra,-9.93,-76.24,37200.5
+PE-ICA,11,Ica,ICA,Ica,Costa,-14.07,-75.73,21080.8
+PE-JUN,12,Junín,JUNIN,Huancayo,Sierra,-11.16,-75.33,43997.3
+PE-LAL,13,La Libertad,LA LIBERTAD,Trujillo,Costa,-8.12,-78.44,25296.0
+PE-LAM,14,Lambayeque,LAMBAYEQUE,Chiclayo,Costa,-6.71,-79.91,14342.3
+PE-LIM,15,Lima,LIMA,Lima,Costa,-12.05,-76.93,34990.0
+PE-LOR,16,Loreto,LORETO,Iquitos,Selva,-4.88,-74.73,375116.0
+PE-MDD,17,Madre de Dios,MADRE DE DIOS,Puerto Maldonado,Selva,-11.99,-70.25,85045.9
+PE-MOQ,18,Moquegua,MOQUEGUA,Moquegua,Costa,-16.9,-70.93,15807.3
+PE-PAS,19,Pasco,PASCO,Cerro de Pasco,Sierra,-10.68,-75.99,24113.9
+PE-PIU,20,Piura,PIURA,Piura,Costa,-5.2,-80.63,36065.1
+PE-PUN,21,Puno,PUNO,Puno,Sierra,-15.84,-70.02,67962.8
+PE-SAM,22,San Martín,SAN MARTIN,Moyobamba,Selva,-6.97,-76.97,50961.3
+PE-TAC,23,Tacna,TACNA,Tacna,Costa,-17.59,-70.23,16083.1
+PE-TUM,24,Tumbes,TUMBES,Tumbes,Costa,-3.57,-80.45,4690.3
+PE-UCA,25,Ucayali,UCAYALI,Pucallpa,Selva,-9.53,-73.4,105341.8

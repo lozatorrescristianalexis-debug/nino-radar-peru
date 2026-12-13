@@ -1,0 +1,196 @@
+province_code,ubigeo_prov,province,region_code,region,macroregion,lat,lon
+PROV-0101,0101,Chachapoyas,PE-AMA,Amazonas,Selva,-6.4621,-77.7545
+PROV-0102,0102,Bagua,PE-AMA,Amazonas,Selva,-5.0853,-78.4012
+PROV-0103,0103,Bongara,PE-AMA,Amazonas,Selva,-5.6565,-77.8665
+PROV-0104,0104,Condorcanqui,PE-AMA,Amazonas,Selva,-4.2458,-78.0931
+PROV-0105,0105,Luya,PE-AMA,Amazonas,Selva,-6.3129,-78.0986
+PROV-0106,0106,Rodriguez de Mendoza,PE-AMA,Amazonas,Selva,-6.343,-77.4478
+PROV-0107,0107,Utcubamba,PE-AMA,Amazonas,Selva,-5.7388,-78.3191
+PROV-0201,0201,Huaraz,PE-ANC,Áncash,Sierra,-9.5734,-77.6709
+PROV-0202,0202,Aija,PE-ANC,Áncash,Sierra,-9.7804,-77.7183
+PROV-0203,0203,Antonio Raymondi,PE-ANC,Áncash,Sierra,-9.1314,-77.0643
+PROV-0204,0204,Asuncion,PE-ANC,Áncash,Sierra,-9.188,-77.3956
+PROV-0205,0205,Bolognesi,PE-ANC,Áncash,Sierra,-10.1173,-77.2445
+PROV-0206,0206,Carhuaz,PE-ANC,Áncash,Sierra,-9.2722,-77.552
+PROV-0207,0207,Carlos Fermin Fitzcarrald,PE-ANC,Áncash,Sierra,-9.0458,-77.2335
+PROV-0208,0208,Casma,PE-ANC,Áncash,Sierra,-9.4872,-78.1643
+PROV-0209,0209,Corongo,PE-ANC,Áncash,Sierra,-8.5706,-77.9021
+PROV-0210,0210,Huari,PE-ANC,Áncash,Sierra,-9.432,-77.0357
+PROV-0211,0211,Huarmey,PE-ANC,Áncash,Sierra,-10.137,-77.8909
+PROV-0212,0212,Huaylas,PE-ANC,Áncash,Sierra,-8.9467,-77.8334
+PROV-0213,0213,Mariscal Luzuriaga,PE-ANC,Áncash,Sierra,-8.8772,-77.367
+PROV-0214,0214,Ocros,PE-ANC,Áncash,Sierra,-10.5009,-77.4347
+PROV-0215,0215,Pallasca,PE-ANC,Áncash,Sierra,-8.3625,-77.9007
+PROV-0216,0216,Pomabamba,PE-ANC,Áncash,Sierra,-8.7229,-77.432
+PROV-0217,0217,Recuay,PE-ANC,Áncash,Sierra,-9.9573,-77.4571
+PROV-0218,0218,Santa,PE-ANC,Áncash,Sierra,-9.0125,-78.2893
+PROV-0219,0219,Sihuas,PE-ANC,Áncash,Sierra,-8.4964,-77.5822
+PROV-0220,0220,Yungay,PE-ANC,Áncash,Sierra,-9.1774,-77.7116
+PROV-0301,0301,Abancay,PE-APU,Apurímac,Sierra,-13.7468,-72.8108
+PROV-0302,0302,Andahuaylas,PE-APU,Apurímac,Sierra,-13.9798,-73.3855
+PROV-0303,0303,Antabamba,PE-APU,Apurímac,Sierra,-14.4775,-72.7718
+PROV-0304,0304,Aymaraes,PE-APU,Apurímac,Sierra,-14.4858,-73.3247
+PROV-0305,0305,Cotabambas,PE-APU,Apurímac,Sierra,-14.0376,-72.2835
+PROV-0306,0306,Chincheros,PE-APU,Apurímac,Sierra,-13.4589,-73.648
+PROV-0307,0307,Grau,PE-APU,Apurímac,Sierra,-14.0591,-72.6195
+PROV-0401,0401,Arequipa,PE-ARE,Arequipa,Sierra,-16.3664,-71.521
+PROV-0402,0402,Camana,PE-ARE,Arequipa,Sierra,-16.4752,-72.5742
+PROV-0403,0403,Caraveli,PE-ARE,Arequipa,Sierra,-15.6306,-74.0531
+PROV-0404,0404,Castilla,PE-ARE,Arequipa,Sierra,-15.5943,-72.3152
+PROV-0405,0405,Caylloma,PE-ARE,Arequipa,Sierra,-15.8238,-71.6934
+PROV-0406,0406,Condesuyos,PE-ARE,Arequipa,Sierra,-15.5,-72.5703
+PROV-0407,0407,Islay,PE-ARE,Arequipa,Sierra,-16.8768,-71.747
+PROV-0408,0408,La Union,PE-ARE,Arequipa,Sierra,-15.0197,-72.8357
+PROV-0501,0501,Huamanga,PE-AYA,Ayacucho,Sierra,-13.2771,-74.2387
+PROV-0502,0502,Cangallo,PE-AYA,Ayacucho,Sierra,-13.4992,-74.4754
+PROV-0503,0503,Huanca Sancos,PE-AYA,Ayacucho,Sierra,-13.9346,-74.4528
+PROV-0504,0504,Huanta,PE-AYA,Ayacucho,Sierra,-12.5929,-74.225
+PROV-0505,0505,La Mar,PE-AYA,Ayacucho,Sierra,-13.0503,-73.6889
+PROV-0506,0506,Lucanas,PE-AYA,Ayacucho,Sierra,-14.8493,-74.1647
+PROV-0507,0507,Parinacochas,PE-AYA,Ayacucho,Sierra,-15.053,-73.6133
+PROV-0508,0508,Paucar del Sara Sara,PE-AYA,Ayacucho,Sierra,-15.1028,-73.3373
+PROV-0509,0509,Sucre,PE-AYA,Ayacucho,Sierra,-14.0832,-73.7479
+PROV-0510,0510,Victor Fafardo,PE-AYA,Ayacucho,Sierra,-13.9579,-73.9987
+PROV-0511,0511,Vilcas Huaman,PE-AYA,Ayacucho,Sierra,-13.667,-73.8861
+PROV-0601,0601,Cajamarca,PE-CAJ,Cajamarca,Sierra,-7.1784,-78.4712
+PROV-0602,0602,Cajabamba,PE-CAJ,Cajamarca,Sierra,-7.5419,-78.0799
+PROV-0603,0603,Celendin,PE-CAJ,Cajamarca,Sierra,-6.7795,-78.2212
+PROV-0604,0604,Chota,PE-CAJ,Cajamarca,Sierra,-6.4119,-78.8684
+PROV-0605,0605,Contumaza,PE-CAJ,Cajamarca,Sierra,-7.3951,-78.9835
+PROV-0606,0606,Cutervo,PE-CAJ,Cajamarca,Sierra,-6.1721,-78.8907
+PROV-0607,0607,Hualgayoc,PE-CAJ,Cajamarca,Sierra,-6.7144,-78.5727
+PROV-0608,0608,Jaen,PE-CAJ,Cajamarca,Sierra,-5.7257,-78.9935
+PROV-0609,0609,San Ignacio,PE-CAJ,Cajamarca,Sierra,-5.0873,-78.9752
+PROV-0610,0610,San Marcos,PE-CAJ,Cajamarca,Sierra,-7.2904,-78.0774
+PROV-0611,0611,San Miguel,PE-CAJ,Cajamarca,Sierra,-6.9633,-78.9725
+PROV-0612,0612,San Pablo,PE-CAJ,Cajamarca,Sierra,-7.0422,-78.7419
+PROV-0613,0613,Santa Cruz,PE-CAJ,Cajamarca,Sierra,-6.7016,-78.9868
+PROV-0701,0701,Callao,PE-CAL,Callao,Costa,-11.9561,-77.1309
+PROV-0801,0801,Cusco,PE-CUS,Cusco,Sierra,-13.5471,-71.9813
+PROV-0802,0802,Acomayo,PE-CUS,Cusco,Sierra,-13.9943,-71.6011
+PROV-0803,0803,Anta,PE-CUS,Cusco,Sierra,-13.501,-72.3574
+PROV-0804,0804,Calca,PE-CUS,Cusco,Sierra,-13.0374,-72.0298
+PROV-0805,0805,Canas,PE-CUS,Cusco,Sierra,-14.3686,-71.3221
+PROV-0806,0806,Canchis,PE-CUS,Cusco,Sierra,-14.1998,-71.1986
+PROV-0807,0807,Chumbivilcas,PE-CUS,Cusco,Sierra,-14.3624,-71.8341
+PROV-0808,0808,Espinar,PE-CUS,Cusco,Sierra,-14.8591,-71.417
+PROV-0809,0809,La Convencion,PE-CUS,Cusco,Sierra,-12.3134,-72.929
+PROV-0810,0810,Paruro,PE-CUS,Cusco,Sierra,-13.9092,-71.944
+PROV-0811,0811,Paucartambo,PE-CUS,Cusco,Sierra,-13.171,-71.495
+PROV-0812,0812,Quispicanchi,PE-CUS,Cusco,Sierra,-13.5364,-71.1137
+PROV-0813,0813,Urubamba,PE-CUS,Cusco,Sierra,-13.27,-72.2734
+PROV-0901,0901,Huancavelica,PE-HUV,Huancavelica,Sierra,-12.7618,-75.1005
+PROV-0902,0902,Acobamba,PE-HUV,Huancavelica,Sierra,-12.7867,-74.5549
+PROV-0903,0903,Angaraes,PE-HUV,Huancavelica,Sierra,-13.0574,-74.5846
+PROV-0904,0904,Castrovirreyna,PE-HUV,Huancavelica,Sierra,-13.149,-75.4092
+PROV-0905,0905,Churcampa,PE-HUV,Huancavelica,Sierra,-12.6138,-74.4804
+PROV-0906,0906,Huaytara,PE-HUV,Huancavelica,Sierra,-13.6325,-75.0855
+PROV-0907,0907,Tayacaja,PE-HUV,Huancavelica,Sierra,-12.2529,-74.7337
+PROV-1001,1001,Huanuco,PE-HUC,Huánuco,Sierra,-9.7833,-76.1786
+PROV-1002,1002,Ambo,PE-HUC,Huánuco,Sierra,-10.2296,-76.263
+PROV-1003,1003,Dos de Mayo,PE-HUC,Huánuco,Sierra,-9.6861,-76.5749
+PROV-1004,1004,Huacaybamba,PE-HUC,Huánuco,Sierra,-9.0224,-76.7157
+PROV-1005,1005,Huamalies,PE-HUC,Huánuco,Sierra,-9.3958,-76.5735
+PROV-1006,1006,Leoncio Prado,PE-HUC,Huánuco,Sierra,-9.0407,-76.0385
+PROV-1007,1007,Marañon,PE-HUC,Huánuco,Sierra,-8.7107,-76.7533
+PROV-1008,1008,Pachitea,PE-HUC,Huánuco,Sierra,-10.043,-75.8687
+PROV-1009,1009,Puerto Inca,PE-HUC,Huánuco,Sierra,-9.3221,-75.1286
+PROV-1010,1010,Lauricocha,PE-HUC,Huánuco,Sierra,-10.1881,-76.6832
+PROV-1011,1011,Yarowilca,PE-HUC,Huánuco,Sierra,-9.8121,-76.6033
+PROV-1101,1101,Ica,PE-ICA,Ica,Costa,-14.3132,-75.6452
+PROV-1102,1102,Chincha,PE-ICA,Ica,Costa,-13.2774,-75.8944
+PROV-1103,1103,Nazca,PE-ICA,Ica,Costa,-14.9566,-75.0949
+PROV-1104,1104,Palpa,PE-ICA,Ica,Costa,-14.3769,-75.1867
+PROV-1105,1105,Pisco,PE-ICA,Ica,Costa,-13.8826,-75.9449
+PROV-1201,1201,Huancayo,PE-JUN,Junín,Sierra,-12.1246,-75.0467
+PROV-1202,1202,Concepcion,PE-JUN,Junín,Sierra,-11.8126,-75.2066
+PROV-1203,1203,Chanchamayo,PE-JUN,Junín,Sierra,-11.0035,-75.1403
+PROV-1204,1204,Jauja,PE-JUN,Junín,Sierra,-11.6835,-75.5249
+PROV-1205,1205,Junin,PE-JUN,Junín,Sierra,-11.0261,-75.8787
+PROV-1206,1206,Satipo,PE-JUN,Junín,Sierra,-11.5466,-74.1842
+PROV-1207,1207,Tarma,PE-JUN,Junín,Sierra,-11.1491,-75.705
+PROV-1208,1208,Yauli,PE-JUN,Junín,Sierra,-11.4102,-76.1175
+PROV-1209,1209,Chupaca,PE-JUN,Junín,Sierra,-12.2004,-75.4432
+PROV-1301,1301,Trujillo,PE-LAL,La Libertad,Costa,-8.0766,-78.8988
+PROV-1302,1302,Ascope,PE-LAL,La Libertad,Costa,-7.6975,-79.1281
+PROV-1303,1303,Bolivar,PE-LAL,La Libertad,Costa,-7.324,-77.7373
+PROV-1304,1304,Chepen,PE-LAL,La Libertad,Costa,-7.1477,-79.451
+PROV-1305,1305,Julcan,PE-LAL,La Libertad,Costa,-8.1673,-78.479
+PROV-1306,1306,Otuzco,PE-LAL,La Libertad,Costa,-7.8548,-78.5813
+PROV-1307,1307,Pacasmayo,PE-LAL,La Libertad,Costa,-7.4208,-79.3998
+PROV-1308,1308,Pataz,PE-LAL,La Libertad,Costa,-8.0764,-77.3376
+PROV-1309,1309,Sanchez Carrion,PE-LAL,La Libertad,Costa,-7.7738,-77.9516
+PROV-1310,1310,Santiago de Chuco,PE-LAL,La Libertad,Costa,-8.2326,-78.0804
+PROV-1311,1311,Gran Chimu,PE-LAL,La Libertad,Costa,-7.5883,-78.639
+PROV-1312,1312,Viru,PE-LAL,La Libertad,Costa,-8.5266,-78.599
+PROV-1401,1401,Chiclayo,PE-LAM,Lambayeque,Costa,-6.7967,-79.5135
+PROV-1402,1402,Ferreñafe,PE-LAM,Lambayeque,Costa,-6.3404,-79.5052
+PROV-1403,1403,Lambayeque,PE-LAM,Lambayeque,Costa,-6.1451,-79.9209
+PROV-1501,1501,Lima,PE-LIM,Lima,Costa,-12.0313,-76.9013
+PROV-1502,1502,Barranca,PE-LIM,Lima,Costa,-10.6351,-77.6364
+PROV-1503,1503,Cajatambo,PE-LIM,Lima,Costa,-10.4964,-77.0544
+PROV-1504,1504,Canta,PE-LIM,Lima,Costa,-11.5421,-76.6913
+PROV-1505,1505,Cañete,PE-LIM,Lima,Costa,-12.7485,-76.3621
+PROV-1506,1506,Huaral,PE-LIM,Lima,Costa,-11.3271,-76.9173
+PROV-1507,1507,Huarochiri,PE-LIM,Lima,Costa,-11.9559,-76.4714
+PROV-1508,1508,Huaura,PE-LIM,Lima,Costa,-11.009,-77.1606
+PROV-1509,1509,Oyon,PE-LIM,Lima,Costa,-10.7295,-76.89
+PROV-1510,1510,Yauyos,PE-LIM,Lima,Costa,-12.5516,-75.9244
+PROV-1601,1601,Maynas,PE-LOR,Loreto,Selva,-2.4273,-73.0258
+PROV-1602,1602,Alto Amazonas,PE-LOR,Loreto,Selva,-5.0106,-76.1434
+PROV-1603,1603,Loreto,PE-LOR,Loreto,Selva,-3.8843,-75.021
+PROV-1604,1604,Mariscal Ramon Castilla,PE-LOR,Loreto,Selva,-3.9901,-71.6109
+PROV-1605,1605,Requena,PE-LOR,Loreto,Selva,-6.0062,-74.1662
+PROV-1606,1606,Ucayali,PE-LOR,Loreto,Selva,-7.3216,-75.358
+PROV-1607,1607,Datem del Marañon,PE-LOR,Loreto,Selva,-4.2996,-76.8362
+PROV-1701,1701,Tambopata,PE-MDD,Madre de Dios,Selva,-12.037,-70.5161
+PROV-1702,1702,Manu,PE-MDD,Madre de Dios,Selva,-12.2808,-71.2973
+PROV-1703,1703,Tahuamanu,PE-MDD,Madre de Dios,Selva,-11.0055,-70.6056
+PROV-1801,1801,Mariscal Nieto,PE-MOQ,Moquegua,Costa,-16.9391,-70.6027
+PROV-1802,1802,General Sanchez Cerro,PE-MOQ,Moquegua,Costa,-16.4312,-70.8833
+PROV-1803,1803,Ilo,PE-MOQ,Moquegua,Costa,-17.5389,-71.2046
+PROV-1901,1901,Pasco,PE-PAS,Pasco,Sierra,-10.8277,-76.0533
+PROV-1902,1902,Daniel Alcides Carrion,PE-PAS,Pasco,Sierra,-10.5134,-76.4839
+PROV-1903,1903,Oxapampa,PE-PAS,Pasco,Sierra,-10.3772,-75.1708
+PROV-2001,2001,Piura,PE-PIU,Piura,Costa,-5.167,-80.3831
+PROV-2002,2002,Ayabaca,PE-PIU,Piura,Costa,-4.7064,-79.8466
+PROV-2003,2003,Huancabamba,PE-PIU,Piura,Costa,-5.3994,-79.5186
+PROV-2004,2004,Morropon,PE-PIU,Piura,Costa,-5.2796,-79.9673
+PROV-2005,2005,Paita,PE-PIU,Piura,Costa,-5.0921,-81.0223
+PROV-2006,2006,Sullana,PE-PIU,Piura,Costa,-4.6457,-80.6109
+PROV-2007,2007,Talara,PE-PIU,Piura,Costa,-4.4534,-81.0769
+PROV-2008,2008,Sechura,PE-PIU,Piura,Costa,-5.8,-80.6449
+PROV-2101,2101,Puno,PE-PUN,Puno,Sierra,-16.04,-70.0714
+PROV-2102,2102,Azangaro,PE-PUN,Puno,Sierra,-14.7699,-70.149
+PROV-2103,2103,Carabaya,PE-PUN,Puno,Sierra,-14.0211,-70.1976
+PROV-2104,2104,Chucuito,PE-PUN,Puno,Sierra,-16.6438,-69.3662
+PROV-2105,2105,El Collao,PE-PUN,Puno,Sierra,-16.4612,-69.7633
+PROV-2106,2106,Huancane,PE-PUN,Puno,Sierra,-15.2017,-69.6976
+PROV-2107,2107,Lampa,PE-PUN,Puno,Sierra,-15.2589,-70.4998
+PROV-2108,2108,Melgar,PE-PUN,Puno,Sierra,-14.5883,-70.6513
+PROV-2109,2109,Moho,PE-PUN,Puno,Sierra,-15.3389,-69.4298
+PROV-2110,2110,San Antonio de Putina,PE-PUN,Puno,Sierra,-14.6938,-69.708
+PROV-2111,2111,San Roman,PE-PUN,Puno,Sierra,-15.6789,-70.3449
+PROV-2112,2112,Sandia,PE-PUN,Puno,Sierra,-13.9291,-69.3398
+PROV-2113,2113,Yunguyo,PE-PUN,Puno,Sierra,-16.3003,-69.0956
+PROV-2201,2201,Moyobamba,PE-SAM,San Martín,Selva,-5.8874,-77.2261
+PROV-2202,2202,Bellavista,PE-SAM,San Martín,Selva,-7.5789,-76.3013
+PROV-2203,2203,El Dorado,PE-SAM,San Martín,Selva,-6.5489,-76.7384
+PROV-2204,2204,Huallaga,PE-SAM,San Martín,Selva,-6.7508,-76.947
+PROV-2205,2205,Lamas,PE-SAM,San Martín,Selva,-6.3197,-76.3998
+PROV-2206,2206,Mariscal Caceres,PE-SAM,San Martín,Selva,-7.2519,-77.1672
+PROV-2207,2207,Picota,PE-SAM,San Martín,Selva,-6.9188,-76.2688
+PROV-2208,2208,Rioja,PE-SAM,San Martín,Selva,-5.8442,-77.4527
+PROV-2209,2209,San Martin,PE-SAM,San Martín,Selva,-6.4535,-75.9661
+PROV-2210,2210,Tocache,PE-SAM,San Martín,Selva,-8.235,-76.6293
+PROV-2301,2301,Tacna,PE-TAC,Tacna,Costa,-17.8336,-70.1668
+PROV-2302,2302,Candarave,PE-TAC,Tacna,Costa,-17.1061,-70.301
+PROV-2303,2303,Jorge Basadre,PE-TAC,Tacna,Costa,-17.5929,-70.7383
+PROV-2304,2304,Tarata,PE-TAC,Tacna,Costa,-17.408,-69.9344
+PROV-2401,2401,Tumbes,PE-TUM,Tumbes,Costa,-3.8687,-80.4323
+PROV-2402,2402,Contralmirante Villar,PE-TUM,Tumbes,Costa,-3.9444,-80.755
+PROV-2403,2403,Zarumilla,PE-TUM,Tumbes,Costa,-3.6828,-80.2413
+PROV-2501,2501,Coronel Portillo,PE-UCA,Ucayali,Selva,-8.6691,-74.1644
+PROV-2502,2502,Atalaya,PE-UCA,Ucayali,Selva,-10.4481,-73.2882
+PROV-2503,2503,Padre Abad,PE-UCA,Ucayali,Selva,-8.7882,-75.4164
+PROV-2504,2504,Purus,PE-UCA,Ucayali,Selva,-10.2443,-71.4722
