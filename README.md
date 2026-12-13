@@ -44,3 +44,36 @@ python -m nino_radar.data.pipeline
 pytest -v
 ruff check src tests
 ```
+
+## API REST e Interfaz Web (en inglés + selector ES/EN)
+
+Arranque local:
+
+```bash
+uvicorn nino_radar.api.app:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Abrir `http://localhost:8000` para ver el dashboard interactivo (en inglés por defecto, con botón `EN / ES`).
+
+### Endpoints (`GET`)
+
+| Ruta | Descripción |
+|---|---|
+| `/` | Interfaz web interactiva (`web/index.html`) |
+| `/health` | Health check para Render / Docker (`200 OK`) |
+| `/api/status` | Disponibilidad de artefactos, cobertura temporal, estado `stub` / `demo_mode` y resumen de drift |
+| `/api/clusters` | Regímenes climáticos y PCA 2D (`reports/clusters.json`; devuelve `503` si falta) |
+| `/api/anomalies` | Anomalías Isolation Forest, baselines, ENSO lift y drift (`reports/anomalies.json`; filtro opcional `?region=Piura`) |
+| `/api/anomalies/extra` | Métricas adicionales de sensibilidad, lift costero y control de calidad |
+| `/api/drift` | Serie mensual de drift y PSI (`reports/drift_timeline.json`) |
+| `/api/enso` | Último valor de Niño 3.4, fase ENSO, ONI, Niño 1+2, SOI, MEI.v2 y serie histórica (`?start_year=2000`) |
+| `/api/regions` | Catálogo de 25 regiones enriquecido con cluster y anomalía reciente |
+| `/api/regions/{region_code}/series` | Serie climática mensual o diaria de una región (`?freq=monthly\|daily&start_date=2018-01-01`) |
+| `/api/provinces` | Resumen reciente de las 195 provincias (`?region_code=PE-PUN&window_days=30`) |
+| `/api/geojson/departamentos` | Polígonos oficiales de las 25 regiones |
+| `/api/geojson/provincias` | Polígonos oficiales de las 195 provincias |
+
+## Integración Continua (`.github/workflows/ci.yml`)
+
+- Ejecuta **Ruff**, **pytest** completo (datos, modelos, API y contratos) y **Docker build** (cuando `Dockerfile` existe).
+- En `main`, exige `REQUIRE_REAL=1` en `tests/test_contracts.py` para bloquear reportes `stub: true`.
