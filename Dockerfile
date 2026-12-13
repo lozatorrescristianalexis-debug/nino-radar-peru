@@ -11,6 +11,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY models ./models
 COPY reports ./reports
+COPY data ./data
 COPY web ./web
 COPY configs ./configs
 
