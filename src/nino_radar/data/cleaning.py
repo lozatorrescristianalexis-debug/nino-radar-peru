@@ -226,13 +226,16 @@ def _load_soil_moisture_table(
     raw_regions_dir: Path,
     regions: list[dict[str, Any]],
     expected_dates: pd.DatetimeIndex,
+    soil_model: str = "era5_seamless",
 ) -> tuple[pd.DataFrame, dict[str, int]]:
     """Carga y valida la serie diaria soil_moisture_0_to_7cm_mean de las 25 regiones."""
     frames: list[pd.DataFrame] = []
     imputed: dict[str, int] = {}
     for reg in regions:
         code = reg["region_code"]
-        matches = sorted(raw_regions_dir.glob(f"{code}_*.json"))
+        matches = sorted(raw_regions_dir.glob(f"{code}_{soil_model}_*.json"))
+        if not matches:
+            matches = sorted(raw_regions_dir.glob(f"{code}_*.json"))
         if not matches:
             raise FileNotFoundError(f"Falta archivo soil_moisture para {code} en {raw_regions_dir}")
         payload = json.loads(matches[-1].read_text(encoding="utf-8"))
@@ -410,7 +413,10 @@ def process_provinces_and_regions_daily(
         )
 
     # Construir tabla diaria de las 25 regiones + unir soil_moisture_0_to_7cm_mean
-    soil_df, soil_imputed = _load_soil_moisture_table(raw_regions_dir, regions, expected_dates)
+    soil_model = cfg.get("open_meteo", {}).get("soil_model", "era5_seamless")
+    soil_df, soil_imputed = _load_soil_moisture_table(
+        raw_regions_dir, regions, expected_dates, soil_model=soil_model
+    )
     imputed_counts.update(soil_imputed)
 
     region_frames: list[pd.DataFrame] = []

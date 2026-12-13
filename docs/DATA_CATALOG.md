@@ -8,8 +8,8 @@ Este documento describe todos los datasets limpios disponibles en `data/processe
 
 El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/data/pipeline.py)) combina cuatro fuentes complementarias:
 
-1. **Open-Meteo ERA5 — 195 provincias del Perú (`1982-01-01` a `2026-12-10`)**: series diarias de temperatura y precipitación importadas desde el proyecto base (`lenguajes`) y actualizadas en lote hasta `2026-12-10`. Las 25 series regionales se construyen como **agregación espacial de todas las provincias de cada departamento**, evitando el sesgo de tomar un único punto en la capital.
-2. **Open-Meteo ERA5 — Humedad del suelo (`soil_moisture_0_to_7cm_mean`, `1982-01-01` a `2026-12-10`)**: descargada para las 25 regiones; cubre directamente la variable `soil` del esquema de anomalías.
+1. **Open-Meteo ERA5 (`models=era5`) — 195 provincias del Perú (`1982-01-01` a `2026-12-06`)**: series diarias de temperatura y precipitación importadas desde el proyecto base (`lenguajes`), 100% reanálisis congelado sin mezclar streams operacionales. Las 25 series regionales se construyen como **agregación espacial de todas las provincias de cada departamento**, evitando el sesgo de tomar un único punto en la capital.
+2. **Open-Meteo ERA5-Land / Seamless (`models=era5_seamless`) — Humedad del suelo (`soil_moisture_0_to_7cm_mean`, `1982-01-01` a `2026-12-06`)**: descargada para las 25 regiones fijando explícitamente `era5_seamless` (`ERA5-Land` 9 km en tierra + respaldo `ERA5` en costa, **sin** `ecmwf_ifs`), garantizando homogeneidad temporal sin el salto de ECMWF IFS Cycle 49r1 del `2024-11-12` (validado automáticamente en `tests/test_data.py::test_temporal_homogeneity_no_model_breaks`).
 3. **NOAA CPC & NOAA PSL (`1982-01` a `2026-11`)**: índices oceánicos y atmosféricos oficiales (**Niño 3.4**, **Niño 1+2**, Niño 3, Niño 4, **ONI**, **SOI** y **MEI.v2**).
 4. **NASA POWER / MERRA-2 (`1982-01` a `2026-10`)**: temperatura mensual independiente para validación cruzada de los datos ERA5 (correlación $r > 0.85$).
 
@@ -19,10 +19,10 @@ El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/
 
 | Archivo | Granularidad | Rango temporal | Filas | Tamaño | Nulos |
 |---|---|---|---:|---:|---|
-| `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-10` | 410,375 | 8.3 MB | 0 |
-| `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | 1.9 MB | solo `oni` en `2026-11` |
+| `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-06` | 410,275 | 8.2 MB | 0 |
+| `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | 1.8 MB | solo `oni` en `2026-11` |
 | `climate_provinces_monthly.csv.gz` | **195 provincias** (mensual) | `1982-01` – `2026-11` | 105,105 | 1.8 MB | 0 |
-| `climate_provinces_daily_recent.csv.gz` | **195 provincias** (diario holdout) | `2024-07-01` – `2026-12-10` | 174,135 | 2.1 MB | 0 |
+| `climate_provinces_daily_recent.csv.gz` | **195 provincias** (diario holdout) | `2024-07-01` – `2026-12-06` | 173,355 | 2.0 MB | 0 |
 | `enso_indices_monthly.csv` | Índices ENSO (mensual) | `1982-01` – `2026-11` | 539 | 64 KB | solo `oni` en `2026-11` |
 | `climate_regions_nasa_monthly.csv` | 25 regiones (NASA POWER) | `1982-01` – `2026-10` | 13,450 | 703 KB | 0 |
 | `regions_metadata.csv` | Catálogo de regiones | — | 25 | 1.7 KB | 0 |
@@ -33,10 +33,10 @@ El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/
 
 ### Ventanas temporales estándar (`configs/data_sources.yaml`)
 
-- **Histórico completo**: `1982-01-01` a `2026-12-10` (incluye los super El Niño 1982–83, 1997–98, Costero 2017, 2023–24 y 2026).
+- **Histórico completo**: `1982-01-01` a `2026-12-06` (incluye los super El Niño 1982–83, 1997–98, Costero 2017, 2023–24 y 2026).
 - **Climatología de referencia (OMM)**: `1991-01-01` a `2020-12-31`.
 - **Entrenamiento (fit)**: `2000-01-01` a `2024-06-30`.
-- **Evaluación / holdout**: `2024-07-01` a `2026-12-10`.
+- **Evaluación / holdout**: `2024-07-01` a `2026-12-06`.
 
 ---
 
@@ -46,7 +46,7 @@ El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/
 
 | Columna | Tipo | Unidad | Descripción |
 |---|---|---|---|
-| `date` | date | `YYYY-MM-DD` | Fecha calendario continua (`1982-01-01`..`2026-12-10`) |
+| `date` | date | `YYYY-MM-DD` | Fecha calendario continua (`1982-01-01`..`2026-12-06`) |
 | `year`, `month`, `dayofyear` | int | — | Año, mes (`1..12`) y día del año (`1..366`) para climatología |
 | `region_code` | str | ISO-3166-2 | Código regional (`PE-AMA`..`PE-UCA`) |
 | `region` | str | — | Nombre oficial (`Piura`, `Puno`, `Áncash`, etc.) |
@@ -93,7 +93,7 @@ Solo incluye meses completos (`days_count >= 28`, hasta `2026-11`) para evitar s
 
 ### 2.4 `climate_provinces_daily_recent.csv.gz` (**195 provincias**, diario holdout)
 
-Cubre del `2024-07-01` al `2026-12-10` con `precip_7d` calculada antes del corte para que el primer día del holdout tenga ventana completa:
+Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte para que el primer día del holdout tenga ventana completa:
 
 - Columnas: `date`, `province_code`, `province`, `region_code`, `region`, `tmean`, `tmax`, `tmin`, `temp_range`, `precip`, `precip_7d`.
 
@@ -138,10 +138,10 @@ Cubre del `2024-07-01` al `2026-12-10` con `precip_7d` calculada antes del corte
 
 ### Para B — Isolation Forest, Anomalías, ENSO Lift y Drift
 
-1. **Detección de anomalías diarias (regiones)**: usar `load_regions_daily(start_date="2000-01-01")`, estandarizar contra la climatología de A (`z_precip_7d`, `z_tmax`, `z_soil_moisture`, y opcionalmente `z_precip_max_prov` y `z_temp_range`), entrenar Isolation Forest en `2000-01-01`..`2024-06-30` y evaluar en `2024-07-01`..`2026-12-10`.
+1. **Detección de anomalías diarias (regiones)**: usar `load_regions_daily(start_date="2000-01-01")`, estandarizar contra la climatología de A (`z_precip_7d`, `z_tmax`, `z_soil_moisture`, y opcionalmente `z_precip_max_prov` y `z_temp_range`), entrenar Isolation Forest en `2000-01-01`..`2024-06-30` y evaluar en `2024-07-01`..`2026-12-06`.
 2. **Detección de picos localizados**: la columna `precip_max_prov` en `climate_regions_daily` permite detectar lluvias extremas concentradas en 1 o 2 provincias que se diluirían al promediar todo el departamento.
 3. **ENSO Lift doble (Global vs Costero)**: cruzar las anomalías con `load_enso_indices()` usando tanto `is_el_nino_month` (ONI / Niño 3.4) como `is_coastal_el_nino` (Niño 1+2 / `icen_approx`). En el Perú, eventos como **2017** y **2026** muestran un contraste enorme entre el Pacífico Central y la costa norte.
-4. **Drill-down de alertas en 195 provincias**: usar `load_provinces_daily_recent()` (`2024-07-01`..`2026-12-10`) junto con climatologías mensuales de `load_provinces_monthly()` para identificar **qué provincias exactas** dispararon la alerta regional en los últimos 30 días de drift.
+4. **Drill-down de alertas en 195 provincias**: usar `load_provinces_daily_recent()` (`2024-07-01`..`2026-12-06`) junto con climatologías mensuales de `load_provinces_monthly()` para identificar **qué provincias exactas** dispararon la alerta regional en los últimos 30 días de drift.
 5. **Validación de calidad**: `load_nasa_power_monthly()` sirve como control independiente para demostrar que las anomalías térmicas detectadas en ERA5 no son artefactos de una sola fuente.
 
 ### Para C — API, Interfaz Web y CI
@@ -174,9 +174,10 @@ daily = load_regions_daily(start_date="2000-01-01")
 # 195 provincias mensuales para clustering / PCA de alta resolución
 prov_monthly = load_provinces_monthly()
 
-# 195 provincias diarias en ventana holdout (2024-07-01..2026-12-10)
+# 195 provincias diarias en ventana holdout (2024-07-01..2026-12-06)
 prov_recent = load_provinces_daily_recent()
 
 # Índices ENSO (Niño 3.4, Niño 1+2, ONI, SOI, MEI.v2)
 enso = load_enso_indices()
 ```
+

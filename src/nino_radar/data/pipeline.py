@@ -156,6 +156,8 @@ def run_pipeline(
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sources": {
             "open_meteo_archive": cfg["open_meteo"]["archive_url"],
+            "open_meteo_soil_model": cfg["open_meteo"].get("soil_model", "era5_seamless"),
+            "open_meteo_province_model": cfg["open_meteo"].get("province_model", "era5"),
             "open_meteo_provinces_local": str(
                 lenguajes_dir / cfg["local_import"]["provinces_subdir"]
             ),

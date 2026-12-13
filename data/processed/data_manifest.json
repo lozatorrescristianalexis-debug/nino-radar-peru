@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:04:54Z",
+  "generated_at": "2026-12-13T19:44:45Z",
   "sources": {
     "open_meteo_archive": "https://archive-api.open-meteo.com/v1/archive",
+    "open_meteo_soil_model": "era5_seamless",
+    "open_meteo_province_model": "era5",
     "open_meteo_provinces_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/era5_provincias",
     "nasa_power_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/nasa_power",
     "noaa_sstoi": "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices",
@@ -12,7 +14,7 @@
   },
   "temporal_splits": {
     "start_date": "1982-01-01",
-    "end_date": "2026-12-10",
+    "end_date": "2026-12-06",
     "climatology_start": "1991-01-01",
     "climatology_end": "2020-12-31",
     "fit_start": "2000-01-01",
@@ -96,7 +98,7 @@
     },
     "climate_regions_daily": {
       "file": "climate_regions_daily.csv.gz",
-      "rows": 410375,
+      "rows": 410275,
       "columns": [
         "date",
         "year",
@@ -115,10 +117,10 @@
         "n_provinces"
       ],
       "date_min": "1982-01-01",
-      "date_max": "2026-12-10",
+      "date_max": "2026-12-06",
       "null_counts": {},
-      "size_bytes": 8598740,
-      "sha256": "48e167cb5c5aa5a5e29759789ff8fda2ea77a27733e0c37689da2d2cc4e9bd0f"
+      "size_bytes": 8589153,
+      "sha256": "a41a1c7f135789f880c33fbc3e6230e4c2e6bac605d90cf0aaa265108c90f66d"
     },
     "climate_regions_monthly": {
       "file": "climate_regions_monthly.csv",
@@ -154,8 +156,8 @@
       "null_counts": {
         "oni": 25
       },
-      "size_bytes": 1900256,
-      "sha256": "f0d6d77db0e9bc3529c449918d9f6bc0d7e785663b3981d78b5c1936a8b4cd87"
+      "size_bytes": 1900264,
+      "sha256": "d5479940d5610ee86dd94ef37c078fdcbb1b9e33a260413844d4e40747ac0bf1"
     },
     "climate_provinces_monthly": {
       "file": "climate_provinces_monthly.csv.gz",
@@ -181,11 +183,11 @@
       "date_max": "2026-11-01",
       "null_counts": {},
       "size_bytes": 1886830,
-      "sha256": "b1f1a1be7c4fb116735c11d5bf66fd9c827d68acb81dc6637eb4bbef71ea5c99"
+      "sha256": "7e44f23e7b57269065a942cd0b21e8ba7a1bbb0563ca7a79be78bdd863c34509"
     },
     "climate_provinces_daily_recent": {
       "file": "climate_provinces_daily_recent.csv.gz",
-      "rows": 174135,
+      "rows": 173355,
       "columns": [
         "date",
         "province_code",
@@ -200,10 +202,10 @@
         "precip_7d"
       ],
       "date_min": "2024-07-01",
-      "date_max": "2026-12-10",
+      "date_max": "2026-12-06",
       "null_counts": {},
-      "size_bytes": 2105051,
-      "sha256": "c4b699acb23b25b79748582d820506011c3685070214a35acd703d3edca00ddb"
+      "size_bytes": 2094696,
+      "sha256": "5c9f904e2490701542c395606e22b062dc759dd9c73b0a0bb994e025865b8f76"
     },
     "climate_regions_nasa_monthly": {
       "file": "climate_regions_nasa_monthly.csv",

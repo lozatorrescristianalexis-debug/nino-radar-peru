@@ -9,10 +9,10 @@ Generados de forma reproducible mediante `python -m nino_radar.data.pipeline` a 
 
 | Archivo | Granularidad | Rango temporal | Filas | Uso principal |
 |---|---|---|---:|---|
-| `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-10` | 410,375 | Climatología (`climatology.py`), anomalías, Isolation Forest, drift (`precip_7d`, `tmax`, `soil_moisture`) |
+| `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-06` | 410,275 | Climatología (`climatology.py`), anomalías, Isolation Forest, drift (`precip_7d`, `tmax`, `soil_moisture`) |
 | `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | Perfiles regionales, clustering, PCA, dashboards |
 | `climate_provinces_monthly.csv.gz` | 195 provincias (mensual) | `1982-01` – `2026-11` | 105,105 | Análisis subregional y mapas históricos |
-| `climate_provinces_daily_recent.csv.gz` | 195 provincias (diario holdout) | `2024-07-01` – `2026-12-10` | 174,135 | Monitoreo reciente y drill-down provincial |
+| `climate_provinces_daily_recent.csv.gz` | 195 provincias (diario holdout) | `2024-07-01` – `2026-12-06` | 173,355 | Monitoreo reciente y drill-down provincial |
 | `enso_indices_monthly.csv` | Global/Pacífico (mensual) | `1982-01` – `2026-11` | 539 | `enso_lift`, clasificación oficial ONI (`enso_phase`) y costera (`icen_approx`) |
 | `climate_regions_nasa_monthly.csv` | 25 regiones (NASA POWER) | `1982-01` – `2026-10` | 13,450 | Validación cruzada independiente (MERRA-2) |
 | `regions_metadata.csv` / `provinces_metadata.csv` | Catálogos UBIGEO | — | 25 / 195 | Coordenadas, macroregiones y claves GeoJSON |

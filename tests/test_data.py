@@ -119,7 +119,7 @@ class TestProcessedDatasets:
         df = load_regions_daily(PROCESSED_DIR)
         assert df["region_code"].nunique() == 25
         assert df["date"].min().strftime("%Y-%m-%d") == "1982-01-01"
-        assert df["date"].max().strftime("%Y-%m-%d") == "2026-12-10"
+        assert df["date"].max().strftime("%Y-%m-%d") == "2026-12-06"
         assert df.isna().sum().sum() == 0
 
         # Columnas clave requeridas por climatología y detección de anomalías
@@ -170,9 +170,48 @@ class TestProcessedDatasets:
         corr = float(np.corrcoef(merged["tmean"], merged["tmean_nasa"])[0, 1])
         assert corr > 0.85, f"Correlación ERA5 vs NASA POWER inesperadamente baja: {corr:.3f}"
 
+    def test_temporal_homogeneity_no_model_breaks(self) -> None:
+        """Verifica que no existan saltos artificiales por cambio de modelo (2017 o 2024-11-12)."""
+        df = load_regions_daily(PROCESSED_DIR)
+
+        # 1. Sin salto abrupto alrededor de 2024-11-12 (ECMWF IFS 49r1) en días secos
+        nov11 = df.loc[df["date"] == "2024-11-11"].set_index("region_code")
+        nov13 = df.loc[df["date"] == "2024-11-13"].set_index("region_code")
+        dry_mask = (nov11["precip"] < 1.0) & (nov13["precip"] < 1.0)
+        dry_diff = (
+            nov13.loc[dry_mask, "soil_moisture"] - nov11.loc[dry_mask, "soil_moisture"]
+        ).abs()
+        max_dry_jump = float(dry_diff.max())
+        assert max_dry_jump < 0.05, (
+            f"Salto artificial en soil_moisture (2024-11-12): {max_dry_jump:.4f}"
+        )
+
+        # 2. Sin desplazamiento estructural de media en 2017 ni tras 2024-11-12 en las 25 regiones
+        p1 = df.loc[df["date"].between("2000-01-01", "2016-12-31")]
+        p2 = df.loc[df["date"].between("2017-01-01", "2024-11-11")]
+        p3 = df.loc[df["date"] >= "2024-11-13"]
+
+        for col, max_z in (
+            ("soil_moisture", 1.8),
+            ("tmean", 1.5),
+            ("tmax", 1.5),
+            ("tmin", 1.5),
+            ("precip", 1.5),
+        ):
+            s1 = p1.groupby("region_code")[col].agg(["mean", "std"])
+            s2 = p2.groupby("region_code")[col].agg(["mean", "std"])
+            s3 = p3.groupby("region_code")[col].mean()
+            z_16_17 = ((s2["mean"] - s1["mean"]).abs() / s1["std"].clip(lower=1e-4)).max()
+            z_24nov = ((s3 - s2["mean"]).abs() / s2["std"].clip(lower=1e-4)).max()
+            assert float(z_16_17) < max_z, f"Salto 2016->2017 en {col}: z={z_16_17:.2f}"
+            assert float(z_24nov) < max_z, f"Salto 2024-11 en {col}: z={z_24nov:.2f}"
+
     def test_manifest_and_geojson(self) -> None:
         manifest = json.loads((PROCESSED_DIR / "data_manifest.json").read_text(encoding="utf-8"))
         assert manifest["schema_version"] == 1
+        assert manifest["sources"]["open_meteo_soil_model"] == "era5_seamless"
+        assert manifest["sources"]["open_meteo_province_model"] == "era5"
+        assert manifest["imputed_values"] == {}
         assert len(manifest["datasets"]) == 8
 
         dep_path = PROCESSED_DIR / "peru_departamentos.geojson"
