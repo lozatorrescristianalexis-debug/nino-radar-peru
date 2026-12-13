@@ -1,0 +1,229 @@
+# Catálogo oficial de las 25 regiones (departamentos) del Perú
+# Alineado con UBIGEO INEI, peru_departamentos.geojson y ninovision.db
+regions:
+  - region_code: PE-AMA
+    ubigeo_dep: "01"
+    region: Amazonas
+    nombdep: AMAZONAS
+    capital: Chachapoyas
+    macroregion: Selva
+    lat: -5.07
+    lon: -78.07
+    area_km2: 39306.5
+  - region_code: PE-ANC
+    ubigeo_dep: "02"
+    region: Áncash
+    nombdep: ANCASH
+    capital: Huaraz
+    macroregion: Sierra
+    lat: -9.53
+    lon: -77.53
+    area_km2: 35962.2
+  - region_code: PE-APU
+    ubigeo_dep: "03"
+    region: Apurímac
+    nombdep: APURIMAC
+    capital: Abancay
+    macroregion: Sierra
+    lat: -14.05
+    lon: -73.09
+    area_km2: 21114.2
+  - region_code: PE-ARE
+    ubigeo_dep: "04"
+    region: Arequipa
+    nombdep: AREQUIPA
+    capital: Arequipa
+    macroregion: Sierra
+    lat: -16.40
+    lon: -71.54
+    area_km2: 63255.9
+  - region_code: PE-AYA
+    ubigeo_dep: "05"
+    region: Ayacucho
+    nombdep: AYACUCHO
+    capital: Ayacucho
+    macroregion: Sierra
+    lat: -13.16
+    lon: -74.22
+    area_km2: 43503.8
+  - region_code: PE-CAJ
+    ubigeo_dep: "06"
+    region: Cajamarca
+    nombdep: CAJAMARCA
+    capital: Cajamarca
+    macroregion: Sierra
+    lat: -6.87
+    lon: -78.51
+    area_km2: 33044.7
+  - region_code: PE-CAL
+    ubigeo_dep: "07"
+    region: Callao
+    nombdep: CALLAO
+    capital: Callao
+    macroregion: Costa
+    lat: -12.06
+    lon: -77.12
+    area_km2: 141.4
+  - region_code: PE-CUS
+    ubigeo_dep: "08"
+    region: Cusco
+    nombdep: CUSCO
+    capital: Cusco
+    macroregion: Sierra
+    lat: -13.53
+    lon: -71.97
+    area_km2: 72076.1
+  - region_code: PE-HUV
+    ubigeo_dep: "09"
+    region: Huancavelica
+    nombdep: HUANCAVELICA
+    capital: Huancavelica
+    macroregion: Sierra
+    lat: -12.79
+    lon: -74.97
+    area_km2: 22065.0
+  - region_code: PE-HUC
+    ubigeo_dep: "10"
+    region: Huánuco
+    nombdep: HUANUCO
+    capital: Huánuco
+    macroregion: Sierra
+    lat: -9.93
+    lon: -76.24
+    area_km2: 37200.5
+  - region_code: PE-ICA
+    ubigeo_dep: "11"
+    region: Ica
+    nombdep: ICA
+    capital: Ica
+    macroregion: Costa
+    lat: -14.07
+    lon: -75.73
+    area_km2: 21080.8
+  - region_code: PE-JUN
+    ubigeo_dep: "12"
+    region: Junín
+    nombdep: JUNIN
+    capital: Huancayo
+    macroregion: Sierra
+    lat: -11.16
+    lon: -75.33
+    area_km2: 43997.3
+  - region_code: PE-LAL
+    ubigeo_dep: "13"
+    region: La Libertad
+    nombdep: LA LIBERTAD
+    capital: Trujillo
+    macroregion: Costa
+    lat: -8.12
+    lon: -78.44
+    area_km2: 25296.0
+  - region_code: PE-LAM
+    ubigeo_dep: "14"
+    region: Lambayeque
+    nombdep: LAMBAYEQUE
+    capital: Chiclayo
+    macroregion: Costa
+    lat: -6.71
+    lon: -79.91
+    area_km2: 14342.3
+  - region_code: PE-LIM
+    ubigeo_dep: "15"
+    region: Lima
+    nombdep: LIMA
+    capital: Lima
+    macroregion: Costa
+    lat: -12.05
+    lon: -76.93
+    area_km2: 34990.0
+  - region_code: PE-LOR
+    ubigeo_dep: "16"
+    region: Loreto
+    nombdep: LORETO
+    capital: Iquitos
+    macroregion: Selva
+    lat: -4.88
+    lon: -74.73
+    area_km2: 375116.0
+  - region_code: PE-MDD
+    ubigeo_dep: "17"
+    region: Madre de Dios
+    nombdep: MADRE DE DIOS
+    capital: Puerto Maldonado
+    macroregion: Selva
+    lat: -11.99
+    lon: -70.25
+    area_km2: 85045.9
+  - region_code: PE-MOQ
+    ubigeo_dep: "18"
+    region: Moquegua
+    nombdep: MOQUEGUA
+    capital: Moquegua
+    macroregion: Costa
+    lat: -16.90
+    lon: -70.93
+    area_km2: 15807.3
+  - region_code: PE-PAS
+    ubigeo_dep: "19"
+    region: Pasco
+    nombdep: PASCO
+    capital: Cerro de Pasco
+    macroregion: Sierra
+    lat: -10.68
+    lon: -75.99
+    area_km2: 24113.9
+  - region_code: PE-PIU
+    ubigeo_dep: "20"
+    region: Piura
+    nombdep: PIURA
+    capital: Piura
+    macroregion: Costa
+    lat: -5.20
+    lon: -80.63
+    area_km2: 36065.1
+  - region_code: PE-PUN
+    ubigeo_dep: "21"
+    region: Puno
+    nombdep: PUNO
+    capital: Puno
+    macroregion: Sierra
+    lat: -15.84
+    lon: -70.02
+    area_km2: 67962.8
+  - region_code: PE-SAM
+    ubigeo_dep: "22"
+    region: San Martín
+    nombdep: SAN MARTIN
+    capital: Moyobamba
+    macroregion: Selva
+    lat: -6.97
+    lon: -76.97
+    area_km2: 50961.3
+  - region_code: PE-TAC
+    ubigeo_dep: "23"
+    region: Tacna
+    nombdep: TACNA
+    capital: Tacna
+    macroregion: Costa
+    lat: -17.59
+    lon: -70.23
+    area_km2: 16083.1
+  - region_code: PE-TUM
+    ubigeo_dep: "24"
+    region: Tumbes
+    nombdep: TUMBES
+    capital: Tumbes
+    macroregion: Costa
+    lat: -3.57
+    lon: -80.45
+    area_km2: 4690.3
+  - region_code: PE-UCA
+    ubigeo_dep: "25"
+    region: Ucayali
+    nombdep: UCAYALI
+    capital: Pucallpa
+    macroregion: Selva
+    lat: -9.53
+    lon: -73.40
+    area_km2: 105341.8
+
