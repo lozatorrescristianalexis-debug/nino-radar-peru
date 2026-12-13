@@ -15,12 +15,13 @@ El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/
 
 > **Nota sobre cobertura territorial:** El Perú cuenta con **25 regiones** (24 departamentos + Provincia Constitucional del Callao) y **195 provincias** con serie histórica completa en este catálogo (sin valores faltantes ni imputaciones en variables climáticas). El archivo `peru_provincias.geojson` contiene 197 polígonos (incluye geometrías auxiliares/insulares); el enlace seguro es mediante el código UBIGEO de 4 dígitos `ubigeo_prov == FIRST_IDPR`.
 
-### Inventario en `data/processed/` (~16 MB en total)
+### Inventario en `data/processed/` (~120 MB en total)
 
 | Archivo | Granularidad | Rango temporal | Filas | Tamaño | Nulos |
 |---|---|---|---:|---:|---|
 | `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-06` | 410,275 | 8.2 MB | 0 |
 | `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | 1.8 MB | solo `oni` en `2026-11` |
+| `provinces_daily/PE-*.csv` | **195 provincias** (diario completo, 25 CSV) | `1982-01-01` – `2026-12-06` | 3,200,145 | 104.6 MB (0.5–10.6 MB c/u) | 0 |
 | `climate_provinces_monthly.csv.gz` | **195 provincias** (mensual) | `1982-01` – `2026-11` | 105,105 | 1.8 MB | 0 |
 | `climate_provinces_daily_recent.csv.gz` | **195 provincias** (diario holdout) | `2024-07-01` – `2026-12-06` | 173,355 | 2.0 MB | 0 |
 | `enso_indices_monthly.csv` | Índices ENSO (mensual) | `1982-01` – `2026-11` | 539 | 64 KB | solo `oni` en `2026-11` |
@@ -91,13 +92,20 @@ Solo incluye meses completos (`days_count >= 28`, hasta `2026-11`) para evitar s
 | `rainy_days` | int | días | Días del mes con `precip >= 1.0 mm` |
 | `days_count` | int | días | Días agregados (`28..31`) |
 
-### 2.4 `climate_provinces_daily_recent.csv.gz` (**195 provincias**, diario holdout)
+### 2.4 `provinces_daily/PE-*.csv` (**195 provincias**, diario completo 1982–2026)
+
+Particionado en **25 archivos CSV sin comprimir por departamento** (`PE-AMA.csv`..`PE-UCA.csv`, entre 0.5 y 10.6 MB cada uno, 104.6 MB total) para inspección directa y carga ultrarrápida (~0.05 s por región, ~1 s nacional completo):
+
+- Columnas almacenadas (formato compacto sin redundancia): `date`, `ubigeo_prov`, `tmean`, `tmax`, `tmin`, `precip`.
+- Al cargar con `load_provinces_daily(with_features=True, with_metadata=True)` se agregan automáticamente `temp_range`, `precip_7d`, `province_code`, `province`, `region_code`, `region` y `macroregion`.
+
+### 2.5 `climate_provinces_daily_recent.csv.gz` (**195 provincias**, diario holdout)
 
 Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte para que el primer día del holdout tenga ventana completa:
 
 - Columnas: `date`, `province_code`, `province`, `region_code`, `region`, `tmean`, `tmax`, `tmin`, `temp_range`, `precip`, `precip_7d`.
 
-### 2.5 `enso_indices_monthly.csv` (NOAA CPC + NOAA PSL)
+### 2.6 `enso_indices_monthly.csv` (NOAA CPC + NOAA PSL)
 
 | Columna | Tipo | Unidad | Descripción |
 |---|---|---|---|
@@ -114,12 +122,12 @@ Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte
 | `is_el_nino_month` | bool | — | `True` si `enso_phase == "el_nino"` (listo para calcular `enso_lift`) |
 | `coastal_phase`, `is_coastal_el_nino` | str/bool | — | `el_nino_costero` ($\ge 3$ meses con `icen_approx >= +0.4`), `la_nina_costera` (`<= -1.0`) o `neutral` |
 
-### 2.6 `climate_regions_nasa_monthly.csv` (Validación cruzada)
+### 2.7 `climate_regions_nasa_monthly.csv` (Validación cruzada)
 
 - Columnas: `date`, `year`, `month`, `region_code`, `region`, `tmean_nasa`, `tmax_nasa`, `tmin_nasa`, `days_count`.
 - Fuente independiente satelital/reanálisis NASA POWER (MERRA-2), limpia de valores centinela `-999`.
 
-### 2.7 Catálogos y GeoJSON
+### 2.8 Catálogos y GeoJSON
 
 - `regions_metadata.csv`: `region_code`, `ubigeo_dep` (enlaza con `FIRST_IDDP` en `peru_departamentos.geojson`), `region`, `nombdep`, `capital`, `macroregion` (`Costa`, `Sierra`, `Selva`), `lat`, `lon`, `area_km2`.
 - `provinces_metadata.csv`: `province_code`, `ubigeo_prov` (enlaza con `FIRST_IDPR` en `peru_provincias.geojson`), `province`, `region_code`, `region`, `macroregion`, `lat`, `lon`.
@@ -154,12 +162,21 @@ Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte
 
 ---
 
-## 4. Ejemplo rápido de carga
+## 4. Notas preventivas de modelado (auditoría de calidad)
+
+1. **`std` muy pequeño en zonas áridas (clave para `climatology.py` y z-scores)**: en época seca, regiones costeras/áridas (Piura, Lambayeque, Lima, Callao, Ica, Tacna, Moquegua) presentan desviaciones estándar diarias muy pequeñas en `soil_moisture` (`< 0.005`) y `precip_7d` (`< 0.1 mm` en Ica). Conviene calcular la climatología con ventana suavizada (`±7` a `±15` días alrededor de `dayofyear`) y aplicar un piso mínimo de escala (`std_floor`, p. ej. `>= 0.01` para `soil_moisture` y `>= 1.0 mm` para `precip_7d`, o `log1p(precip_7d)` + recorte de z-scores).
+2. **Media departamental vs punto capital**: en `climate_regions_daily`, temperatura y precipitación promedian todas las provincias de la región, mientras `soil_moisture` y `NASA POWER` están en el punto de la capital. Comparar siempre **anomalías** y no niveles absolutos entre ERA5 departamental y NASA POWER.
+3. **Join seguro en `peru_provincias.geojson`**: existen 197 polígonos para los 195 `ubigeo_prov` únicos (2 provincias con polígonos divididos). Unir siempre mediante diccionario por `FIRST_IDPR == ubigeo_prov`.
+
+---
+
+## 5. Ejemplo rápido de carga
 
 ```python
 from nino_radar.data import (
     load_enso_indices,
     load_nasa_power_monthly,
+    load_provinces_daily,
     load_provinces_daily_recent,
     load_provinces_metadata,
     load_provinces_monthly,
@@ -171,11 +188,14 @@ from nino_radar.data import (
 # Series diarias regionales (entrenamiento + holdout)
 daily = load_regions_daily(start_date="2000-01-01")
 
+# 195 provincias diarias completas (1982-2026) o filtradas por departamento
+prov_daily_puno = load_provinces_daily(
+    region="Puno", start_date="2000-01-01", with_features=True, with_metadata=True
+)
+prov_daily_all = load_provinces_daily(start_date="2000-01-01")
+
 # 195 provincias mensuales para clustering / PCA de alta resolución
 prov_monthly = load_provinces_monthly()
-
-# 195 provincias diarias en ventana holdout (2024-07-01..2026-12-06)
-prov_recent = load_provinces_daily_recent()
 
 # Índices ENSO (Niño 3.4, Niño 1+2, ONI, SOI, MEI.v2)
 enso = load_enso_indices()

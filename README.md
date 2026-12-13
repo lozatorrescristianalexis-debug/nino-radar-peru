@@ -11,6 +11,7 @@ Generados de forma reproducible mediante `python -m nino_radar.data.pipeline` a 
 |---|---|---|---:|---|
 | `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-06` | 410,275 | Climatología (`climatology.py`), anomalías, Isolation Forest, drift (`precip_7d`, `tmax`, `soil_moisture`) |
 | `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | Perfiles regionales, clustering, PCA, dashboards |
+| `provinces_daily/PE-*.csv` | **195 provincias** (diario completo, 25 CSV) | `1982-01-01` – `2026-12-06` | 3,200,145 | Entrenamiento diario provincial por región o nacional (`load_provinces_daily`) |
 | `climate_provinces_monthly.csv.gz` | 195 provincias (mensual) | `1982-01` – `2026-11` | 105,105 | Análisis subregional y mapas históricos |
 | `climate_provinces_daily_recent.csv.gz` | 195 provincias (diario holdout) | `2024-07-01` – `2026-12-06` | 173,355 | Monitoreo reciente y drill-down provincial |
 | `enso_indices_monthly.csv` | Global/Pacífico (mensual) | `1982-01` – `2026-11` | 539 | `enso_lift`, clasificación oficial ONI (`enso_phase`) y costera (`icen_approx`) |
@@ -24,6 +25,7 @@ Generados de forma reproducible mediante `python -m nino_radar.data.pipeline` a 
 from nino_radar.data import (
     load_regions_daily,
     load_regions_monthly,
+    load_provinces_daily,
     load_provinces_monthly,
     load_provinces_daily_recent,
     load_enso_indices,
@@ -31,6 +33,7 @@ from nino_radar.data import (
 )
 
 df_daily = load_regions_daily(start_date="2000-01-01")
+df_puno_provs = load_provinces_daily(region="Puno", start_date="2000-01-01", with_features=True)
 df_enso = load_enso_indices()
 ```
 

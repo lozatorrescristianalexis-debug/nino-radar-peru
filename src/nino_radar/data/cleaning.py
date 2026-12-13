@@ -272,6 +272,8 @@ def process_provinces_and_regions_daily(
     provinces_meta: list[dict[str, Any]],
     regions: list[dict[str, Any]],
     cfg: dict[str, Any],
+    *,
+    provinces_daily_out_dir: Path | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, int]]:
     """Construye los datasets diarios y mensuales de 195 provincias y 25 regiones.
 
@@ -297,6 +299,7 @@ def process_provinces_and_regions_daily(
 
     monthly_frames: list[pd.DataFrame] = []
     recent_frames: list[pd.DataFrame] = []
+    daily_by_region: dict[str, list[pd.DataFrame]] = {}
     imputed_counts: dict[str, int] = {}
 
     for meta in provinces_meta:
@@ -359,6 +362,20 @@ def process_provinces_and_regions_daily(
         df_reset = df.reset_index(names="date")
         df_reset["year"] = df_reset["date"].dt.year.astype("int16")
         df_reset["month"] = df_reset["date"].dt.month.astype("int8")
+
+        # 0. Acumular serie diaria compacta por departamento (para particiones en data/processed/)
+        if provinces_daily_out_dir is not None:
+            compact = pd.DataFrame(
+                {
+                    "date": df_reset["date"].dt.strftime("%Y-%m-%d"),
+                    "ubigeo_prov": meta["ubigeo_prov"],
+                    "tmean": df_reset["tmean"].round(2),
+                    "tmax": df_reset["tmax"].round(2),
+                    "tmin": df_reset["tmin"].round(2),
+                    "precip": df_reset["precip"].round(2),
+                }
+            )
+            daily_by_region.setdefault(rcode, []).append(compact)
 
         # 1. Mensual provincial (meses completos >= 28 días)
         m = (
@@ -493,6 +510,25 @@ def process_provinces_and_regions_daily(
         .sort_values(["province_code", "date"])
         .reset_index(drop=True)
     )
+
+    if provinces_daily_out_dir is not None:
+        provinces_daily_out_dir.mkdir(parents=True, exist_ok=True)
+        for rcode, rframes in sorted(daily_by_region.items()):
+            shard = (
+                pd.concat(rframes, ignore_index=True)
+                .sort_values(["ubigeo_prov", "date"])
+                .reset_index(drop=True)
+            )
+            shard.to_csv(
+                provinces_daily_out_dir / f"{rcode}.csv",
+                index=False,
+            )
+        logger.info(
+            "Escritas %d particiones diarias provinciales en %s",
+            len(daily_by_region),
+            provinces_daily_out_dir,
+        )
+
     return regions_daily, provinces_monthly, provinces_recent, imputed_counts
 
 

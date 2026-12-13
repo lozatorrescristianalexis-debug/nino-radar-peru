@@ -3,6 +3,7 @@
 from nino_radar.data.loader import (
     load_enso_indices,
     load_nasa_power_monthly,
+    load_provinces_daily,
     load_provinces_daily_recent,
     load_provinces_metadata,
     load_provinces_monthly,
@@ -14,6 +15,7 @@ from nino_radar.data.loader import (
 __all__ = [
     "load_enso_indices",
     "load_nasa_power_monthly",
+    "load_provinces_daily",
     "load_provinces_daily_recent",
     "load_provinces_metadata",
     "load_provinces_monthly",

@@ -18,6 +18,7 @@ from nino_radar.data.cleaning import (
 from nino_radar.data.loader import (
     load_enso_indices,
     load_nasa_power_monthly,
+    load_provinces_daily,
     load_provinces_daily_recent,
     load_provinces_metadata,
     load_provinces_monthly,
@@ -159,6 +160,31 @@ class TestProcessedDatasets:
         assert recent["province_code"].nunique() == 195
         assert recent["date"].min().strftime("%Y-%m-%d") == "2024-07-01"
         assert recent[["tmean", "tmax", "tmin", "precip", "precip_7d"]].isna().sum().sum() == 0
+
+    def test_provinces_daily_full_shards(self) -> None:
+        shards = sorted((PROCESSED_DIR / "provinces_daily").glob("PE-*.csv"))
+        assert len(shards) == 25
+
+        # Probar carga rápida de una región con features y metadatos
+        puno = load_provinces_daily(
+            PROCESSED_DIR,
+            region="Puno",
+            start_date="2020-01-01",
+            with_features=True,
+            with_metadata=True,
+        )
+        assert puno["ubigeo_prov"].nunique() == 13
+        assert puno["date"].min().strftime("%Y-%m-%d") == "2020-01-01"
+        assert puno["date"].max().strftime("%Y-%m-%d") == "2026-12-06"
+        assert puno[["tmean", "tmax", "tmin", "precip", "precip_7d"]].isna().sum().sum() == 0
+
+        # Probar carga completa de las 195 provincias (3.2M filas)
+        full = load_provinces_daily(PROCESSED_DIR)
+        assert full["ubigeo_prov"].nunique() == 195
+        assert len(full) == 195 * 16411
+        assert full.isna().sum().sum() == 0
+        assert (full["tmax"] >= full["tmin"]).all()
+        assert (full["precip"] >= 0).all()
 
     def test_nasa_power_cross_validation(self) -> None:
         nasa = load_nasa_power_monthly(PROCESSED_DIR)
