@@ -37,7 +37,7 @@ def generar_timeline(
     start_month: str = "2022-01",
     end_date: str | None = None,
 ) -> list[dict]:
-    """Calcula cada ventana mensual con datos disponibles solo hasta su final."""
+    """Calcula ventanas mensuales con PSI frente al mismo mes del periodo de entrenamiento."""
     cache = bundle.get("_features_cache")
     if cache is None:
         cache = aplicar_climatologia(frame, bundle["climatology"])
@@ -67,6 +67,7 @@ def calcular_drift(
     shifts: dict[str, float] | None = None,
     window_end: str | pd.Timestamp | None = None,
 ) -> dict:
+    """Evalúa PSI contra el mismo mes del entrenamiento y alerta por tasa AND PSI."""
     shifts = shifts or {}
     climatology = bundle["climatology"]
     features = bundle.get("_features_cache")
@@ -100,19 +101,33 @@ def calcular_drift(
     psi_variables = list(bundle.get("variables", ANOMALY_VARIABLES))
     if "psi_variables" in bundle:
         psi_variables = list(bundle["psi_variables"])
+    cutoffs = bundle.get("cutoffs", {})
+    fit_start = cutoffs.get("fit_start", climatology.get("fit_start"))
+    fit_end = cutoffs.get("fit_end", climatology.get("fit_end"))
+    if fit_start is None or fit_end is None:
+        raise ValueError("El bundle debe declarar fit_start y fit_end para calcular PSI.")
+    training_dates = pd.to_datetime(features["date"])
+    training_mask = training_dates.between(
+        pd.Timestamp(fit_start), pd.Timestamp(fit_end)
+    )
+    training_mask &= training_dates.dt.month == last_date.month
+    training_features = features.loc[training_mask]
     for variable in psi_variables:
-        reference = np.asarray(bundle["training_statistics"][variable]["reference"], dtype=float)
+        reference = training_features[variable].to_numpy(dtype=float)
+        if reference.size == 0:
+            raise ValueError(
+                f"No hay referencia de entrenamiento para {variable} "
+                f"en el mes {last_date.month:02d}."
+            )
         current = model_frame[variable].to_numpy(dtype=float)
         psi_values[variable] = _psi(reference, current)
 
-    reasons = []
-    if anomaly_rate > 3 * nominal:
-        reasons.append("tasa_anomalias_supera_3x_nominal")
+    rate_condition = anomaly_rate > 3 * nominal
     psi_alert_variables = [
         variable for variable, value in psi_values.items() if value > 0.25
     ]
-    if len(psi_alert_variables) >= 2:
-        reasons.append("dos_o_mas_variables_con_psi_mayor_025")
+    psi_condition = len(psi_alert_variables) >= 2
+    alert = rate_condition and psi_condition
 
     region_rates = (
         recent.assign(_anomaly=flags)
@@ -125,27 +140,33 @@ def calcular_drift(
     regional_median = float(region_rates.median())
 
     max_variable = max(psi_values, key=psi_values.get) if psi_values else None
-    reason_text = []
-    if anomaly_rate > 3 * nominal:
-        reason_text.append(
-            f"la tasa supera 3 veces la nominal: {anomaly_rate:.6f} vs {nominal:.6f}"
+    reasons = []
+    if rate_condition:
+        reasons.append(
+            f"tasa > 3x nominal: {anomaly_rate:.6f} vs {nominal:.6f}"
+        )
+    else:
+        reasons.append(
+            f"tasa no supera 3x nominal: {anomaly_rate:.6f} vs {nominal:.6f}"
         )
     if psi_alert_variables:
-        reason_text.append(
-            f"{len(psi_alert_variables)} variables con PSI mayor a 0,25"
+        reasons.append(
+            f"{len(psi_alert_variables)} variables con PSI > 0,25"
         )
+    else:
+        reasons.append("ninguna variable con PSI > 0,25")
     if max_variable:
-        reason_text.append(
+        reasons.append(
             f"{max_variable} aporta el mayor PSI ({psi_values[max_variable]:.6f})"
         )
-    reason_text.append(
-        f"{regions_over_three_nominal} regiones superan 3 veces la tasa nominal"
+    reasons.append(
+        f"{regions_over_three_nominal} regiones superan 3 veces la tasa nominal "
+        "(métrica descriptiva; no activa la alerta)"
     )
-    reasons = reason_text
-    alert = bool(
-        anomaly_rate > 3 * nominal
-        or len(psi_alert_variables) >= 2
-    )
+    if alert:
+        reasons.append("alerta: se cumplen simultáneamente ambas condiciones")
+    else:
+        reasons.append("sin alerta: la regla exige ambas condiciones simultáneamente")
 
     return {
         "window_days": window_days,
@@ -153,6 +174,10 @@ def calcular_drift(
         "anomaly_rate": anomaly_rate,
         "threshold": nominal,
         "max_psi": max(psi_values.values(), default=0.0),
+        "psi_reference": "same_calendar_month_training_period",
+        "alert_rule": (
+            "anomaly_rate > 3 * contamination AND at least 2 variables with PSI > 0.25"
+        ),
         "alert": alert,
         "reasons": reasons,
         "psi": psi_values,
