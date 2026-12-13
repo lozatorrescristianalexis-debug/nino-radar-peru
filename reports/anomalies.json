@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "stub": false,
-  "generated_at": "2026-12-13T20:26:20Z",
+  "generated_at": "2026-12-13T21:58:49Z",
   "method": "isolation_forest",
   "params": {
     "n_estimators": 300,
@@ -12,22 +12,22 @@
   "fit_end": "2024-06-30",
   "holdout_start": "2024-07-01",
   "baselines": {
-    "zscore_rate": 0.08706411698537683,
-    "iqr_rate": 0.19118110236220473,
-    "knn_rate": 0.08404949381327334,
-    "agreement_jaccard": 0.49180711957964984
+    "zscore_rate": 0.08337457817772778,
+    "iqr_rate": 0.17772778402699663,
+    "knn_rate": 0.08242969628796401,
+    "agreement_jaccard": 0.46328640519681846
   },
   "summary": {
-    "holdout_anomaly_rate": 0.0719910011248594,
+    "holdout_anomaly_rate": 0.06501687289088864,
     "by_region": [
       {
         "region": "Amazonas",
-        "anomaly_rate": 0.0764904386951631,
+        "anomaly_rate": 0.06074240719910011,
         "n_rows": 889
       },
       {
         "region": "Apurímac",
-        "anomaly_rate": 0.04274465691788527,
+        "anomaly_rate": 0.03374578177727784,
         "n_rows": 889
       },
       {
@@ -37,62 +37,62 @@
       },
       {
         "region": "Ayacucho",
-        "anomaly_rate": 0.04499437570303712,
+        "anomaly_rate": 0.02924634420697413,
         "n_rows": 889
       },
       {
         "region": "Cajamarca",
-        "anomaly_rate": 0.06974128233970754,
+        "anomaly_rate": 0.05736782902137233,
         "n_rows": 889
       },
       {
         "region": "Callao",
-        "anomaly_rate": 0.1856017997750281,
+        "anomaly_rate": 0.17097862767154107,
         "n_rows": 889
       },
       {
         "region": "Cusco",
-        "anomaly_rate": 0.02699662542182227,
+        "anomaly_rate": 0.014623172103487065,
         "n_rows": 889
       },
       {
         "region": "Huancavelica",
-        "anomaly_rate": 0.03824521934758155,
+        "anomaly_rate": 0.03374578177727784,
         "n_rows": 889
       },
       {
         "region": "Huánuco",
-        "anomaly_rate": 0.03262092238470191,
+        "anomaly_rate": 0.03487064116985377,
         "n_rows": 889
       },
       {
         "region": "Ica",
-        "anomaly_rate": 0.05174353205849269,
+        "anomaly_rate": 0.048368953880764905,
         "n_rows": 889
       },
       {
         "region": "Junín",
-        "anomaly_rate": 0.04274465691788527,
+        "anomaly_rate": 0.05736782902137233,
         "n_rows": 889
       },
       {
         "region": "La Libertad",
-        "anomaly_rate": 0.20247469066366705,
+        "anomaly_rate": 0.14285714285714285,
         "n_rows": 889
       },
       {
         "region": "Lambayeque",
-        "anomaly_rate": 0.12935883014623173,
+        "anomaly_rate": 0.11136107986501688,
         "n_rows": 889
       },
       {
         "region": "Lima",
-        "anomaly_rate": 0.06636670416197975,
+        "anomaly_rate": 0.07311586051743532,
         "n_rows": 889
       },
       {
         "region": "Loreto",
-        "anomaly_rate": 0.09111361079865017,
+        "anomaly_rate": 0.10123734533183353,
         "n_rows": 889
       },
       {
@@ -102,2004 +102,2005 @@
       },
       {
         "region": "Moquegua",
-        "anomaly_rate": 0.014623172103487065,
-        "n_rows": 889
-      },
-      {
-        "region": "Pasco",
-        "anomaly_rate": 0.031496062992125984,
-        "n_rows": 889
-      },
-      {
-        "region": "Piura",
-        "anomaly_rate": 0.18110236220472442,
-        "n_rows": 889
-      },
-      {
-        "region": "Puno",
         "anomaly_rate": 0.021372328458942633,
         "n_rows": 889
       },
       {
+        "region": "Pasco",
+        "anomaly_rate": 0.03262092238470191,
+        "n_rows": 889
+      },
+      {
+        "region": "Piura",
+        "anomaly_rate": 0.15410573678290213,
+        "n_rows": 889
+      },
+      {
+        "region": "Puno",
+        "anomaly_rate": 0.020247469066366704,
+        "n_rows": 889
+      },
+      {
         "region": "San Martín",
-        "anomaly_rate": 0.06636670416197975,
+        "anomaly_rate": 0.07424071991001124,
         "n_rows": 889
       },
       {
         "region": "Tacna",
-        "anomaly_rate": 0.013498312710911136,
+        "anomaly_rate": 0.019122609673790775,
         "n_rows": 889
       },
       {
         "region": "Tumbes",
-        "anomaly_rate": 0.14173228346456693,
+        "anomaly_rate": 0.1203599550056243,
         "n_rows": 889
       },
       {
         "region": "Ucayali",
-        "anomaly_rate": 0.08323959505061868,
+        "anomaly_rate": 0.07424071991001124,
         "n_rows": 889
       },
       {
         "region": "Áncash",
-        "anomaly_rate": 0.0562429696287964,
+        "anomaly_rate": 0.05061867266591676,
         "n_rows": 889
       }
     ]
   },
   "enso_lift": {
-    "anomaly_rate_el_nino_months": 0.17401869158878505,
-    "anomaly_rate_other_months": 0.03581464872944694,
-    "lift": 4.858869143276177,
+    "anomaly_rate_el_nino_months": 0.15514018691588785,
+    "anomaly_rate_other_months": 0.03294469357249626,
+    "lift": 4.70911002934342,
     "note": "descriptivo, no causal"
   },
   "drift": {
     "window_days": 30,
     "window_end": "2026-12-06",
-    "anomaly_rate": 0.45866666666666667,
+    "anomaly_rate": 0.45466666666666666,
     "threshold": 0.02,
-    "max_psi": 4.307250525856766,
+    "max_psi": 4.325356807657425,
     "alert": true,
     "reasons": [
-      "la tasa supera 3 veces la nominal: 0.458667 vs 0.020000",
-      "5 variables con PSI mayor a 0,25",
-      "z_tmin aporta el mayor PSI (4.307251)",
-      "21 regiones superan 3 veces la tasa nominal"
+      "tasa > 3x nominal: 0.454667 vs 0.020000",
+      "5 variables con PSI > 0,25",
+      "z_tmin aporta el mayor PSI (4.325357)",
+      "19 regiones superan 3 veces la tasa nominal (métrica descriptiva; no activa la alerta)",
+      "alerta: se cumplen simultáneamente ambas condiciones"
     ],
-    "regions_over_three_nominal": 21,
+    "regions_over_three_nominal": 19,
     "regional_median_anomaly_rate": 0.3333333333333333,
     "psi": {
-      "z_tmax": 1.7425430721463253,
-      "z_tmin": 4.307250525856766,
-      "z_precip_7d": 0.89024368952461,
-      "z_precip_30d": 1.0441088846671156,
-      "z_soil": 0.35655604544146924
+      "z_tmax": 1.8065470794857394,
+      "z_tmin": 4.325356807657425,
+      "z_precip_7d": 0.8029095219939006,
+      "z_precip_30d": 0.9760427920075131,
+      "z_soil": 0.7145877020884531
     }
   },
   "recent": [
     {
       "date": "2026-11-30",
       "region": "Amazonas",
-      "anomaly_score": 0.5342393725124778,
+      "anomaly_score": 0.5338748676550391,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.4259838360376265,
         "tmax": -1.0599786029103888,
-        "soil": 0.7103024885027088
+        "soil": 0.3270616424076535
       }
     },
     {
       "date": "2026-12-01",
       "region": "Amazonas",
-      "anomaly_score": 0.52811557851955,
+      "anomaly_score": 0.5285773635455306,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.62484662485485,
         "tmax": 0.758708526827295,
-        "soil": 0.26938445742068884
+        "soil": 0.8319277390765513
       }
     },
     {
       "date": "2026-12-02",
       "region": "Amazonas",
-      "anomaly_score": 0.5288043634816624,
+      "anomaly_score": 0.5259890982688918,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.6154422834400817,
         "tmax": 0.7551817234170236,
-        "soil": 0.6038805401532268
+        "soil": 0.546874705287219
       }
     },
     {
       "date": "2026-12-03",
       "region": "Amazonas",
-      "anomaly_score": 0.49885027261981074,
+      "anomaly_score": 0.501768190677225,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.0259817020108521,
         "tmax": 1.239716062459213,
-        "soil": -0.28250945863280874
+        "soil": 0.3456679020327198
       }
     },
     {
       "date": "2026-12-04",
       "region": "Amazonas",
-      "anomaly_score": 0.554896862839148,
+      "anomaly_score": 0.5580686444713756,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.137083308898,
         "tmax": -0.9498521299993435,
-        "soil": 0.12205290094586996
+        "soil": 1.06771940375217
       }
     },
     {
       "date": "2026-12-05",
       "region": "Amazonas",
-      "anomaly_score": 0.48185146204712337,
+      "anomaly_score": 0.47584590663276166,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.9407398676290353,
         "tmax": -0.36499370800342384,
-        "soil": -0.05799349733230757
+        "soil": 0.3768145412231822
       }
     },
     {
       "date": "2026-12-06",
       "region": "Amazonas",
-      "anomaly_score": 0.5359957435361686,
+      "anomaly_score": 0.5176261225284978,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.8088592974078963,
         "tmax": 2.0469094765078903,
-        "soil": -0.6645085336557747
+        "soil": -0.044718769878497475
       }
     },
     {
       "date": "2026-11-30",
       "region": "Áncash",
-      "anomaly_score": 0.6192955409824686,
+      "anomaly_score": 0.6504035077558948,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.733359085127215,
         "tmax": 0.39081849510898575,
-        "soil": 0.6741111868310765
+        "soil": 1.974455736372973
       }
     },
     {
       "date": "2026-12-01",
       "region": "Áncash",
-      "anomaly_score": 0.6485358497019904,
+      "anomaly_score": 0.6696263115411721,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.0289790241918513,
         "tmax": 1.222657846668732,
-        "soil": 0.8696167216532866
+        "soil": 2.1793695035024956
       }
     },
     {
       "date": "2026-12-02",
       "region": "Áncash",
-      "anomaly_score": 0.632746127364136,
+      "anomaly_score": 0.6438845211145986,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.829163119800379,
         "tmax": 1.4379417353065158,
-        "soil": 0.5400515401323307
+        "soil": 1.6656080912368263
       }
     },
     {
       "date": "2026-12-03",
       "region": "Áncash",
-      "anomaly_score": 0.6432129874235682,
+      "anomaly_score": 0.6355158901782529,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.354803010238967,
         "tmax": 2.471063586638658,
-        "soil": -0.01696346793641115
+        "soil": 1.2474242055530171
       }
     },
     {
       "date": "2026-12-04",
       "region": "Áncash",
-      "anomaly_score": 0.6036836135560966,
+      "anomaly_score": 0.6235837706426302,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.0825937677702755,
         "tmax": 0.1766332084700996,
-        "soil": 0.39558706391977805
+        "soil": 1.7771658823783396
       }
     },
     {
       "date": "2026-12-05",
       "region": "Áncash",
-      "anomaly_score": 0.6364326796694734,
+      "anomaly_score": 0.6597632731259108,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.151763201877181,
         "tmax": 1.3177378981362016,
-        "soil": 0.8583282869397046
+        "soil": 2.33524041289942
       }
     },
     {
       "date": "2026-12-06",
       "region": "Áncash",
-      "anomaly_score": 0.6543338762514934,
+      "anomaly_score": 0.682667721040024,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.2938676668737275,
         "tmax": 1.9038310621753596,
-        "soil": 0.9567859046507197
+        "soil": 2.3969352207823453
       }
     },
     {
       "date": "2026-11-30",
       "region": "Apurímac",
-      "anomaly_score": 0.5115134507760308,
+      "anomaly_score": 0.5068363709605893,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.6827454565064182,
         "tmax": 1.4293457699150212,
-        "soil": 0.5982050672476574
+        "soil": 0.6021222630321754
       }
     },
     {
       "date": "2026-12-01",
       "region": "Apurímac",
-      "anomaly_score": 0.47061984662730183,
+      "anomaly_score": 0.4761246606585881,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7013512439322167,
         "tmax": 1.0544526487725114,
-        "soil": 0.597518219903691
+        "soil": 0.5644825502203117
       }
     },
     {
       "date": "2026-12-02",
       "region": "Apurímac",
-      "anomaly_score": 0.5103992207363465,
+      "anomaly_score": 0.5175769374196176,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.922046643256129,
         "tmax": 0.6670963373825419,
-        "soil": 0.5357525594397926
+        "soil": 0.6752049307659413
       }
     },
     {
       "date": "2026-12-03",
       "region": "Apurímac",
-      "anomaly_score": 0.5373001551472908,
+      "anomaly_score": 0.5406660618677097,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.6707538823673553,
         "tmax": 2.2307255807046977,
-        "soil": 0.42451439823748915
+        "soil": 0.36714129654860245
       }
     },
     {
       "date": "2026-12-04",
       "region": "Apurímac",
-      "anomaly_score": 0.5002058659628773,
+      "anomaly_score": 0.5060983467783121,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7359565558491359,
         "tmax": -0.7108144500123804,
-        "soil": 0.6929064122279078
+        "soil": 0.7651316586567657
       }
     },
     {
       "date": "2026-12-05",
       "region": "Apurímac",
-      "anomaly_score": 0.5465380900261038,
+      "anomaly_score": 0.5416897746034197,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.9767701807364895,
         "tmax": 1.1976034418913244,
-        "soil": 0.7833978649240545
+        "soil": 0.7566778474155528
       }
     },
     {
       "date": "2026-12-06",
       "region": "Apurímac",
-      "anomaly_score": 0.5198353477196547,
+      "anomaly_score": 0.5212270036035149,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.759802227227719,
         "tmax": 2.031105670199353,
-        "soil": 0.5220358657195251
+        "soil": 0.5356543172011314
       }
     },
     {
       "date": "2026-11-30",
       "region": "Arequipa",
-      "anomaly_score": 0.6127881998420628,
+      "anomaly_score": 0.640295652873267,
       "is_anomaly": true,
       "z": {
         "precip_7d": 1.7361705709381308,
         "tmax": 1.8208564642395677,
-        "soil": 0.20267445198391792
+        "soil": 1.6623430651336795
       }
     },
     {
       "date": "2026-12-01",
       "region": "Arequipa",
-      "anomaly_score": 0.5947916131830892,
+      "anomaly_score": 0.6099080444714314,
       "is_anomaly": true,
       "z": {
         "precip_7d": 1.4359674765852133,
         "tmax": 1.191275630461983,
-        "soil": 0.2387530638081204
+        "soil": 1.5323120319013332
       }
     },
     {
       "date": "2026-12-02",
       "region": "Arequipa",
-      "anomaly_score": 0.5566383980050061,
+      "anomaly_score": 0.5776191421301607,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.0048610745409956,
         "tmax": 1.3148072834844942,
-        "soil": 0.1941141758372675
+        "soil": 1.2520076912086733
       }
     },
     {
       "date": "2026-12-03",
       "region": "Arequipa",
-      "anomaly_score": 0.51980855228234,
+      "anomaly_score": 0.5331092058461785,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.6875579374248466,
         "tmax": 0.79716052739175,
-        "soil": -0.017077190222194637
+        "soil": 0.8832466462513648
       }
     },
     {
       "date": "2026-12-04",
       "region": "Arequipa",
-      "anomaly_score": 0.522323532024259,
+      "anomaly_score": 0.5309151140138602,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.7298347188718625,
         "tmax": 1.4047173661751777,
-        "soil": -0.25306880349854466
+        "soil": 0.6770989346477714
       }
     },
     {
       "date": "2026-12-05",
       "region": "Arequipa",
-      "anomaly_score": 0.5026026205015702,
+      "anomaly_score": 0.5051054773735497,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.4447190695042916,
         "tmax": 0.8732469384624115,
-        "soil": -0.38623113974728057
+        "soil": 0.6640535542748981
       }
     },
     {
       "date": "2026-12-06",
       "region": "Arequipa",
-      "anomaly_score": 0.5319560720511821,
+      "anomaly_score": 0.5282936748937398,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.13769671904383393,
         "tmax": 1.7958099507042313,
-        "soil": -0.4308498412011176
+        "soil": 0.5311129616830728
       }
     },
     {
       "date": "2026-11-30",
       "region": "Ayacucho",
-      "anomaly_score": 0.5082578477924368,
+      "anomaly_score": 0.53262103152556,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.416090426608978,
         "tmax": 1.0888931601450693,
-        "soil": 0.12900495454788144
+        "soil": 1.3930236272767118
       }
     },
     {
       "date": "2026-12-01",
       "region": "Ayacucho",
-      "anomaly_score": 0.47220495533698154,
+      "anomaly_score": 0.49021499154096565,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.4574475500459292,
         "tmax": 0.5341282581310415,
-        "soil": 0.43582533300329135
+        "soil": 1.3543136446269006
       }
     },
     {
       "date": "2026-12-02",
       "region": "Ayacucho",
-      "anomaly_score": 0.44856964389457865,
+      "anomaly_score": 0.45838770772751963,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.3488520241802147,
         "tmax": 0.23976048142148343,
-        "soil": 0.903806447088791
+        "soil": 1.2617841750599266
       }
     },
     {
       "date": "2026-12-03",
       "region": "Ayacucho",
-      "anomaly_score": 0.4954168121990759,
+      "anomaly_score": 0.5064079399300649,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.8800194348385548,
         "tmax": 2.032792522839551,
-        "soil": 0.5844198971546617
+        "soil": 0.8743810396443619
       }
     },
     {
       "date": "2026-12-04",
       "region": "Ayacucho",
-      "anomaly_score": 0.4766531314698916,
+      "anomaly_score": 0.4608569924267232,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.5008169839621854,
         "tmax": -0.5614122064641979,
-        "soil": 1.3944742159899717
+        "soil": 1.1618299155066687
       }
     },
     {
       "date": "2026-12-05",
       "region": "Ayacucho",
-      "anomaly_score": 0.5394108411777229,
+      "anomaly_score": 0.5443811518128824,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7931284525892228,
         "tmax": 0.719744471680727,
-        "soil": 1.1152530893874593
+        "soil": 1.4037872699843845
       }
     },
     {
       "date": "2026-12-06",
       "region": "Ayacucho",
-      "anomaly_score": 0.5240205031819752,
+      "anomaly_score": 0.5192182591789187,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.461143209668807,
         "tmax": 2.004040851170528,
-        "soil": 1.2779434231419804
+        "soil": 1.1797662683203713
       }
     },
     {
       "date": "2026-11-30",
       "region": "Cajamarca",
-      "anomaly_score": 0.6590853836912386,
+      "anomaly_score": 0.6624788779301536,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.9224408004678115,
         "tmax": -0.6511670986224365,
-        "soil": 0.48505894096144164
+        "soil": 1.270186523408667
       }
     },
     {
       "date": "2026-12-01",
       "region": "Cajamarca",
-      "anomaly_score": 0.6534812663030406,
+      "anomaly_score": 0.6575465736261352,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.017358909574198,
         "tmax": 0.625949619117591,
-        "soil": 0.6204319117237358
+        "soil": 1.3056541848340422
       }
     },
     {
       "date": "2026-12-02",
       "region": "Cajamarca",
-      "anomaly_score": 0.6461827526006048,
+      "anomaly_score": 0.6444073393301321,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.745615425287304,
         "tmax": 0.7239661707526004,
-        "soil": 0.2728253267256404
+        "soil": 1.233156117761748
       }
     },
     {
       "date": "2026-12-03",
       "region": "Cajamarca",
-      "anomaly_score": 0.6395287293825861,
+      "anomaly_score": 0.6487328573595421,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.360515062570849,
         "tmax": 1.3217977035077795,
-        "soil": 0.6626439610645725
+        "soil": 1.2551217035394688
       }
     },
     {
       "date": "2026-12-04",
       "region": "Cajamarca",
-      "anomaly_score": 0.6428629271454225,
+      "anomaly_score": 0.6590705839487487,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.417739846646061,
         "tmax": 0.1865346709911748,
-        "soil": 1.1641577663917573
+        "soil": 1.536115209620569
       }
     },
     {
       "date": "2026-12-05",
       "region": "Cajamarca",
-      "anomaly_score": 0.6130759152552867,
+      "anomaly_score": 0.6392753083983375,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.3410834357483075,
         "tmax": -0.4823823200480003,
-        "soil": 0.5769880047608872
+        "soil": 1.5483065605187125
       }
     },
     {
       "date": "2026-12-06",
       "region": "Cajamarca",
-      "anomaly_score": 0.62588430213186,
+      "anomaly_score": 0.631959768972475,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.4639020020971376,
         "tmax": 1.1985266603895266,
-        "soil": 0.9325836754053843
+        "soil": 1.3662704843779145
       }
     },
     {
       "date": "2026-11-30",
       "region": "Callao",
-      "anomaly_score": 0.6817890955581772,
+      "anomaly_score": 0.6858984258129819,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.0037845990360115,
         "tmax": 4.587601670406458,
-        "soil": 0.8407702670916579
+        "soil": 1.0105656639138165
       }
     },
     {
       "date": "2026-12-01",
       "region": "Callao",
-      "anomaly_score": 0.6910242247665792,
+      "anomaly_score": 0.6998750748652351,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.5605970924535923,
         "tmax": 5.167312305407894,
-        "soil": 1.0949448362787637
+        "soil": 1.3160713440196208
       }
     },
     {
       "date": "2026-12-02",
       "region": "Callao",
-      "anomaly_score": 0.6965527051437563,
+      "anomaly_score": 0.7029589967503,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.830106266712617,
         "tmax": 4.608501861847256,
-        "soil": 0.8456712395028456
+        "soil": 1.0164563984371333
       }
     },
     {
       "date": "2026-12-03",
       "region": "Callao",
-      "anomaly_score": 0.6988069692176189,
+      "anomaly_score": 0.6992121950225064,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.6790985344763505,
         "tmax": 6.38873284518484,
-        "soil": 0.2163187822868986
+        "soil": 0.2600048341325996
       }
     },
     {
       "date": "2026-12-04",
       "region": "Callao",
-      "anomaly_score": 0.6962286708067049,
+      "anomaly_score": 0.6933844561147613,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.4387273681313517,
         "tmax": 4.42028681604989,
-        "soil": -0.16933704675896322
+        "soil": -0.20353503421942612
       }
     },
     {
       "date": "2026-12-05",
       "region": "Callao",
-      "anomaly_score": 0.7183383683307409,
+      "anomaly_score": 0.7132568632906048,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.542137870029547,
         "tmax": 5.492318403878563,
-        "soil": -0.30521228188292215
+        "soil": -0.36685057065896615
       }
     },
     {
       "date": "2026-12-06",
       "region": "Callao",
-      "anomaly_score": 0.7216671135524987,
+      "anomaly_score": 0.7158615713703788,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.843516041951534,
         "tmax": 5.688672630040273,
-        "soil": -0.44412949988278994
+        "soil": -0.5338224250784951
       }
     },
     {
       "date": "2026-11-30",
       "region": "Cusco",
-      "anomaly_score": 0.5564401579482349,
+      "anomaly_score": 0.5421331954817185,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.023016595712110482,
         "tmax": 1.447360789680704,
-        "soil": -1.3476448385020283
+        "soil": 0.5138822504999554
       }
     },
     {
       "date": "2026-12-01",
       "region": "Cusco",
-      "anomaly_score": 0.5038724660884988,
+      "anomaly_score": 0.5138204455465787,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.4175391856667288,
         "tmax": 1.144165825162433,
-        "soil": 0.1421190759503097
+        "soil": 0.8055307812238648
       }
     },
     {
       "date": "2026-12-02",
       "region": "Cusco",
-      "anomaly_score": 0.5096452058481289,
+      "anomaly_score": 0.518367242587544,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.9928827254254348,
         "tmax": 0.5742831841029544,
-        "soil": 0.3689599974420553
+        "soil": 0.8890258446334005
       }
     },
     {
       "date": "2026-12-03",
       "region": "Cusco",
-      "anomaly_score": 0.5440476920209354,
+      "anomaly_score": 0.553668284948089,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.8222982616064336,
         "tmax": 1.3386301331994857,
-        "soil": 0.5820726217515816
+        "soil": 0.8584309430081882
       }
     },
     {
       "date": "2026-12-04",
       "region": "Cusco",
-      "anomaly_score": 0.4819473301019525,
+      "anomaly_score": 0.49385367917132744,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.2843549367362947,
         "tmax": -0.8622730525995512,
-        "soil": 0.616479550456023
+        "soil": 0.9602015736184736
       }
     },
     {
       "date": "2026-12-05",
       "region": "Cusco",
-      "anomaly_score": 0.5455326735974151,
+      "anomaly_score": 0.5505256946135609,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.337589685021463,
         "tmax": 1.4227930192242038,
-        "soil": 0.17035244806438424
+        "soil": 0.6476943103007479
       }
     },
     {
       "date": "2026-12-06",
       "region": "Cusco",
-      "anomaly_score": 0.5736622986238428,
+      "anomaly_score": 0.5768132377003503,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.3726901978178403,
         "tmax": 2.647564115726575,
-        "soil": 0.6164766531385074
+        "soil": 0.5288277069880173
       }
     },
     {
       "date": "2026-11-30",
       "region": "Huánuco",
-      "anomaly_score": 0.5449847548797698,
+      "anomaly_score": 0.5322640585680952,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.6549674577233757,
         "tmax": -0.6374825612744246,
-        "soil": 1.288487042821194
+        "soil": 0.4339996873226311
       }
     },
     {
       "date": "2026-12-01",
       "region": "Huánuco",
-      "anomaly_score": 0.5660660918784052,
+      "anomaly_score": 0.5561951908146421,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.1694567811710534,
         "tmax": 0.6933367504992975,
-        "soil": 1.332512828679708
+        "soil": 1.0227228738455267
       }
     },
     {
       "date": "2026-12-02",
       "region": "Huánuco",
-      "anomaly_score": 0.5847634302547422,
-      "is_anomaly": true,
+      "anomaly_score": 0.5805438937365274,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 2.7678551663112136,
         "tmax": 0.33427631510127537,
-        "soil": 1.4420669186237551
+        "soil": 1.0847386302027364
       }
     },
     {
       "date": "2026-12-03",
       "region": "Huánuco",
-      "anomaly_score": 0.5912849348143178,
+      "anomaly_score": 0.596347671218409,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.7202907078211895,
         "tmax": 2.1879373823964032,
-        "soil": 0.9390312286672076
+        "soil": 0.6462317264485967
       }
     },
     {
       "date": "2026-12-04",
       "region": "Huánuco",
-      "anomaly_score": 0.6243028311413454,
+      "anomaly_score": 0.620724215211213,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.9163995372632825,
         "tmax": -1.4953788871692837,
-        "soil": 1.371343257528346
+        "soil": 1.1164594173508342
       }
     },
     {
       "date": "2026-12-05",
       "region": "Huánuco",
-      "anomaly_score": 0.593405330014775,
+      "anomaly_score": 0.5931308933526763,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.052739352765679,
         "tmax": 0.4473007183411334,
-        "soil": 1.1005710352395317
+        "soil": 0.9925994124425992
       }
     },
     {
       "date": "2026-12-06",
       "region": "Huánuco",
-      "anomaly_score": 0.6094958048892951,
+      "anomaly_score": 0.5983902400992014,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.093592299075276,
         "tmax": 1.6129422102189264,
-        "soil": 1.2374261385862755
+        "soil": 0.6602379812638269
       }
     },
     {
       "date": "2026-11-30",
       "region": "Huancavelica",
-      "anomaly_score": 0.4850109338322054,
+      "anomaly_score": 0.48569693589691026,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.4362261516743617,
         "tmax": 0.08787860847899076,
-        "soil": 0.5364253314944543
+        "soil": 0.6770212498558237
       }
     },
     {
       "date": "2026-12-01",
       "region": "Huancavelica",
-      "anomaly_score": 0.5012831703909758,
+      "anomaly_score": 0.4920467499769331,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7870229132404836,
         "tmax": 1.1382466146618924,
-        "soil": 0.8285879528609893
+        "soil": 0.8203373686401929
       }
     },
     {
       "date": "2026-12-02",
       "region": "Huancavelica",
-      "anomaly_score": 0.5046878932818029,
+      "anomaly_score": 0.5086396214534087,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.0826707968115703,
         "tmax": 0.010031255207037236,
-        "soil": 0.7899683237419997
+        "soil": 0.9834613748426794
       }
     },
     {
       "date": "2026-12-03",
       "region": "Huancavelica",
-      "anomaly_score": 0.5060543248837002,
+      "anomaly_score": 0.517551381629081,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.492145239992039,
         "tmax": 2.5750107720281963,
-        "soil": 0.39250335664503067
+        "soil": 0.3079571954044236
       }
     },
     {
       "date": "2026-12-04",
       "region": "Huancavelica",
-      "anomaly_score": 0.5103551205668888,
+      "anomaly_score": 0.5052839547267629,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.908359868916687,
         "tmax": -1.162365497434735,
-        "soil": 1.0245147297683448
+        "soil": 0.7968117553704362
       }
     },
     {
       "date": "2026-12-05",
       "region": "Huancavelica",
-      "anomaly_score": 0.536393519707722,
+      "anomaly_score": 0.5337658705726698,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.3863867035216213,
         "tmax": 0.9430240985580414,
-        "soil": 0.9806394018941196
+        "soil": 0.8915499392220012
       }
     },
     {
       "date": "2026-12-06",
       "region": "Huancavelica",
-      "anomaly_score": 0.5632856236941287,
+      "anomaly_score": 0.5739611162826487,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.5286186616985518,
         "tmax": 2.0255282779652743,
-        "soil": 0.9333915513544889
+        "soil": 1.0207833861375664
       }
     },
     {
       "date": "2026-11-30",
       "region": "Ica",
-      "anomaly_score": 0.613256159960131,
+      "anomaly_score": 0.6146385522734761,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.04143493581113859,
         "tmax": 3.75104814089302,
-        "soil": 0.993179041952531
+        "soil": 1.187733457734232
       }
     },
     {
       "date": "2026-12-01",
       "region": "Ica",
-      "anomaly_score": 0.6199067831968178,
+      "anomaly_score": 0.6207757625740994,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.24254799099066823,
         "tmax": 3.5175200415017858,
-        "soil": 0.9799809023501406
+        "soil": 1.3929468414200086
       }
     },
     {
       "date": "2026-12-02",
       "region": "Ica",
-      "anomaly_score": 0.606086603998459,
+      "anomaly_score": 0.626845187009061,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.6458120506435937,
         "tmax": 2.2247092006692886,
-        "soil": 1.0185743233585791
+        "soil": 1.812697520103606
       }
     },
     {
       "date": "2026-12-03",
       "region": "Ica",
-      "anomaly_score": 0.6183923221107007,
+      "anomaly_score": 0.6204289409846142,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.47205933885037915,
         "tmax": 3.700443485560915,
-        "soil": 0.9402078339921183
+        "soil": 1.329858773170015
       }
     },
     {
       "date": "2026-12-04",
       "region": "Ica",
-      "anomaly_score": 0.6124270875267918,
+      "anomaly_score": 0.6101394235978415,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.4963888702986046,
         "tmax": 2.7987698723466288,
-        "soil": 0.9199593842091337
+        "soil": 0.8195284397239884
       }
     },
     {
       "date": "2026-12-05",
       "region": "Ica",
-      "anomaly_score": 0.6119432309720048,
+      "anomaly_score": 0.6169809194934122,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.8442056786731936,
         "tmax": 3.638946693597331,
-        "soil": 0.9018448203550053
+        "soil": 1.1451355764947002
       }
     },
     {
       "date": "2026-12-06",
       "region": "Ica",
-      "anomaly_score": 0.607539371441652,
+      "anomaly_score": 0.6169993469024703,
       "is_anomaly": true,
       "z": {
         "precip_7d": 0.8804093500432494,
         "tmax": 3.9727891590470774,
-        "soil": 0.8839613985686606
+        "soil": 1.2909230694421008
       }
     },
     {
       "date": "2026-11-30",
       "region": "Junín",
-      "anomaly_score": 0.5227250988461777,
+      "anomaly_score": 0.4951454722001227,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.5215697868301268,
         "tmax": -0.37002231444113043,
-        "soil": 1.196944496122456
+        "soil": 0.6025150790424713
       }
     },
     {
       "date": "2026-12-01",
       "region": "Junín",
-      "anomaly_score": 0.5386238739127298,
+      "anomaly_score": 0.5371793718386388,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.8540760958447096,
         "tmax": 1.5033721474259905,
-        "soil": 0.5788659383517814
+        "soil": 0.8271821584803146
       }
     },
     {
       "date": "2026-12-02",
       "region": "Junín",
-      "anomaly_score": 0.5249717935888888,
+      "anomaly_score": 0.514487055071651,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.5510057455836896,
         "tmax": -0.16572702878562645,
-        "soil": 1.3068158257264493
+        "soil": 1.0855324708586906
       }
     },
     {
       "date": "2026-12-03",
       "region": "Junín",
-      "anomaly_score": 0.5245865041424934,
+      "anomaly_score": 0.5390458851976447,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.70762787251898,
         "tmax": 2.728857525762028,
-        "soil": 0.5394657913284181
+        "soil": 0.6158316632542765
       }
     },
     {
       "date": "2026-12-04",
       "region": "Junín",
-      "anomaly_score": 0.5955777148529287,
+      "anomaly_score": 0.6163000199440194,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.856944419544583,
         "tmax": -2.333513871519143,
-        "soil": 0.8605338370950948
+        "soil": 1.357593027812865
       }
     },
     {
       "date": "2026-12-05",
       "region": "Junín",
-      "anomaly_score": 0.5555043524871638,
+      "anomaly_score": 0.559077709112601,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.91033454527602,
         "tmax": 1.0784794186793583,
-        "soil": -0.4443854438760221
+        "soil": 0.7312587208511144
       }
     },
     {
       "date": "2026-12-06",
       "region": "Junín",
-      "anomaly_score": 0.5717723624395163,
+      "anomaly_score": 0.578380226603091,
       "is_anomaly": false,
       "z": {
         "precip_7d": 3.1831470955519445,
         "tmax": 1.822917954997644,
-        "soil": 0.7765488904152205
+        "soil": 0.9495927004599591
       }
     },
     {
       "date": "2026-11-30",
       "region": "La Libertad",
-      "anomaly_score": 0.6949545555789398,
+      "anomaly_score": 0.7201374398774316,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.055210498206705,
         "tmax": 1.8516485985703839,
-        "soil": 1.9193540249139245
+        "soil": 3.363423139887786
       }
     },
     {
       "date": "2026-12-01",
       "region": "La Libertad",
-      "anomaly_score": 0.7027276078862552,
+      "anomaly_score": 0.7303234979290202,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.329989216761564,
         "tmax": 2.1807777893098734,
-        "soil": 1.8407749923776875
+        "soil": 3.375747554186542
       }
     },
     {
       "date": "2026-12-02",
       "region": "La Libertad",
-      "anomaly_score": 0.7038575589379417,
+      "anomaly_score": 0.7237647675996297,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.960031394303669,
         "tmax": 3.963136561998426,
-        "soil": 1.5810399604553136
+        "soil": 2.8452008638917494
       }
     },
     {
       "date": "2026-12-03",
       "region": "La Libertad",
-      "anomaly_score": 0.690861421590204,
+      "anomaly_score": 0.7117997267282367,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.484308689908813,
         "tmax": 4.297006973083792,
-        "soil": 1.3615465403744993
+        "soil": 2.4562960648747487
       }
     },
     {
       "date": "2026-12-04",
       "region": "La Libertad",
-      "anomaly_score": 0.7073459439162593,
+      "anomaly_score": 0.7270818321073019,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.4471995391460166,
         "tmax": 2.474278574668371,
-        "soil": 1.4576931394590296
+        "soil": 2.6398282344104254
       }
     },
     {
       "date": "2026-12-05",
       "region": "La Libertad",
-      "anomaly_score": 0.70511986211823,
+      "anomaly_score": 0.7333152344074152,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.729612361878385,
         "tmax": 1.990392637703535,
-        "soil": 1.855912315651215
+        "soil": 3.8416061093468765
       }
     },
     {
       "date": "2026-12-06",
       "region": "La Libertad",
-      "anomaly_score": 0.7249617271174955,
+      "anomaly_score": 0.7468578933468134,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.296369495266052,
         "tmax": 3.5541262721641553,
-        "soil": 1.8222826868799327
+        "soil": 3.947200799211903
       }
     },
     {
       "date": "2026-11-30",
       "region": "Lambayeque",
-      "anomaly_score": 0.7270318248986921,
+      "anomaly_score": 0.7251009680154966,
       "is_anomaly": true,
       "z": {
         "precip_7d": 16.654522627419485,
         "tmax": 0.014615856924779753,
-        "soil": 6.754560008182168
+        "soil": 7.24036858079782
       }
     },
     {
       "date": "2026-12-01",
       "region": "Lambayeque",
-      "anomaly_score": 0.7400870674348049,
+      "anomaly_score": 0.7321044527260087,
       "is_anomaly": true,
       "z": {
         "precip_7d": 18.183001591256545,
         "tmax": 1.3767161759635398,
-        "soil": 9.148756957210685
+        "soil": 7.209073082189968
       }
     },
     {
       "date": "2026-12-02",
       "region": "Lambayeque",
-      "anomaly_score": 0.749080480488544,
+      "anomaly_score": 0.7427915600641037,
       "is_anomaly": true,
       "z": {
         "precip_7d": 18.258881024719415,
         "tmax": 1.91077827990085,
-        "soil": 7.684839687531438
+        "soil": 7.051819248002599
       }
     },
     {
       "date": "2026-12-03",
       "region": "Lambayeque",
-      "anomaly_score": 0.7592940905605137,
+      "anomaly_score": 0.7526067964829696,
       "is_anomaly": true,
       "z": {
         "precip_7d": 16.578761388865622,
         "tmax": 2.9350646222918084,
-        "soil": 6.755597830175562
+        "soil": 6.608389142481465
       }
     },
     {
       "date": "2026-12-04",
       "region": "Lambayeque",
-      "anomaly_score": 0.7567297904779671,
+      "anomaly_score": 0.7526067964829696,
       "is_anomaly": true,
       "z": {
         "precip_7d": 16.480399004299347,
         "tmax": 3.0805908899476067,
-        "soil": 5.290782477098212
+        "soil": 7.087361933600058
       }
     },
     {
       "date": "2026-12-05",
       "region": "Lambayeque",
-      "anomaly_score": 0.7307241398992005,
+      "anomaly_score": 0.7277865091050165,
       "is_anomaly": true,
       "z": {
         "precip_7d": 19.278585239807516,
         "tmax": 0.09383624242935751,
-        "soil": 9.56232072911686
+        "soil": 8.370129366008113
       }
     },
     {
       "date": "2026-12-06",
       "region": "Lambayeque",
-      "anomaly_score": 0.7445578910206101,
+      "anomaly_score": 0.7379493071250439,
       "is_anomaly": true,
       "z": {
         "precip_7d": 20.096052280464868,
         "tmax": 1.6551442480731802,
-        "soil": 8.621581717669883
+        "soil": 7.724599421361964
       }
     },
     {
       "date": "2026-11-30",
       "region": "Lima",
-      "anomaly_score": 0.7092211522977527,
+      "anomaly_score": 0.7296516759974636,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.9942462470052953,
         "tmax": 2.3399957554594337,
-        "soil": 1.4468257601817427
+        "soil": 2.7399391770480253
       }
     },
     {
       "date": "2026-12-01",
       "region": "Lima",
-      "anomaly_score": 0.7216567531846191,
+      "anomaly_score": 0.7377942169199664,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.399398136093014,
         "tmax": 2.74124443770329,
-        "soil": 1.7544977176696688
+        "soil": 2.8170039313552886
       }
     },
     {
       "date": "2026-12-02",
       "region": "Lima",
-      "anomaly_score": 0.6884477205355422,
+      "anomaly_score": 0.7173416451322193,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.615799126814648,
         "tmax": 1.3914632673894738,
-        "soil": 1.0665957380477131
+        "soil": 2.7369449617758157
       }
     },
     {
       "date": "2026-12-03",
       "region": "Lima",
-      "anomaly_score": 0.6805770465546268,
+      "anomaly_score": 0.7095838606280194,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.0623428994069313,
         "tmax": 2.761541952607351,
-        "soil": 0.38393751860863967
+        "soil": 2.265533568465626
       }
     },
     {
       "date": "2026-12-04",
       "region": "Lima",
-      "anomaly_score": 0.6631405538943715,
+      "anomaly_score": 0.6928321755386978,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.521478866023902,
         "tmax": 1.2903083467366252,
-        "soil": 0.10111587686976098
+        "soil": 2.2025402371212053
       }
     },
     {
       "date": "2026-12-05",
       "region": "Lima",
-      "anomaly_score": 0.7032920702915967,
+      "anomaly_score": 0.7170699334960511,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.5569998990307212,
         "tmax": 2.0173096287908816,
-        "soil": 2.4661247249566443
+        "soil": 2.641796588923553
       }
     },
     {
       "date": "2026-12-06",
       "region": "Lima",
-      "anomaly_score": 0.7318647735735129,
+      "anomaly_score": 0.7226233436575786,
       "is_anomaly": true,
       "z": {
         "precip_7d": 2.563783008527979,
         "tmax": 2.4905434977584227,
-        "soil": 3.8064211007427144
+        "soil": 2.685963474671335
       }
     },
     {
       "date": "2026-11-30",
       "region": "Loreto",
-      "anomaly_score": 0.5438068241031035,
+      "anomaly_score": 0.5435193988455131,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.5513813859365806,
         "tmax": -0.855236147376142,
-        "soil": 0.5811328774702313
+        "soil": 0.5827486352194414
       }
     },
     {
       "date": "2026-12-01",
       "region": "Loreto",
-      "anomaly_score": 0.5366499198179352,
+      "anomaly_score": 0.5424382719876432,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.034784475190245,
         "tmax": -0.07803348995908391,
-        "soil": 0.24470596771825406
+        "soil": 0.9801392117229535
       }
     },
     {
       "date": "2026-12-02",
       "region": "Loreto",
-      "anomaly_score": 0.5476822786844875,
+      "anomaly_score": 0.5442364608280578,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.0205592449361207,
         "tmax": 0.05183372959393651,
-        "soil": -0.4834522098217457
+        "soil": 0.6192482317119639
       }
     },
     {
       "date": "2026-12-03",
       "region": "Loreto",
-      "anomaly_score": 0.5626750943682755,
+      "anomaly_score": 0.5264263981790963,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.0297813533102214,
         "tmax": 1.1813919267820514,
-        "soil": -1.4664478201692148
+        "soil": 0.34175694563241577
       }
     },
     {
       "date": "2026-12-04",
       "region": "Loreto",
-      "anomaly_score": 0.566541719248277,
+      "anomaly_score": 0.5876784784131569,
       "is_anomaly": false,
       "z": {
         "precip_7d": 3.340570543637643,
         "tmax": -1.417090540793907,
-        "soil": 0.6741069285169132
+        "soil": 1.291287960771958
       }
     },
     {
       "date": "2026-12-05",
       "region": "Loreto",
-      "anomaly_score": 0.6091811677571888,
+      "anomaly_score": 0.6054647720649298,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.594030748499006,
         "tmax": -2.8065213907730846,
-        "soil": 1.2856480931246361
+        "soil": 1.4424989376718862
       }
     },
     {
       "date": "2026-12-06",
       "region": "Loreto",
-      "anomaly_score": 0.5152693271064653,
+      "anomaly_score": 0.5207890649639675,
       "is_anomaly": false,
       "z": {
         "precip_7d": 4.174481762557528,
         "tmax": 0.18716816740767192,
-        "soil": 0.3250800612977359
+        "soil": 0.6691173588631523
       }
     },
     {
       "date": "2026-11-30",
       "region": "Madre de Dios",
-      "anomaly_score": 0.5417611294221619,
+      "anomaly_score": 0.5399390400342591,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.5074704844060163,
         "tmax": -1.001616321547951,
-        "soil": 0.8146966609291341
+        "soil": 0.46419071046216687
       }
     },
     {
       "date": "2026-12-01",
       "region": "Madre de Dios",
-      "anomaly_score": 0.5373119015140638,
+      "anomaly_score": 0.5547375643764911,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.529203695896287,
         "tmax": 1.3482564411360596,
-        "soil": 0.4518535609318258
+        "soil": 1.114194173988199
       }
     },
     {
       "date": "2026-12-02",
       "region": "Madre de Dios",
-      "anomaly_score": 0.5436767057235785,
+      "anomaly_score": 0.5383603677560809,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.3500672144320158,
         "tmax": -0.20800958213695353,
-        "soil": 0.5912302127366836
+        "soil": 0.3853475015271317
       }
     },
     {
       "date": "2026-12-03",
       "region": "Madre de Dios",
-      "anomaly_score": 0.43719328615245534,
+      "anomaly_score": 0.4292092931143339,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.138816115457782,
         "tmax": -0.15956734601405262,
-        "soil": 0.9916164661801344
+        "soil": 0.7952786384929569
       }
     },
     {
       "date": "2026-12-04",
       "region": "Madre de Dios",
-      "anomaly_score": 0.572151433303205,
+      "anomaly_score": 0.5530272278830137,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.211683873872267,
         "tmax": -2.6036884637943327,
-        "soil": 1.6218847064903412
+        "soil": 0.8367843060478424
       }
     },
     {
       "date": "2026-12-05",
       "region": "Madre de Dios",
-      "anomaly_score": 0.45382085260205035,
+      "anomaly_score": 0.46629932860820805,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.2396491932658615,
         "tmax": -0.5220149528891507,
-        "soil": 0.5203707893567324
+        "soil": -0.32739902712901614
       }
     },
     {
       "date": "2026-12-06",
       "region": "Madre de Dios",
-      "anomaly_score": 0.44467105407938556,
+      "anomaly_score": 0.4941923770677135,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7668278346144735,
         "tmax": 1.0253149810918187,
-        "soil": -0.19287272718677934
+        "soil": -1.1944845025268191
       }
     },
     {
       "date": "2026-11-30",
       "region": "Moquegua",
-      "anomaly_score": 0.5566082797492982,
+      "anomaly_score": 0.5568969730423058,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.9479404380196539,
         "tmax": 1.2610082617545753,
-        "soil": -0.24908467249138538
+        "soil": 0.8997941790130091
       }
     },
     {
       "date": "2026-12-01",
       "region": "Moquegua",
-      "anomaly_score": 0.543885244943209,
+      "anomaly_score": 0.555126413223846,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.754164287295711,
         "tmax": 1.6276640315271496,
-        "soil": -0.24848936318976383
+        "soil": 0.8438712247529253
       }
     },
     {
       "date": "2026-12-02",
       "region": "Moquegua",
-      "anomaly_score": 0.503800340894237,
+      "anomaly_score": 0.5086708586930666,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.29413966590790297,
         "tmax": 1.2637733320532971,
-        "soil": -0.25224406095266305
+        "soil": 0.5559751215250086
       }
     },
     {
       "date": "2026-12-03",
       "region": "Moquegua",
-      "anomaly_score": 0.4873694219237053,
+      "anomaly_score": 0.48877548631015416,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.1654253734062182,
         "tmax": 0.09693568288638948,
-        "soil": -0.25937962556648664
+        "soil": 0.33678707533556224
       }
     },
     {
       "date": "2026-12-04",
       "region": "Moquegua",
-      "anomaly_score": 0.5139436589068583,
+      "anomaly_score": 0.5080660563309859,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.17635199290621875,
         "tmax": 1.552899537540004,
-        "soil": -0.27156781639779837
+        "soil": 0.0727279420399166
       }
     },
     {
       "date": "2026-12-05",
       "region": "Moquegua",
-      "anomaly_score": 0.47221338888413267,
+      "anomaly_score": 0.47229612215573347,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.18941924786911288,
         "tmax": 0.5125317880171373,
-        "soil": -0.28065920025293906
+        "soil": -0.08774475966720656
       }
     },
     {
       "date": "2026-12-06",
       "region": "Moquegua",
-      "anomaly_score": 0.48269029370601957,
+      "anomaly_score": 0.4846681810620547,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.32744070247246687,
         "tmax": 1.2385141345119335,
-        "soil": -0.2630497284944637
+        "soil": -0.20675275541894023
       }
     },
     {
       "date": "2026-11-30",
       "region": "Pasco",
-      "anomaly_score": 0.5376974208932778,
+      "anomaly_score": 0.5334710706587511,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.5194631466421472,
         "tmax": 0.07503945575902672,
-        "soil": 0.5768508471335501
+        "soil": 0.29083229738519095
       }
     },
     {
       "date": "2026-12-01",
       "region": "Pasco",
-      "anomaly_score": 0.5840511449104622,
-      "is_anomaly": true,
+      "anomaly_score": 0.5717733975320028,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 0.7985054850260428,
         "tmax": 1.8090220995758959,
-        "soil": 0.8160716066875909
+        "soil": 0.7206780124913398
       }
     },
     {
       "date": "2026-12-02",
       "region": "Pasco",
-      "anomaly_score": 0.49729808068441816,
+      "anomaly_score": 0.48848131077656554,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.0499075554667174,
         "tmax": 0.09608568518721745,
-        "soil": 0.7226269961340354
+        "soil": 0.9923752699585336
       }
     },
     {
       "date": "2026-12-03",
       "region": "Pasco",
-      "anomaly_score": 0.499668872651858,
+      "anomaly_score": 0.5017373513054492,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.1925832230449842,
         "tmax": 2.0056060188351332,
-        "soil": -0.008822344626726767
+        "soil": -0.11096186879854648
       }
     },
     {
       "date": "2026-12-04",
       "region": "Pasco",
-      "anomaly_score": 0.6307355390932605,
+      "anomaly_score": 0.6358652294064309,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.874366099956379,
         "tmax": -2.4094305951768713,
-        "soil": 0.7958296246126414
+        "soil": 0.8002023269834704
       }
     },
     {
       "date": "2026-12-05",
       "region": "Pasco",
-      "anomaly_score": 0.5731825735082693,
+      "anomaly_score": 0.5693162626202035,
       "is_anomaly": false,
       "z": {
         "precip_7d": 3.882081458234019,
         "tmax": 0.9960216270205347,
-        "soil": 0.619709231611737
+        "soil": 0.4371642565819734
       }
     },
     {
       "date": "2026-12-06",
       "region": "Pasco",
-      "anomaly_score": 0.5944934962398472,
+      "anomaly_score": 0.6020307873814761,
       "is_anomaly": true,
       "z": {
         "precip_7d": 3.782252093522347,
         "tmax": 1.593508288444209,
-        "soil": 0.607028706644756
+        "soil": 0.9589380240901715
       }
     },
     {
       "date": "2026-11-30",
       "region": "Piura",
-      "anomaly_score": 0.7340758283355657,
+      "anomaly_score": 0.7305072333454876,
       "is_anomaly": true,
       "z": {
         "precip_7d": 22.161962652668052,
         "tmax": -1.0387151920205564,
-        "soil": 9.208613164618935
+        "soil": 8.39767741564705
       }
     },
     {
       "date": "2026-12-01",
       "region": "Piura",
-      "anomaly_score": 0.7349510374428683,
+      "anomaly_score": 0.722997323020843,
       "is_anomaly": true,
       "z": {
         "precip_7d": 22.939816254214765,
         "tmax": 0.9173614889381368,
-        "soil": 8.491772755410162
+        "soil": 7.693418422982761
       }
     },
     {
       "date": "2026-12-02",
       "region": "Piura",
-      "anomaly_score": 0.7457342539254741,
+      "anomaly_score": 0.7406169781358267,
       "is_anomaly": true,
       "z": {
         "precip_7d": 23.682993893408984,
         "tmax": 1.7890304363690472,
-        "soil": 8.35299358206336
+        "soil": 7.687261801257755
       }
     },
     {
       "date": "2026-12-03",
       "region": "Piura",
-      "anomaly_score": 0.7500948018136687,
+      "anomaly_score": 0.7439651322575401,
       "is_anomaly": true,
       "z": {
         "precip_7d": 18.43103915027679,
         "tmax": 1.9460551402688242,
-        "soil": 8.180700487315477
+        "soil": 7.549228559136146
       }
     },
     {
       "date": "2026-12-04",
       "region": "Piura",
-      "anomaly_score": 0.7479238610770212,
+      "anomaly_score": 0.7424565938779685,
       "is_anomaly": true,
       "z": {
         "precip_7d": 17.90376147060251,
         "tmax": 1.882262458842679,
-        "soil": 7.973405777521911
+        "soil": 7.743407374974297
       }
     },
     {
       "date": "2026-12-05",
       "region": "Piura",
-      "anomaly_score": 0.7387220073732431,
+      "anomaly_score": 0.7335992011442651,
       "is_anomaly": true,
       "z": {
         "precip_7d": 29.06945140876822,
         "tmax": -1.6909072833042063,
-        "soil": 8.607843941297368
+        "soil": 9.473813088489589
       }
     },
     {
       "date": "2026-12-06",
       "region": "Piura",
-      "anomaly_score": 0.742420883775577,
+      "anomaly_score": 0.7367184369479101,
       "is_anomaly": true,
       "z": {
         "precip_7d": 29.54167555075308,
         "tmax": 1.4988355183240523,
-        "soil": 7.637024682219632
+        "soil": 8.358314077493938
       }
     },
     {
       "date": "2026-11-30",
       "region": "Puno",
-      "anomaly_score": 0.5063745677607094,
+      "anomaly_score": 0.50570268211975,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7005291373762064,
         "tmax": 0.024470225413820126,
-        "soil": 1.313836960518339
+        "soil": 1.2936839172864312
       }
     },
     {
       "date": "2026-12-01",
       "region": "Puno",
-      "anomaly_score": 0.5038242383100684,
+      "anomaly_score": 0.4992498750704893,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.703730944122547,
         "tmax": 0.22845846522617366,
-        "soil": 1.3334529622160218
+        "soil": 1.2616328254610203
       }
     },
     {
       "date": "2026-12-02",
       "region": "Puno",
-      "anomaly_score": 0.49749989530491023,
+      "anomaly_score": 0.505724330915153,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.3617113454606695,
         "tmax": 0.03473019610929867,
-        "soil": 1.166348924542728
+        "soil": 1.1838771236602468
       }
     },
     {
       "date": "2026-12-03",
       "region": "Puno",
-      "anomaly_score": 0.506763608049728,
+      "anomaly_score": 0.5038819197384466,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.2549986089940024,
         "tmax": -0.9572282934968566,
-        "soil": 1.452097565777517
+        "soil": 1.3482438256415032
       }
     },
     {
       "date": "2026-12-04",
       "region": "Puno",
-      "anomaly_score": 0.5188314685589196,
+      "anomaly_score": 0.5117133715757152,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.7458066741700025,
         "tmax": -0.8767035231870047,
-        "soil": 1.6420897232874185
+        "soil": 1.4045926581811394
       }
     },
     {
       "date": "2026-12-05",
       "region": "Puno",
-      "anomaly_score": 0.5319419485377805,
+      "anomaly_score": 0.517750142585963,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.702253496701238,
         "tmax": 0.6622702029134728,
-        "soil": 1.6028347768233369
+        "soil": 1.2344712127843311
       }
     },
     {
       "date": "2026-12-06",
       "region": "Puno",
-      "anomaly_score": 0.5128979808239467,
+      "anomaly_score": 0.5079390501676636,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.2323444779904866,
         "tmax": 1.319305748109259,
-        "soil": 1.1107842783751907
+        "soil": 0.8211297482235184
       }
     },
     {
       "date": "2026-11-30",
       "region": "San Martín",
-      "anomaly_score": 0.5893397414285422,
-      "is_anomaly": true,
+      "anomaly_score": 0.5676969231656652,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 1.3128276652855289,
         "tmax": -1.2490915642552411,
-        "soil": 1.5560906567680646
+        "soil": 0.8916393024360029
       }
     },
     {
       "date": "2026-12-01",
       "region": "San Martín",
-      "anomaly_score": 0.5431159053068908,
+      "anomaly_score": 0.5542964334802322,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.9595900968697575,
         "tmax": 0.12760826123915758,
-        "soil": 0.36810254797133357
+        "soil": 0.8755497940382683
       }
     },
     {
       "date": "2026-12-02",
       "region": "San Martín",
-      "anomaly_score": 0.5774403033384311,
+      "anomaly_score": 0.5869550653337922,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.807591225661963,
         "tmax": -0.16327578261660045,
-        "soil": 0.7918822953813054
+        "soil": 0.6654565167679243
       }
     },
     {
       "date": "2026-12-03",
       "region": "San Martín",
-      "anomaly_score": 0.5731446900417796,
+      "anomaly_score": 0.5795642454752878,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.4388121593583487,
         "tmax": 1.0611275916614094,
-        "soil": 0.03244806310595568
+        "soil": 0.41125492079298853
       }
     },
     {
       "date": "2026-12-04",
       "region": "San Martín",
-      "anomaly_score": 0.6279462444921322,
+      "anomaly_score": 0.6226010222248761,
       "is_anomaly": true,
       "z": {
         "precip_7d": 4.141575549869225,
         "tmax": -1.8048931419548564,
-        "soil": -0.18125999160841577
+        "soil": 1.021385403869558
       }
     },
     {
       "date": "2026-12-05",
       "region": "San Martín",
-      "anomaly_score": 0.5863267435815095,
-      "is_anomaly": true,
+      "anomaly_score": 0.5850067088781532,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 4.4226250942582475,
         "tmax": -1.1088947370730842,
-        "soil": 0.09711566752843025
+        "soil": 0.10036722332556876
       }
     },
     {
       "date": "2026-12-06",
       "region": "San Martín",
-      "anomaly_score": 0.6028090209063957,
-      "is_anomaly": true,
+      "anomaly_score": 0.5882239903412183,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 3.8705054380235597,
         "tmax": 1.3109344668357836,
-        "soil": -1.409313694258413
+        "soil": -0.8636762889633154
       }
     },
     {
       "date": "2026-11-30",
       "region": "Tacna",
-      "anomaly_score": 0.5179520088818987,
+      "anomaly_score": 0.5085749594036958,
       "is_anomaly": false,
       "z": {
         "precip_7d": 0.014852260924093957,
         "tmax": 1.699429050755305,
-        "soil": -0.31971023310785873
+        "soil": 0.10516815089364208
       }
     },
     {
       "date": "2026-12-01",
       "region": "Tacna",
-      "anomaly_score": 0.5172159857553861,
+      "anomaly_score": 0.5064626450747947,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.05690801770637358,
         "tmax": 1.9075450395039424,
-        "soil": -0.2979984517134521
+        "soil": -0.03145479489866638
       }
     },
     {
       "date": "2026-12-02",
       "region": "Tacna",
-      "anomaly_score": 0.49417437288432026,
+      "anomaly_score": 0.4899112006793306,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.28613160971219154,
         "tmax": 1.8699823178604538,
-        "soil": -0.3335504528011941
+        "soil": -0.2326504625989897
       }
     },
     {
       "date": "2026-12-03",
       "region": "Tacna",
-      "anomaly_score": 0.4506987834572155,
+      "anomaly_score": 0.4552709332189537,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.5219238355464115,
         "tmax": 0.7944330368757034,
-        "soil": -0.3437791833579661
+        "soil": -0.3644160586905649
       }
     },
     {
       "date": "2026-12-04",
       "region": "Tacna",
-      "anomaly_score": 0.4587483656042439,
+      "anomaly_score": 0.465403870483795,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.3765016294980752,
         "tmax": 1.6288372900951003,
-        "soil": -0.356366988763162
+        "soil": -0.3266655416360312
       }
     },
     {
       "date": "2026-12-05",
       "region": "Tacna",
-      "anomaly_score": 0.4275921697671823,
+      "anomaly_score": 0.434905452298433,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.41004398435871103,
         "tmax": 1.2501484899631532,
-        "soil": -0.36731625381697597
+        "soil": -0.36095915096822045
       }
     },
     {
       "date": "2026-12-06",
       "region": "Tacna",
-      "anomaly_score": 0.44937645228512885,
+      "anomaly_score": 0.465191490519961,
       "is_anomaly": false,
       "z": {
         "precip_7d": -0.7185797817296689,
         "tmax": 1.601466453905039,
-        "soil": -0.3782668048333201
+        "soil": -0.5486554734806243
       }
     },
     {
       "date": "2026-11-30",
       "region": "Tumbes",
-      "anomaly_score": 0.7198637717331106,
+      "anomaly_score": 0.726171596129838,
       "is_anomaly": true,
       "z": {
         "precip_7d": 35.8920322686369,
         "tmax": -0.2992713532612223,
-        "soil": 5.752272432733131
+        "soil": 5.084393232156252
       }
     },
     {
       "date": "2026-12-01",
       "region": "Tumbes",
-      "anomaly_score": 0.7293370005462827,
+      "anomaly_score": 0.7224528673434566,
       "is_anomaly": true,
       "z": {
         "precip_7d": 35.195405521791535,
         "tmax": 0.9468343967088133,
-        "soil": 5.1258047426864914
+        "soil": 4.984220036574501
       }
     },
     {
       "date": "2026-12-02",
       "region": "Tumbes",
-      "anomaly_score": 0.7357111499990155,
+      "anomaly_score": 0.7310070200653273,
       "is_anomaly": true,
       "z": {
         "precip_7d": 33.01141293819424,
         "tmax": 1.6032685223483016,
-        "soil": 5.258132741880873
+        "soil": 4.843291694728981
       }
     },
     {
       "date": "2026-12-03",
       "region": "Tumbes",
-      "anomaly_score": 0.7375385801729958,
+      "anomaly_score": 0.7339805876831642,
       "is_anomaly": true,
       "z": {
         "precip_7d": 24.601371599229925,
         "tmax": 1.5753334573412194,
-        "soil": 5.543382820621003
+        "soil": 4.79622753386888
       }
     },
     {
       "date": "2026-12-04",
       "region": "Tumbes",
-      "anomaly_score": 0.7205187224000982,
+      "anomaly_score": 0.7100742831038968,
       "is_anomaly": true,
       "z": {
         "precip_7d": 17.724405654535264,
         "tmax": 0.7157704899915628,
-        "soil": 6.155137565399572
+        "soil": 5.153726399391222
       }
     },
     {
       "date": "2026-12-05",
       "region": "Tumbes",
-      "anomaly_score": 0.7182544706866664,
+      "anomaly_score": 0.7130751604939712,
       "is_anomaly": true,
       "z": {
         "precip_7d": 32.955074407760186,
         "tmax": -0.9430807640357866,
-        "soil": 6.380648304914268
+        "soil": 5.088851001878809
       }
     },
     {
       "date": "2026-12-06",
       "region": "Tumbes",
-      "anomaly_score": 0.7194714078086096,
+      "anomaly_score": 0.7111266589484976,
       "is_anomaly": true,
       "z": {
         "precip_7d": 29.73866805950202,
         "tmax": 0.97430622245746,
-        "soil": 6.016391866129432
+        "soil": 4.625724066482438
       }
     },
     {
       "date": "2026-11-30",
       "region": "Ucayali",
-      "anomaly_score": 0.5725793084989093,
+      "anomaly_score": 0.5667741344840058,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.4583107248434157,
         "tmax": -0.9130867658448936,
-        "soil": -0.20263357897288886
+        "soil": 0.17515808223885698
       }
     },
     {
       "date": "2026-12-01",
       "region": "Ucayali",
-      "anomaly_score": 0.5591630427228678,
+      "anomaly_score": 0.5594872590596109,
       "is_anomaly": false,
       "z": {
         "precip_7d": 1.7114010640625732,
         "tmax": 0.30772497098999996,
-        "soil": -0.3661511837703903
+        "soil": 0.186381423526603
       }
     },
     {
       "date": "2026-12-02",
       "region": "Ucayali",
-      "anomaly_score": 0.5876900021701428,
-      "is_anomaly": true,
+      "anomaly_score": 0.5910306793359397,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 2.3564826542973285,
         "tmax": -0.3386731605410271,
-        "soil": 0.07092709377018717
+        "soil": 0.3039153113532515
       }
     },
     {
       "date": "2026-12-03",
       "region": "Ucayali",
-      "anomaly_score": 0.5336564242420917,
+      "anomaly_score": 0.540157970484651,
       "is_anomaly": false,
       "z": {
         "precip_7d": 2.1119751031364444,
         "tmax": 0.4378205568104807,
-        "soil": 0.7010532316070353
+        "soil": 0.9472629221059311
       }
     },
     {
       "date": "2026-12-04",
       "region": "Ucayali",
-      "anomaly_score": 0.6011682700015998,
-      "is_anomaly": true,
+      "anomaly_score": 0.5867076301996216,
+      "is_anomaly": false,
       "z": {
         "precip_7d": 4.703954083947873,
         "tmax": -2.614089259793807,
-        "soil": 1.321755949812422
+        "soil": 1.2187424779920502
       }
     },
     {
       "date": "2026-12-05",
       "region": "Ucayali",
-      "anomaly_score": 0.524059976307936,
+      "anomaly_score": 0.5230471169680427,
       "is_anomaly": false,
       "z": {
         "precip_7d": 4.6833926979587,
         "tmax": -0.8239114703981318,
-        "soil": 0.23806616170821376
+        "soil": 0.3507949361161985
       }
     },
     {
       "date": "2026-12-06",
       "region": "Ucayali",
-      "anomaly_score": 0.5600918865241098,
+      "anomaly_score": 0.5612999009492624,
       "is_anomaly": false,
       "z": {
         "precip_7d": 4.433765365412221,
         "tmax": 1.174768748052335,
-        "soil": -1.075087279752266
+        "soil": -0.9724794552788121
       }
     }
   ]
