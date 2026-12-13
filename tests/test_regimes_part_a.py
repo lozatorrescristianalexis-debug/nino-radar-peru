@@ -11,6 +11,7 @@ from nino_radar.regimes.climatology import fit_climatology, apply_climatology
 from nino_radar.regimes.profiles import build_regional_profiles
 from nino_radar.regimes.clustering import evaluate_clusters, fit_clusters
 from nino_radar.regimes.reduction import fit_pca_reduction, transform_pca_reduction
+from nino_radar.regimes.train import fit_and_save_regimes
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
@@ -73,3 +74,17 @@ def test_profiles_clustering_reduction() -> None:
     transformed = transform_pca_reduction(profiles, pca_model, pca_scaler)
     assert "PC1" in transformed.columns
     assert len(transformed) == 25
+
+
+@pytest.mark.skipif(
+    not (PROCESSED_DIR / "climate_regions_daily.csv.gz").exists(),
+    reason="Datasets procesados aún no generados",
+)
+def test_train_and_clusters_report() -> None:
+    """Verifica que fit_and_save_regimes genere reports/clusters.json correctamente."""
+    report = fit_and_save_regimes(PROJECT_ROOT)
+    assert report["schema_version"] == 1
+    assert "regions" in report
+    assert len(report["regions"]) == 25
+    assert (PROJECT_ROOT / "reports" / "clusters.json").exists()
+

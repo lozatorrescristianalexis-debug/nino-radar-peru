@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "stub": false,
+  "generated_at": "2026-12-13T22:06:08Z",
+  "method": "kmeans_and_pca",
+  "fit_start": "2000-01-01",
+  "fit_end": "2024-06-30",
+  "holdout_start": "2024-07-01",
+  "params": {
+    "n_clusters": 3,
+    "n_components": 2
+  },
+  "cluster_evaluation": [
+    {
+      "k": 2,
+      "kmeans_inertia": 103.1381219357322,
+      "kmeans_silhouette": 0.35409884562319255,
+      "hierarchical_silhouette": 0.3740099106124699
+    },
+    {
+      "k": 3,
+      "kmeans_inertia": 63.55417572719531,
+      "kmeans_silhouette": 0.4104706344585551,
+      "hierarchical_silhouette": 0.4345462737593352
+    },
+    {
+      "k": 4,
+      "kmeans_inertia": 44.06354589115694,
+      "kmeans_silhouette": 0.39825353948137626,
+      "hierarchical_silhouette": 0.39825353948137626
+    },
+    {
+      "k": 5,
+      "kmeans_inertia": 34.285397451615125,
+      "kmeans_silhouette": 0.3787818324549583,
+      "hierarchical_silhouette": 0.39934175881781414
+    }
+  ],
+  "pca_explained_variance_ratio": [
+    0.5120011153480172,
+    0.3954024820328328
+  ],
+  "regions": [
+    {
+      "region_code": "PE-AMA",
+      "region": "Amazonas",
+      "cluster": 0,
+      "PC1": -0.017786547359763642,
+      "PC2": 2.077559420465686
+    },
+    {
+      "region_code": "PE-ANC",
+      "region": "Áncash",
+      "cluster": 2,
+      "PC1": -1.3154562041788012,
+      "PC2": 0.1455247818582211
+    },
+    {
+      "region_code": "PE-APU",
+      "region": "Apurímac",
+      "cluster": 2,
+      "PC1": -2.4873650331868298,
+      "PC2": -0.5504102359572767
+    },
+    {
+      "region_code": "PE-ARE",
+      "region": "Arequipa",
+      "cluster": 2,
+      "PC1": -1.0011129730318509,
+      "PC2": -1.8793998936650096
+    },
+    {
+      "region_code": "PE-AYA",
+      "region": "Ayacucho",
+      "cluster": 2,
+      "PC1": -2.0632307093953286,
+      "PC2": -0.6047878402982966
+    },
+    {
+      "region_code": "PE-CAJ",
+      "region": "Cajamarca",
+      "cluster": 2,
+      "PC1": -0.47526466063338235,
+      "PC2": 0.8253865798635994
+    },
+    {
+      "region_code": "PE-CAL",
+      "region": "Callao",
+      "cluster": 1,
+      "PC1": 4.009610934343418,
+      "PC2": -2.6248142053851526
+    },
+    {
+      "region_code": "PE-CUS",
+      "region": "Cusco",
+      "cluster": 2,
+      "PC1": -2.0279792099549856,
+      "PC2": 0.6900707314611159
+    },
+    {
+      "region_code": "PE-HUC",
+      "region": "Huánuco",
+      "cluster": 2,
+      "PC1": -1.1086958332217536,
+      "PC2": 1.5133809006249956
+    },
+    {
+      "region_code": "PE-HUV",
+      "region": "Huancavelica",
+      "cluster": 2,
+      "PC1": -2.399320349221639,
+      "PC2": -0.24222911639320685
+    },
+    {
+      "region_code": "PE-ICA",
+      "region": "Ica",
+      "cluster": 1,
+      "PC1": 2.4513904316701116,
+      "PC2": -2.8148749094418646
+    },
+    {
+      "region_code": "PE-JUN",
+      "region": "Junín",
+      "cluster": 2,
+      "PC1": -2.082207275074295,
+      "PC2": 0.20076034265158701
+    },
+    {
+      "region_code": "PE-LAL",
+      "region": "La Libertad",
+      "cluster": 1,
+      "PC1": 0.30367187745668134,
+      "PC2": -0.14778796206917233
+    },
+    {
+      "region_code": "PE-LAM",
+      "region": "Lambayeque",
+      "cluster": 1,
+      "PC1": 1.9703181392562283,
+      "PC2": -0.7959303020908313
+    },
+    {
+      "region_code": "PE-LIM",
+      "region": "Lima",
+      "cluster": 1,
+      "PC1": 0.5810033935219723,
+      "PC2": -0.47184349312460605
+    },
+    {
+      "region_code": "PE-LOR",
+      "region": "Loreto",
+      "cluster": 0,
+      "PC1": 1.9404012906834065,
+      "PC2": 3.2311464968769257
+    },
+    {
+      "region_code": "PE-MDD",
+      "region": "Madre de Dios",
+      "cluster": 0,
+      "PC1": 1.769657552228366,
+      "PC2": 1.914858152085383
+    },
+    {
+      "region_code": "PE-MOQ",
+      "region": "Moquegua",
+      "cluster": 2,
+      "PC1": -0.9856679398077536,
+      "PC2": -2.3698991400039646
+    },
+    {
+      "region_code": "PE-PAS",
+      "region": "Pasco",
+      "cluster": 2,
+      "PC1": -1.7647229888144615,
+      "PC2": 1.0382430013396056
+    },
+    {
+      "region_code": "PE-PIU",
+      "region": "Piura",
+      "cluster": 1,
+      "PC1": 1.8055497250196384,
+      "PC2": -0.6863734556968504
+    },
+    {
+      "region_code": "PE-PUN",
+      "region": "Puno",
+      "cluster": 2,
+      "PC1": -2.574025146730424,
+      "PC2": -0.7552624331725372
+    },
+    {
+      "region_code": "PE-SAM",
+      "region": "San Martín",
+      "cluster": 0,
+      "PC1": 1.0010921288358459,
+      "PC2": 2.7089293335069713
+    },
+    {
+      "region_code": "PE-TAC",
+      "region": "Tacna",
+      "cluster": 2,
+      "PC1": -0.3935466001169412,
+      "PC2": -2.518579393733641
+    },
+    {
+      "region_code": "PE-TUM",
+      "region": "Tumbes",
+      "cluster": 1,
+      "PC1": 2.9377822300741854,
+      "PC2": -0.2937514003770552
+    },
+    {
+      "region_code": "PE-UCA",
+      "region": "Ucayali",
+      "cluster": 0,
+      "PC1": 1.925903767638356,
+      "PC2": 2.410084040675372
+    }
+  ]
+}
