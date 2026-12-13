@@ -10,3 +10,4 @@ requests
 httpx
 pytest
 ruff
+matplotlib
