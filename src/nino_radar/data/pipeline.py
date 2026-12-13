@@ -117,7 +117,9 @@ def run_pipeline(
     enso_path = processed_dir / "enso_indices_monthly.csv"
     enso_df.to_csv(enso_path, index=False)
 
-    # 5. Procesar 195 provincias + agregación espacial de 25 regiones + soil_moisture
+    # 5. Procesar 195 provincias + agregación espacial de 25 regiones + soil_moisture provincial
+    provinces_daily_dir = processed_dir / "provinces_daily"
+    raw_provinces_soil_dir = raw_dir / "open_meteo_provinces_soil"
     (
         regions_daily_df,
         provinces_monthly_df,
@@ -130,6 +132,8 @@ def run_pipeline(
         local_assets["provinces_meta"],
         regions,
         cfg,
+        raw_provinces_soil_dir=raw_provinces_soil_dir,
+        provinces_daily_out_dir=provinces_daily_dir,
     )
 
     regions_daily_path = processed_dir / "climate_regions_daily.csv.gz"
@@ -156,6 +160,13 @@ def run_pipeline(
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sources": {
             "open_meteo_archive": cfg["open_meteo"]["archive_url"],
+            "open_meteo_soil_model": cfg["open_meteo"].get("soil_model", "era5_seamless"),
+            "open_meteo_soil_granularity": (
+                "195_provinces_aggregated_to_25_regions"
+                if "soil_moisture" in provinces_monthly_df.columns
+                else "25_regions_capitals"
+            ),
+            "open_meteo_province_model": cfg["open_meteo"].get("province_model", "era5"),
             "open_meteo_provinces_local": str(
                 lenguajes_dir / cfg["local_import"]["provinces_subdir"]
             ),
@@ -180,6 +191,25 @@ def run_pipeline(
                 provinces_recent_path, provinces_recent_df
             ),
             "climate_regions_nasa_monthly": _dataset_stats(nasa_path, nasa_df),
+        },
+        "provinces_daily_shards": {
+            "directory": "provinces_daily",
+            "n_files": len(list(provinces_daily_dir.glob("PE-*.csv"))),
+            "total_provinces": len(local_assets["provinces_meta"]),
+            "date_min": cfg["temporal"]["start_date"],
+            "date_max": cfg["temporal"]["end_date"],
+            "columns": (
+                ["date", "ubigeo_prov", "tmean", "tmax", "tmin", "precip", "soil_moisture"]
+                if "soil_moisture" in provinces_monthly_df.columns
+                else ["date", "ubigeo_prov", "tmean", "tmax", "tmin", "precip"]
+            ),
+            "total_size_bytes": sum(
+                p.stat().st_size for p in provinces_daily_dir.glob("PE-*.csv")
+            ),
+            "files": {
+                p.name: {"size_bytes": p.stat().st_size, "sha256": _sha256(p)}
+                for p in sorted(provinces_daily_dir.glob("PE-*.csv"))
+            },
         },
         "geojson": {
             name: {"size_bytes": path.stat().st_size, "sha256": _sha256(path)}

@@ -154,19 +154,24 @@ def download_open_meteo_soil_moisture(
     start_date = temp_cfg["start_date"]
     end_date = temp_cfg["end_date"]
     soil_var = om_cfg["soil_variable"]
+    soil_model = om_cfg.get("soil_model", "era5_seamless")
     delay_s = float(om_cfg.get("request_delay_seconds", 0.5))
 
     paths: list[Path] = []
     for idx, reg in enumerate(regions, start=1):
         code = reg["region_code"]
-        dest = raw_regions_dir / f"{code}_{start_date}_{end_date}.json"
+        dest = raw_regions_dir / f"{code}_{soil_model}_{start_date}_{end_date}.json"
         if dest.exists() and dest.stat().st_size > 0 and not force:
             try:
                 payload = json.loads(dest.read_text(encoding="utf-8"))
                 daily = payload.get("daily", {})
                 if soil_var in daily and daily.get("time", [""])[-1] >= end_date:
                     logger.info(
-                        "[%d/%d] Caché soil_moisture válido para %s", idx, len(regions), code
+                        "[%d/%d] Caché soil_moisture (%s) válido para %s",
+                        idx,
+                        len(regions),
+                        soil_model,
+                        code,
                     )
                     paths.append(dest)
                     continue
@@ -179,13 +184,15 @@ def download_open_meteo_soil_moisture(
             "start_date": start_date,
             "end_date": end_date,
             "daily": soil_var,
+            "models": soil_model,
             "timezone": temp_cfg["timezone"],
         }
         logger.info(
-            "[%d/%d] Descargando Open-Meteo %s para %s (%s)...",
+            "[%d/%d] Descargando Open-Meteo %s (%s) para %s (%s)...",
             idx,
             len(regions),
             soil_var,
+            soil_model,
             code,
             reg["region"],
         )
@@ -256,6 +263,7 @@ def topup_provinces_tail(
             "start_date": tail_start,
             "end_date": end_date,
             "daily": ",".join(variables),
+            "models": om_cfg.get("province_model", "era5"),
             "timezone": cfg["temporal"]["timezone"],
         }
         logger.info(

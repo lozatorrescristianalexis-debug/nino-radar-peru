@@ -4,7 +4,7 @@ schema_version: 1
 
 temporal:
   start_date: "1982-01-01"
-  end_date: "2026-12-10"
+  end_date: "2026-12-06"
   climatology_start: "1991-01-01"
   climatology_end: "2020-12-31"
   fit_start: "2000-01-01"
@@ -14,6 +14,8 @@ temporal:
 
 open_meteo:
   archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  soil_model: "era5_seamless"
+  province_model: "era5"
   request_delay_seconds: 0.5
   max_retries: 6
   timeout_seconds: 60
