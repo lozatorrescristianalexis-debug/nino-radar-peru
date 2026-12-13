@@ -1,0 +1,15 @@
+{
+  "schema_version": 1, "stub": true, "generated_at": "2026-12-12T00:00:00Z",
+  "method": "isolation_forest",
+  "params": {"contamination": 0.02, "n_estimators": 200, "max_samples": 256},
+  "fit_start": "2000-01-01", "fit_end": "2024-06-30", "holdout_start": "2024-07-01",
+  "baselines": {"zscore_rate": 0.0, "iqr_rate": 0.0, "knn_rate": 0.0, "agreement_jaccard": 0.0},
+  "summary": {"holdout_anomaly_rate": 0.0,
+              "by_region": [{"region": "Piura", "anomaly_rate": 0.0, "n_rows": 0}]},
+  "enso_lift": {"anomaly_rate_el_nino_months": 0.0, "anomaly_rate_other_months": 0.0,
+                "lift": 0.0, "note": "descriptivo, no causal"},
+  "drift": {"window_days": 30, "window_end": "2026-12-10", "anomaly_rate": 0.0,
+            "threshold": 0.0, "max_psi": 0.0, "alert": false},
+  "recent": [{"date": "2026-12-10", "region": "Piura", "anomaly_score": 0.0,
+              "is_anomaly": false, "z": {"precip_7d": 0.0, "tmax": 0.0, "soil": 0.0}}]
+}
