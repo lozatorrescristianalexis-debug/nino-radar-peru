@@ -155,11 +155,22 @@ class TestProcessedDatasets:
         assert monthly["province_code"].nunique() == 195
         assert monthly["date"].min().strftime("%Y-%m-%d") == "1982-01-01"
         assert monthly["date"].max().strftime("%Y-%m-%d") >= "2026-11-01"
-        assert monthly[["tmean", "tmax", "tmin", "precip_sum"]].isna().sum().sum() == 0
+        assert (
+            monthly[["tmean", "tmax", "tmin", "precip_sum", "soil_moisture"]].isna().sum().sum()
+            == 0
+        )
+        assert monthly["soil_moisture"].between(0.0, 1.0).all()
 
         assert recent["province_code"].nunique() == 195
         assert recent["date"].min().strftime("%Y-%m-%d") == "2024-07-01"
-        assert recent[["tmean", "tmax", "tmin", "precip", "precip_7d"]].isna().sum().sum() == 0
+        assert (
+            recent[["tmean", "tmax", "tmin", "precip", "precip_7d", "soil_moisture"]]
+            .isna()
+            .sum()
+            .sum()
+            == 0
+        )
+        assert recent["soil_moisture"].between(0.0, 1.0).all()
 
     def test_provinces_daily_full_shards(self) -> None:
         shards = sorted((PROCESSED_DIR / "provinces_daily").glob("PE-*.csv"))
@@ -176,15 +187,23 @@ class TestProcessedDatasets:
         assert puno["ubigeo_prov"].nunique() == 13
         assert puno["date"].min().strftime("%Y-%m-%d") == "2020-01-01"
         assert puno["date"].max().strftime("%Y-%m-%d") == "2026-12-06"
-        assert puno[["tmean", "tmax", "tmin", "precip", "precip_7d"]].isna().sum().sum() == 0
+        assert (
+            puno[["tmean", "tmax", "tmin", "precip", "precip_7d", "soil_moisture"]]
+            .isna()
+            .sum()
+            .sum()
+            == 0
+        )
 
-        # Probar carga completa de las 195 provincias (3.2M filas)
+        # Probar carga completa de las 195 provincias (3.2M filas) con soil_moisture
         full = load_provinces_daily(PROCESSED_DIR)
         assert full["ubigeo_prov"].nunique() == 195
         assert len(full) == 195 * 16411
+        assert "soil_moisture" in full.columns
         assert full.isna().sum().sum() == 0
         assert (full["tmax"] >= full["tmin"]).all()
         assert (full["precip"] >= 0).all()
+        assert full["soil_moisture"].between(0.0, 1.0).all()
 
     def test_nasa_power_cross_validation(self) -> None:
         nasa = load_nasa_power_monthly(PROCESSED_DIR)
@@ -236,6 +255,10 @@ class TestProcessedDatasets:
         manifest = json.loads((PROCESSED_DIR / "data_manifest.json").read_text(encoding="utf-8"))
         assert manifest["schema_version"] == 1
         assert manifest["sources"]["open_meteo_soil_model"] == "era5_seamless"
+        assert (
+            manifest["sources"]["open_meteo_soil_granularity"]
+            == "195_provinces_aggregated_to_25_regions"
+        )
         assert manifest["sources"]["open_meteo_province_model"] == "era5"
         assert manifest["imputed_values"] == {}
         assert len(manifest["datasets"]) == 8

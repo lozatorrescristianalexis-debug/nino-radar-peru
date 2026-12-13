@@ -9,19 +9,19 @@ Este documento describe todos los datasets limpios disponibles en `data/processe
 El pipeline reproducible ([`src/nino_radar/data/pipeline.py`](../src/nino_radar/data/pipeline.py)) combina cuatro fuentes complementarias:
 
 1. **Open-Meteo ERA5 (`models=era5`) — 195 provincias del Perú (`1982-01-01` a `2026-12-06`)**: series diarias de temperatura y precipitación importadas desde el proyecto base (`lenguajes`), 100% reanálisis congelado sin mezclar streams operacionales. Las 25 series regionales se construyen como **agregación espacial de todas las provincias de cada departamento**, evitando el sesgo de tomar un único punto en la capital.
-2. **Open-Meteo ERA5-Land / Seamless (`models=era5_seamless`) — Humedad del suelo (`soil_moisture_0_to_7cm_mean`, `1982-01-01` a `2026-12-06`)**: descargada para las 25 regiones fijando explícitamente `era5_seamless` (`ERA5-Land` 9 km en tierra + respaldo `ERA5` en costa, **sin** `ecmwf_ifs`), garantizando homogeneidad temporal sin el salto de ECMWF IFS Cycle 49r1 del `2024-11-12` (validado automáticamente en `tests/test_data.py::test_temporal_homogeneity_no_model_breaks`).
+2. **Open-Meteo ERA5-Land / Seamless (`models=era5_seamless`) — Humedad del suelo (`soil_moisture_0_to_7cm_mean`, `1982-01-01` a `2026-12-06`)**: descargada para las **195 provincias** fijando explícitamente `era5_seamless` (`ERA5-Land` 9 km en tierra + respaldo `ERA5` en costa, **sin** `ecmwf_ifs`), y agregada espacialmente a las 25 regiones con total coherencia frente a temperatura y precipitación. Esto elimina el salto de ECMWF IFS Cycle 49r1 del `2024-11-12` (validado automáticamente en `tests/test_data.py::test_temporal_homogeneity_no_model_breaks`).
 3. **NOAA CPC & NOAA PSL (`1982-01` a `2026-11`)**: índices oceánicos y atmosféricos oficiales (**Niño 3.4**, **Niño 1+2**, Niño 3, Niño 4, **ONI**, **SOI** y **MEI.v2**).
 4. **NASA POWER / MERRA-2 (`1982-01` a `2026-10`)**: temperatura mensual independiente para validación cruzada de los datos ERA5 (correlación $r > 0.85$).
 
 > **Nota sobre cobertura territorial:** El Perú cuenta con **25 regiones** (24 departamentos + Provincia Constitucional del Callao) y **195 provincias** con serie histórica completa en este catálogo (sin valores faltantes ni imputaciones en variables climáticas). El archivo `peru_provincias.geojson` contiene 197 polígonos (incluye geometrías auxiliares/insulares); el enlace seguro es mediante el código UBIGEO de 4 dígitos `ubigeo_prov == FIRST_IDPR`.
 
-### Inventario en `data/processed/` (~120 MB en total)
+### Inventario en `data/processed/` (~140 MB en total)
 
 | Archivo | Granularidad | Rango temporal | Filas | Tamaño | Nulos |
 |---|---|---|---:|---:|---|
 | `climate_regions_daily.csv.gz` | 25 regiones (diario) | `1982-01-01` – `2026-12-06` | 410,275 | 8.2 MB | 0 |
 | `climate_regions_monthly.csv` | 25 regiones (mensual + ENSO) | `1982-01` – `2026-11` | 13,475 | 1.8 MB | solo `oni` en `2026-11` |
-| `provinces_daily/PE-*.csv` | **195 provincias** (diario completo, 25 CSV) | `1982-01-01` – `2026-12-06` | 3,200,145 | 104.6 MB (0.5–10.6 MB c/u) | 0 |
+| `provinces_daily/PE-*.csv` | **195 provincias** (diario completo, 25 CSV) | `1982-01-01` – `2026-12-06` | 3,200,145 | 123 MB (0.7–13 MB c/u) | 0 |
 | `climate_provinces_monthly.csv.gz` | **195 provincias** (mensual) | `1982-01` – `2026-11` | 105,105 | 1.8 MB | 0 |
 | `climate_provinces_daily_recent.csv.gz` | **195 provincias** (diario holdout) | `2024-07-01` – `2026-12-06` | 173,355 | 2.0 MB | 0 |
 | `enso_indices_monthly.csv` | Índices ENSO (mensual) | `1982-01` – `2026-11` | 539 | 64 KB | solo `oni` en `2026-11` |
@@ -90,20 +90,21 @@ Solo incluye meses completos (`days_count >= 28`, hasta `2026-11`) para evitar s
 | `precip_sum` | float | mm/mes | Lluvia mensual acumulada |
 | `precip_max_day` | float | mm/día | Lluvia máxima diaria del mes (captura eventos extremos/huaicos) |
 | `rainy_days` | int | días | Días del mes con `precip >= 1.0 mm` |
+| `soil_moisture` | float | m³/m³ | Humedad volumétrica superficial media mensual (`0–7 cm`, `era5_seamless`) |
 | `days_count` | int | días | Días agregados (`28..31`) |
 
 ### 2.4 `provinces_daily/PE-*.csv` (**195 provincias**, diario completo 1982–2026)
 
-Particionado en **25 archivos CSV sin comprimir por departamento** (`PE-AMA.csv`..`PE-UCA.csv`, entre 0.5 y 10.6 MB cada uno, 104.6 MB total) para inspección directa y carga ultrarrápida (~0.05 s por región, ~1 s nacional completo):
+Particionado en **25 archivos CSV sin comprimir por departamento** (`PE-AMA.csv`..`PE-UCA.csv`) para inspección directa y carga ultrarrápida (~0.05 s por región, ~1 s nacional completo):
 
-- Columnas almacenadas (formato compacto sin redundancia): `date`, `ubigeo_prov`, `tmean`, `tmax`, `tmin`, `precip`.
+- Columnas almacenadas (formato compacto sin redundancia): `date`, `ubigeo_prov`, `tmean`, `tmax`, `tmin`, `precip`, `soil_moisture`.
 - Al cargar con `load_provinces_daily(with_features=True, with_metadata=True)` se agregan automáticamente `temp_range`, `precip_7d`, `province_code`, `province`, `region_code`, `region` y `macroregion`.
 
 ### 2.5 `climate_provinces_daily_recent.csv.gz` (**195 provincias**, diario holdout)
 
 Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte para que el primer día del holdout tenga ventana completa:
 
-- Columnas: `date`, `province_code`, `province`, `region_code`, `region`, `tmean`, `tmax`, `tmin`, `temp_range`, `precip`, `precip_7d`.
+- Columnas: `date`, `province_code`, `province`, `region_code`, `region`, `tmean`, `tmax`, `tmin`, `temp_range`, `precip`, `precip_7d`, `soil_moisture`.
 
 ### 2.6 `enso_indices_monthly.csv` (NOAA CPC + NOAA PSL)
 
@@ -165,7 +166,7 @@ Cubre del `2024-07-01` al `2026-12-06` con `precip_7d` calculada antes del corte
 ## 4. Notas preventivas de modelado (auditoría de calidad)
 
 1. **`std` muy pequeño en zonas áridas (clave para `climatology.py` y z-scores)**: en época seca, regiones costeras/áridas (Piura, Lambayeque, Lima, Callao, Ica, Tacna, Moquegua) presentan desviaciones estándar diarias muy pequeñas en `soil_moisture` (`< 0.005`) y `precip_7d` (`< 0.1 mm` en Ica). Conviene calcular la climatología con ventana suavizada (`±7` a `±15` días alrededor de `dayofyear`) y aplicar un piso mínimo de escala (`std_floor`, p. ej. `>= 0.01` para `soil_moisture` y `>= 1.0 mm` para `precip_7d`, o `log1p(precip_7d)` + recorte de z-scores).
-2. **Media departamental vs punto capital**: en `climate_regions_daily`, temperatura y precipitación promedian todas las provincias de la región, mientras `soil_moisture` y `NASA POWER` están en el punto de la capital. Comparar siempre **anomalías** y no niveles absolutos entre ERA5 departamental y NASA POWER.
+2. **Media departamental vs punto capital (NASA POWER)**: en `climate_regions_daily`, temperatura, precipitación y `soil_moisture` promedian **todas las provincias** de la región, mientras `climate_regions_nasa_monthly.csv` está en el punto de la capital (50 km). Comparar siempre **anomalías** y no niveles absolutos entre ERA5 departamental y NASA POWER.
 3. **Join seguro en `peru_provincias.geojson`**: existen 197 polígonos para los 195 `ubigeo_prov` únicos (2 provincias con polígonos divididos). Unir siempre mediante diccionario por `FIRST_IDPR == ubigeo_prov`.
 
 ---

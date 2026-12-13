@@ -5,7 +5,7 @@ Radar de impacto de El Niño por región del Perú: aprendizaje no supervisado c
 
 Consulta el diccionario completo de columnas y guía de uso por rol (incluyendo las 195 provincias) en [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).
 
-Generados de forma reproducible mediante `python -m nino_radar.data.pipeline` a partir de Open-Meteo ERA5 (195 provincias + humedad del suelo en 25 regiones), NOAA CPC/PSL (Niño 3.4, Niño 1+2, ONI, SOI, MEI.v2) y NASA POWER (validación cruzada):
+Generados de forma reproducible mediante `python -m nino_radar.data.pipeline` a partir de Open-Meteo ERA5/ERA5-Land (195 provincias con temperatura, precipitación y humedad del suelo `soil_moisture`, agregadas también a 25 regiones), NOAA CPC/PSL (Niño 3.4, Niño 1+2, ONI, SOI, MEI.v2) y NASA POWER (validación cruzada):
 
 | Archivo | Granularidad | Rango temporal | Filas | Uso principal |
 |---|---|---|---:|---|
