@@ -1,8 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T16:04:54Z",
+  "generated_at": "2026-12-13T21:09:14Z",
   "sources": {
     "open_meteo_archive": "https://archive-api.open-meteo.com/v1/archive",
+    "open_meteo_soil_model": "era5_seamless",
+    "open_meteo_soil_granularity": "195_provinces_aggregated_to_25_regions",
+    "open_meteo_province_model": "era5",
     "open_meteo_provinces_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/era5_provincias",
     "nasa_power_local": "/home/roger/Documents/UNAP/lenguajes/data/raw/nasa_power",
     "noaa_sstoi": "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices",
@@ -12,7 +15,7 @@
   },
   "temporal_splits": {
     "start_date": "1982-01-01",
-    "end_date": "2026-12-10",
+    "end_date": "2026-12-06",
     "climatology_start": "1991-01-01",
     "climatology_end": "2020-12-31",
     "fit_start": "2000-01-01",
@@ -96,7 +99,7 @@
     },
     "climate_regions_daily": {
       "file": "climate_regions_daily.csv.gz",
-      "rows": 410375,
+      "rows": 410275,
       "columns": [
         "date",
         "year",
@@ -115,10 +118,10 @@
         "n_provinces"
       ],
       "date_min": "1982-01-01",
-      "date_max": "2026-12-10",
+      "date_max": "2026-12-06",
       "null_counts": {},
-      "size_bytes": 8598740,
-      "sha256": "48e167cb5c5aa5a5e29759789ff8fda2ea77a27733e0c37689da2d2cc4e9bd0f"
+      "size_bytes": 8865813,
+      "sha256": "5c4c2a8b653671b9236f4148bf8d8f717efaf6eec20816cd69181b99c74b3341"
     },
     "climate_regions_monthly": {
       "file": "climate_regions_monthly.csv",
@@ -154,8 +157,8 @@
       "null_counts": {
         "oni": 25
       },
-      "size_bytes": 1900256,
-      "sha256": "f0d6d77db0e9bc3529c449918d9f6bc0d7e785663b3981d78b5c1936a8b4cd87"
+      "size_bytes": 1900357,
+      "sha256": "21377c0c43be9521db7d4f2951928847c38471d799d299cf8c80acc514ec141f"
     },
     "climate_provinces_monthly": {
       "file": "climate_provinces_monthly.csv.gz",
@@ -175,17 +178,18 @@
         "precip_sum",
         "precip_max_day",
         "rainy_days",
+        "soil_moisture",
         "days_count"
       ],
       "date_min": "1982-01-01",
       "date_max": "2026-11-01",
       "null_counts": {},
-      "size_bytes": 1886830,
-      "sha256": "b1f1a1be7c4fb116735c11d5bf66fd9c827d68acb81dc6637eb4bbef71ea5c99"
+      "size_bytes": 2136666,
+      "sha256": "8acaef83c91343f17eb5316494dbcb45c1a124b5f183e64f551012cd27a3173b"
     },
     "climate_provinces_daily_recent": {
       "file": "climate_provinces_daily_recent.csv.gz",
-      "rows": 174135,
+      "rows": 173355,
       "columns": [
         "date",
         "province_code",
@@ -197,13 +201,14 @@
         "tmin",
         "temp_range",
         "precip",
-        "precip_7d"
+        "precip_7d",
+        "soil_moisture"
       ],
       "date_min": "2024-07-01",
-      "date_max": "2026-12-10",
+      "date_max": "2026-12-06",
       "null_counts": {},
-      "size_bytes": 2105051,
-      "sha256": "c4b699acb23b25b79748582d820506011c3685070214a35acd703d3edca00ddb"
+      "size_bytes": 2402732,
+      "sha256": "4c3518b6ef71a188d153e59c43916b0acf75133a8ccbc3b405ba4860470dae62"
     },
     "climate_regions_nasa_monthly": {
       "file": "climate_regions_nasa_monthly.csv",
@@ -224,6 +229,125 @@
       "null_counts": {},
       "size_bytes": 719333,
       "sha256": "b49948de2a5fec769f86d3361af276a91b066e20241199cd6cadf4a61466796e"
+    }
+  },
+  "provinces_daily_shards": {
+    "directory": "provinces_daily",
+    "n_files": 25,
+    "total_provinces": 195,
+    "date_min": "1982-01-01",
+    "date_max": "2026-12-06",
+    "columns": [
+      "date",
+      "ubigeo_prov",
+      "tmean",
+      "tmax",
+      "tmin",
+      "precip",
+      "soil_moisture"
+    ],
+    "total_size_bytes": 128523920,
+    "files": {
+      "PE-AMA.csv": {
+        "size_bytes": 4698128,
+        "sha256": "b12b1a77ce8570836e5bad5495855e118fd7062c6b76677062e51dda4b0fce65"
+      },
+      "PE-ANC.csv": {
+        "size_bytes": 13047498,
+        "sha256": "d49b8f89a406df6b21eb4109d055c4b2c00510590444a350948fac3731c73b3c"
+      },
+      "PE-APU.csv": {
+        "size_bytes": 4515267,
+        "sha256": "7546f4d76dc312861282e32a2d1546369862d889b52d3a5f6992bc55ee3ac7b3"
+      },
+      "PE-ARE.csv": {
+        "size_bytes": 5264834,
+        "sha256": "33a572f03a87c459d33bc4a90d13f39f7ffebb45479686219a7822df0dc903c3"
+      },
+      "PE-AYA.csv": {
+        "size_bytes": 7125913,
+        "sha256": "b14a160619d25ce7c92e45c5bf02fa65055e04490642d99de5df45dfacce2817"
+      },
+      "PE-CAJ.csv": {
+        "size_bytes": 8629664,
+        "sha256": "9f987f3f4aa369fd9ebf4a66d0528334473011b093c0a453a534c08009a1eda1"
+      },
+      "PE-CAL.csv": {
+        "size_bytes": 670721,
+        "sha256": "e2b2e8530057c322025725cc09c35f531ef13660eb92ed19fa1ce42e0c1f79de"
+      },
+      "PE-CUS.csv": {
+        "size_bytes": 8486758,
+        "sha256": "0ad42b8293f9536d6bc517fb62f21bf64fdfc3acc0c8bfcf0797a1cdd8f3eb8c"
+      },
+      "PE-HUC.csv": {
+        "size_bytes": 7243821,
+        "sha256": "c77681611d8c0414ceba9dbb63c840ab01db0b2f96eaa62bc113df96f2275032"
+      },
+      "PE-HUV.csv": {
+        "size_bytes": 4508950,
+        "sha256": "e8c0ed50c3e918fe61a3cf4e9cc9020502cac440b50da8ce50360aea378a9feb"
+      },
+      "PE-ICA.csv": {
+        "size_bytes": 3346766,
+        "sha256": "812538573f82314e481cd9e7e824d3262d8f6d7c3e82cc89cd1faa353c93d45f"
+      },
+      "PE-JUN.csv": {
+        "size_bytes": 5815978,
+        "sha256": "565e5aeb811c5f8b6a2008384828ae99ddb5bfabc3f24319113352f67a0115d0"
+      },
+      "PE-LAL.csv": {
+        "size_bytes": 7968760,
+        "sha256": "d9617adc1fc7d9433943277024ec5a071d7abf0b65c3f3325aeff257bcbf69f1"
+      },
+      "PE-LAM.csv": {
+        "size_bytes": 2018195,
+        "sha256": "76fb91ddc8a0b3910355d160c6495fcd2b70d57fb8c5ebfaa984ef28aa8ec5cc"
+      },
+      "PE-LIM.csv": {
+        "size_bytes": 6629868,
+        "sha256": "8daff9905b5f4f1fb24d060bf715aa36c1b5a062db4aceb29c0d5e0a535055c4"
+      },
+      "PE-LOR.csv": {
+        "size_bytes": 4732008,
+        "sha256": "d650645ed45724a7c3e1e6dffb68918f43aab71744acb02a7074e66a04a3b0f7"
+      },
+      "PE-MDD.csv": {
+        "size_bytes": 2022983,
+        "sha256": "b3923b79455ea9daadcfcefdf88f69693fc1c4ebe2bd8a7e33bb9cb132f047cc"
+      },
+      "PE-MOQ.csv": {
+        "size_bytes": 1957366,
+        "sha256": "ac22b5cc109a7d8146723d4625a14d2af77398b9acdfade27c02beed7a65b73a"
+      },
+      "PE-PAS.csv": {
+        "size_bytes": 1955892,
+        "sha256": "dbdfdc93e6f065e83460987a6a880d77dbc91594548f922bfcf511bf9eea2b98"
+      },
+      "PE-PIU.csv": {
+        "size_bytes": 5351086,
+        "sha256": "07a16c1d99252499653073073a43af45de510b1ba2de70826ca5967b8e1889af"
+      },
+      "PE-PUN.csv": {
+        "size_bytes": 8432601,
+        "sha256": "f876dcf90c1d6da0d4a21519d5c4a80aa89dc15b66cd624aed0a45719ea2c911"
+      },
+      "PE-SAM.csv": {
+        "size_bytes": 6748630,
+        "sha256": "4604bec3f0d4bd31ca98fea8ee2787923ab9ca48021c5ddd3ce5ed343d6766c6"
+      },
+      "PE-TAC.csv": {
+        "size_bytes": 2635208,
+        "sha256": "9d015882873164596b46619eb2d3b90faa0eddeb83e11c5b864600506efb28d4"
+      },
+      "PE-TUM.csv": {
+        "size_bytes": 2016291,
+        "sha256": "d6f1ebe106c1ec308068d626f2b1389331970d2142dc04c11c09d0de0cdf21c0"
+      },
+      "PE-UCA.csv": {
+        "size_bytes": 2700734,
+        "sha256": "4b3254b2f378566efbc3e2834e0526bed041095e60c135486bf330e717a11f69"
+      }
     }
   },
   "geojson": {
