@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niño Radar Peru — Unsupervised El Niño Regional Impact Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <!-- Automatic DEMO DATA banner (shown only when any core artifact is stub/missing) -->
+  <div id="demo-banner" class="demo-banner hidden" role="alert">
+    <span class="demo-pill">DEMO DATA</span>
+    <span id="demo-banner-text">
+      One or more model reports are running on stub/placeholder data.
+    </span>
+  </div>
+
+  <!-- Top Navigation / Status Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="radar-dot" aria-hidden="true"></div>
+      <div>
+        <h1 data-i18n="appTitle">Niño Radar Peru</h1>
+        <p class="subtitle" data-i18n="appSubtitle">
+          Unsupervised El Niño Regional Impact Monitor · Observed Climate Only (Not a Forecast)
+        </p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div id="enso-badge" class="enso-badge neutral">
+        <span class="enso-badge-label" data-i18n="ensoStatus">ENSO Status</span>
+        <strong id="enso-badge-phase">Loading…</strong>
+        <span id="enso-badge-val" class="mono">--</span>
+      </div>
+
+      <button id="lang-toggle" class="btn-outline" type="button" title="Switch language">
+        EN / ES
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid" aria-label="Key indicators">
+      <article class="card kpi-card">
+        <div class="kpi-label" data-i18n="kpiEnso">Pacific &amp; Coastal ENSO</div>
+        <div class="kpi-value mono" id="kpi-nino34">--</div>
+        <div class="kpi-sub" id="kpi-enso-sub">Niño 3.4 · Niño 1+2 · ONI</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-label" data-i18n="kpiHoldout">Holdout Anomaly Rate &amp; Lift</div>
+        <div class="kpi-value mono" id="kpi-anom-rate">--</div>
+        <div class="kpi-sub" id="kpi-anom-sub">Descriptive, not causal (fit ≤ 2024-06-30)</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-label" data-i18n="kpiDrift">30-Day Data Drift Monitor</div>
+        <div class="kpi-value" id="kpi-drift-status">--</div>
+        <div class="kpi-sub mono" id="kpi-drift-sub">Max PSI · 30d anomaly rate</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-label" data-i18n="kpiCoverage">Reanalysis Coverage</div>
+        <div class="kpi-value mono" id="kpi-coverage">25 · 195</div>
+        <div class="kpi-sub" id="kpi-coverage-sub">ERA5 / ERA5-Land · 1982–2026</div>
+      </article>
+    </section>
+
+    <!-- Interactive Peru Map + Region Inspector -->
+    <section class="map-section">
+      <article class="card map-card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="mapTitle">Interactive Regional &amp; Provincial Map</h2>
+            <p class="muted" data-i18n="mapSubtitle">
+              Click any region to inspect climate anomalies, cluster regime, and rainfall history.
+            </p>
+          </div>
+          <div class="layer-tabs" role="tablist" aria-label="Map layer">
+            <button class="tab-btn active" data-layer="clusters" data-i18n="layerClusters">
+              Climate Regimes
+            </button>
+            <button class="tab-btn" data-layer="anomaly_rate" data-i18n="layerAnomRate">
+              Anomaly Rate
+            </button>
+            <button class="tab-btn" data-layer="recent_score" data-i18n="layerRecentScore">
+              Recent Score
+            </button>
+            <button class="tab-btn" data-layer="provinces" data-i18n="layerProvinces">
+              195 Provinces (30d Rain)
+            </button>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div id="peru-map"></div>
+          <div id="map-legend" class="map-legend"></div>
+        </div>
+      </article>
+
+      <aside class="card inspector-card">
+        <div class="card-header">
+          <div>
+            <h2 id="inspector-title" data-i18n="inspectorTitle">Region Inspector</h2>
+            <p class="muted" id="inspector-meta">Select a region on the map</p>
+          </div>
+          <select id="region-select" class="select-input" aria-label="Select region"></select>
+        </div>
+
+        <div class="inspector-stats">
+          <div class="mini-stat">
+            <span data-i18n="statCluster">Cluster</span>
+            <strong id="insp-cluster" class="mono">--</strong>
+          </div>
+          <div class="mini-stat">
+            <span data-i18n="statHoldoutRate">Holdout Rate</span>
+            <strong id="insp-rate" class="mono">--</strong>
+          </div>
+          <div class="mini-stat">
+            <span data-i18n="statRecentScore">Latest Score</span>
+            <strong id="insp-score" class="mono">--</strong>
+          </div>
+        </div>
+
+        <div class="z-bars">
+          <h3 data-i18n="zTitle">Latest Standardized Anomalies (z-score)</h3>
+          <div class="z-row">
+            <span>precip_7d</span>
+            <div class="bar-track"><div id="bar-p7" class="bar-fill"></div></div>
+            <span id="val-p7" class="mono">--</span>
+          </div>
+          <div class="z-row">
+            <span>tmax</span>
+            <div class="bar-track"><div id="bar-tmax" class="bar-fill"></div></div>
+            <span id="val-tmax" class="mono">--</span>
+          </div>
+          <div class="z-row">
+            <span>soil_moisture</span>
+            <div class="bar-track"><div id="bar-soil" class="bar-fill"></div></div>
+            <span id="val-soil" class="mono">--</span>
+          </div>
+        </div>
+
+        <div class="chart-box-sm">
+          <h3 data-i18n="regionSeriesTitle">Monthly Rainfall &amp; Mean Temp (2019–2026)</h3>
+          <canvas id="region-series-chart"></canvas>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Panel 2: Regional Response Profiles & PCA 2D -->
+    <section class="two-col">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="pcaTitle">Regional Response Profiles — PCA 2D</h2>
+            <p class="muted" id="pca-subtitle">
+              Regions projected onto principal components and colored by K-Means regime.
+            </p>
+          </div>
+        </div>
+        <div id="clusters-unavailable" class="empty-notice hidden"></div>
+        <div class="chart-box">
+          <canvas id="pca-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="clusterTableTitle">Cluster Evaluation &amp; Regimes</h2>
+            <p class="muted" data-i18n="clusterTableSub">
+              Unsupervised K-Means &amp; Hierarchical silhouette sweep (training period only).
+            </p>
+          </div>
+        </div>
+        <div id="cluster-groups" class="cluster-groups"></div>
+        <div class="table-wrap">
+          <table class="data-table" id="cluster-eval-table">
+            <thead>
+              <tr>
+                <th>k</th>
+                <th>K-Means Silhouette</th>
+                <th>Hierarchical Silhouette</th>
+                <th>Inertia</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Panel 3: ENSO & Drift Timelines -->
+    <section class="two-col">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="ensoChartTitle">ENSO Indices Timeline (2000–2026)</h2>
+            <p class="muted" data-i18n="ensoChartSub">
+              NOAA CPC monthly Niño 3.4 &amp; Coastal Niño 1+2 SST anomalies (°C).
+            </p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="enso-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="driftChartTitle">30-Day Drift &amp; PSI Timeline (2022–2026)</h2>
+            <p class="muted" data-i18n="driftChartSub">
+              Isolation Forest rolling anomaly rate (with vs. without soil moisture) and Max PSI.
+            </p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="drift-chart"></canvas>
+        </div>
+        <div id="drift-reasons" class="drift-reasons"></div>
+      </article>
+    </section>
+
+    <!-- Panel 4: Baselines & Recent Anomalies Table -->
+    <section class="two-col">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="rankingTitle">Holdout Anomaly Rate by Region</h2>
+            <p class="muted" data-i18n="rankingSub">
+              Out-of-sample evaluation (2024-07-01 onward) with baseline detector comparison.
+            </p>
+          </div>
+        </div>
+        <div id="baselines-strip" class="baselines-strip"></div>
+        <div class="chart-box">
+          <canvas id="region-ranking-chart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="recentTitle">Recent Daily Observations</h2>
+            <p class="muted" data-i18n="recentSub">
+              Latest 7-day regional anomaly scores and z-score breakdown.
+            </p>
+          </div>
+          <div class="table-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="only-anomalies" checked />
+              <span data-i18n="onlyAnomalies">Anomalies only</span>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap tall">
+          <table class="data-table" id="recent-table">
+            <thead>
+              <tr>
+                <th data-i18n="colDate">Date</th>
+                <th data-i18n="colRegion">Region</th>
+                <th data-i18n="colScore">Score</th>
+                <th data-i18n="colFlag">Flag</th>
+                <th>z(p7d)</th>
+                <th>z(tmax)</th>
+                <th>z(soil)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footerText">
+      Niño Radar Peru · Monitoring tool based on observed climate data (not a forecast).
+      Academic non-commercial use. Data attribution: Open-Meteo ERA5 / ERA5-Land, NOAA CPC &amp; PSL, NASA POWER.
+    </p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
