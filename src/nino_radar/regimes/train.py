@@ -6,14 +6,14 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-import yaml
-import pandas as pd
-import numpy as np
 
-from nino_radar.data.loader import load_regions_daily, load_regions_monthly
+import pandas as pd
+import yaml
+
+from nino_radar.data.loader import load_regions_daily
 from nino_radar.regimes.climatology import fit_climatology
-from nino_radar.regimes.profiles import build_regional_profiles
 from nino_radar.regimes.clustering import evaluate_clusters, fit_clusters
+from nino_radar.regimes.profiles import build_regional_profiles
 from nino_radar.regimes.reduction import fit_pca_reduction
 
 
@@ -47,18 +47,33 @@ def fit_and_save_regimes(
         fit_end = "2024-06-30"
         holdout_start = "2024-07-01"
 
-    daily_df = pd.read_csv(input_path) if input_path is not None else load_regions_daily(processed_dir)
-    clim_df = fit_climatology(daily_df, fit_end=fit_end, processed_dir=processed_dir)
+    daily_df = (
+        pd.read_csv(input_path)
+        if input_path is not None
+        else load_regions_daily(processed_dir)
+    )
+    fit_climatology(daily_df, fit_end=fit_end, processed_dir=processed_dir)
 
     profiles_df = build_regional_profiles(fit_end=fit_end, processed_dir=processed_dir)
 
-    eval_clusters = evaluate_clusters(profiles_df=profiles_df, fit_end=fit_end, processed_dir=processed_dir)
+    eval_clusters = evaluate_clusters(
+        profiles_df=profiles_df,
+        fit_end=fit_end,
+        processed_dir=processed_dir,
+    )
     clustered_df, kmeans_model, scaler = fit_clusters(
-        n_clusters=n_clusters, method="kmeans", profiles_df=profiles_df, fit_end=fit_end, processed_dir=processed_dir
+        n_clusters=n_clusters,
+        method="kmeans",
+        profiles_df=profiles_df,
+        fit_end=fit_end,
+        processed_dir=processed_dir,
     )
 
     pca_df, pca_model, pca_scaler = fit_pca_reduction(
-        n_components=n_components, profiles_df=profiles_df, fit_end=fit_end, processed_dir=processed_dir
+        n_components=n_components,
+        profiles_df=profiles_df,
+        fit_end=fit_end,
+        processed_dir=processed_dir,
     )
 
     regions_summary = []
@@ -68,7 +83,11 @@ def fit_and_save_regimes(
         cluster_id = int(row.cluster)
         pc_row = pca_df.loc[pca_df["region_code"] == region_code]
         pc1 = float(pc_row["PC1"].iloc[0]) if not pc_row.empty else 0.0
-        pc2 = float(pc_row["PC2"].iloc[0]) if not pc_row.empty else 0.0 if n_components >= 2 else 0.0
+        pc2 = (
+            float(pc_row["PC2"].iloc[0])
+            if not pc_row.empty
+            else 0.0 if n_components >= 2 else 0.0
+        )
 
         regions_summary.append({
             "region_code": region_code,

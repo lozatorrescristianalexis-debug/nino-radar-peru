@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import pandas as pd
 
 from nino_radar.data.loader import load_regions_monthly
@@ -30,7 +31,7 @@ def build_regional_profiles(
         raise ValueError(f"No hay datos de perfiles disponibles para fecha <= {fit_cutoff}")
 
     numeric_cols = [
-        "tmean", "tmax", "tmin", "temp_range", 
+        "tmean", "tmax", "tmin", "temp_range",
         "precip_sum", "soil_moisture", "rainy_days"
     ]
     available_cols = [c for c in numeric_cols if c in train_df.columns]

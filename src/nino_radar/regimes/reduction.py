@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
-import pandas as pd
+
 import numpy as np
-from sklearn.preprocessing import StandardScaler
+import pandas as pd
 from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
 
 from nino_radar.regimes.profiles import build_regional_profiles
 
@@ -63,7 +64,11 @@ def transform_pca_reduction(
     X_scaled = scaler.transform(X)
     X_pca = pca.transform(X_scaled)
 
-    result_df = df_to_transform[["region_code", "region"]].copy() if "region_code" in df_to_transform.columns else pd.DataFrame()
+    result_df = (
+        df_to_transform[["region_code", "region"]].copy()
+        if "region_code" in df_to_transform.columns
+        else pd.DataFrame()
+    )
     for i in range(pca.n_components_):
         result_df[f"PC{i+1}"] = X_pca[:, i]
 

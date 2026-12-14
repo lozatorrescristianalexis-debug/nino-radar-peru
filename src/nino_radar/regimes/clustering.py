@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
-import pandas as pd
+
 import numpy as np
-from sklearn.preprocessing import StandardScaler
-from sklearn.cluster import KMeans, AgglomerativeClustering
+import pandas as pd
+from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
 
 from nino_radar.regimes.profiles import build_regional_profiles
 
@@ -39,7 +40,7 @@ def evaluate_clusters(
     for k in k_range:
         if k >= len(X_scaled):
             continue
-        
+
         km = KMeans(n_clusters=k, random_state=42, n_init=10)
         km_labels = km.fit_predict(X_scaled)
         km_sil = silhouette_score(X_scaled, km_labels) if k > 1 else np.nan
