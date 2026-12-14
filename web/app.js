@@ -259,11 +259,55 @@ function renderKpis() {
 
 function initMap() {
   state.map = L.map("peru-map", { zoomControl: true }).setView([-9.3, -75.0], 5);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    maxZoom: 12,
-    minZoom: 4,
-  }).addTo(state.map);
+
+  const esriAttr = "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, NOAA";
+  const darkBase = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    { attribution: esriAttr, maxZoom: 12, minZoom: 4 }
+  );
+  const darkLabels = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+    { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
+  );
+  const darkRadar = L.layerGroup([darkBase, darkLabels]);
+
+  const satellite = L.layerGroup([
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 12, minZoom: 4 }
+    ),
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
+    ),
+  ]);
+
+  const oceanRelief = L.layerGroup([
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri, GEBCO, NOAA, National Geographic", maxZoom: 12, minZoom: 4 }
+    ),
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
+    ),
+  ]);
+
+  const geojsonOnly = L.layerGroup();
+
+  darkRadar.addTo(state.map);
+  L.control
+    .layers(
+      {
+        "Dark Radar": darkRadar,
+        "Satellite (Andes & Pacific)": satellite,
+        "Ocean & Relief": oceanRelief,
+        "GeoJSON Only": geojsonOnly,
+      },
+      null,
+      { position: "topright", collapsed: true }
+    )
+    .addTo(state.map);
 
   // If clusters.json is not available yet, default map tab to Anomaly Rate so it's immediately rich
   if (!state.clusters) {
