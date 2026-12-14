@@ -1,0 +1,50 @@
+name: Real data drift monitoring
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install package
+        run: python -m pip install -e .
+      # El pipeline de C aun no expone una opcion de descarga compatible en esta rama.
+      # python -m nino_radar.data.pipeline --skip-download
+      - name: Calculate drift
+        run: python -m nino_radar.anomaly.drift --output reports/drift.json
+      - name: Summarize drift
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("reports/drift.json").read_text(encoding="utf-8"))
+          print("Alerta:", "si" if report["alert"] else "no")
+          print("Motivos: " + ", ".join(report.get("reasons", [])))
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+              output.write("### Drift\n\n")
+              output.write(f"- Alerta: {'si' if report['alert'] else 'no'}\n")
+              output.write(f"- Tasa: {report['anomaly_rate']:.6f}\n")
+              output.write(f"- PSI maximo: {report['max_psi']:.6f}\n")
+              output.write(f"- Motivos: {', '.join(report.get('reasons', [])) or 'ninguno'}\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-data-drift-report
+          path: reports/drift.json
+          if-no-files-found: error
+          retention-days: 30
