@@ -2,10 +2,6 @@ name: Retrain Model and Update Reports
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - feature/a-regimes
   schedule:
     - cron: '0 0 * * 1'
 
@@ -38,4 +34,39 @@ jobs:
           test -f reports/clusters.json
           test -f reports/anomalies.json
           test -f reports/anomalies_extra.json
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          for path_str in ["reports/clusters.json", "reports/anomalies.json"]:
+              p = Path(path_str)
+              assert p.exists(), f"Falta {path_str}"
+              data = json.loads(p.read_text(encoding="utf-8"))
+              assert "generated_at" in data, f"Falta generated_at en {path_str}"
+              gen_dt = datetime.strptime(data["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+              now = datetime.now(timezone.utc)
+              diff = (now - gen_dt).total_seconds()
+              assert -60 <= diff < 3600, f"{path_str} generated_at ({data['generated_at']}) no es reciente (diff: {diff}s)"
+
+          p_extra = Path("reports/anomalies_extra.json")
+          assert p_extra.exists(), "Falta reports/anomalies_extra.json"
+          mtime = p_extra.stat().st_mtime
+          now_ts = datetime.now(timezone.utc).timestamp()
+          diff_extra = now_ts - mtime
+          assert -60 <= diff_extra < 3600, f"reports/anomalies_extra.json no es reciente (mtime diff: {diff_extra}s)"
+
+          print("Verificación de reportes y generated_at exitosa.")
+          PY
           python -m pytest tests/test_regimes_part_a.py
+
+      - name: Upload training reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrain-reports
+          path: |
+            reports/clusters.json
+            reports/anomalies.json
+            reports/anomalies_extra.json
+          if-no-files-found: error
+          retention-days: 30
