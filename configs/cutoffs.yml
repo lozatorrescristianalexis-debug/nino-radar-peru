@@ -1,0 +1,14 @@
+# Cortes temporales y subperiodos para entrenamiento, validación y holdout (Parte A)
+project: nino-radar-peru
+schema_version: 1
+
+temporal:
+  start_date: "1982-01-01"
+  end_date: "2026-12-10"
+  fit_start: "2000-01-01"
+  fit_end: "2024-06-30"
+  holdout_start: "2024-07-01"
+  subperiods:
+    train_early: "2000-01-01"
+    train_late: "2024-06-30"
+    holdout: "2024-07-01"

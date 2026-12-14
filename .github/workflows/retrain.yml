@@ -1,0 +1,41 @@
+name: Retrain Model and Update Reports
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/a-regimes
+  schedule:
+    - cron: '0 0 * * 1'
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run training orchestrator
+        run: |
+          export PYTHONPATH=src
+          python train_all.py
+
+      - name: Verify generated reports
+        run: |
+          test -f reports/clusters.json
+          test -f reports/anomalies.json
+          test -f reports/anomalies_extra.json
+          python -m pytest tests/test_regimes_part_a.py
