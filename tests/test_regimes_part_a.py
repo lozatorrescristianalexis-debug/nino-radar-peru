@@ -1,15 +1,18 @@
-"""Pruebas unitarias para la Parte A (Regímenes Climáticos, Climatología, Perfiles, Clustering y PCA)."""
+"""Pruebas unitarias para la Parte A (Regímenes Climáticos, Climatología,
+Perfiles, Clustering y PCA).
+"""
 
 from __future__ import annotations
 
 from pathlib import Path
-import yaml
+
 import pandas as pd
 import pytest
+import yaml
 
-from nino_radar.regimes.climatology import fit_climatology, apply_climatology
-from nino_radar.regimes.profiles import build_regional_profiles
+from nino_radar.regimes.climatology import apply_climatology, fit_climatology
 from nino_radar.regimes.clustering import evaluate_clusters, fit_clusters
+from nino_radar.regimes.profiles import build_regional_profiles
 from nino_radar.regimes.reduction import fit_pca_reduction, transform_pca_reduction
 from nino_radar.regimes.train import fit_and_save_regimes
 
@@ -35,7 +38,9 @@ def test_cutoffs_config() -> None:
     reason="Datasets procesados aún no generados",
 )
 def test_climatology_and_no_leakage() -> None:
-    """Verifica que fit_climatology ajuste solo con fechas <= 2024-06-30 y apply_climatology funcione."""
+    """Verifica que fit_climatology ajuste solo con fechas <= 2024-06-30 y
+    apply_climatology funcione.
+    """
     clim = fit_climatology(fit_end="2024-06-30", processed_dir=PROCESSED_DIR)
     assert not clim.empty
     assert "region_code" in clim.columns
@@ -43,7 +48,7 @@ def test_climatology_and_no_leakage() -> None:
 
     daily = pd.read_csv(PROCESSED_DIR / "climate_regions_daily.csv.gz", parse_dates=["date"])
     recent = daily.loc[daily["date"] >= pd.Timestamp("2024-07-01")].head(100)
-    
+
     res = apply_climatology(recent, clim)
     assert "tmean_anom" in res.columns
 
@@ -53,16 +58,22 @@ def test_climatology_and_no_leakage() -> None:
     reason="Datasets procesados mensuales aún no generados",
 )
 def test_profiles_clustering_reduction() -> None:
-    """Comprueba la construcción de perfiles regionales, clustering y reducción PCA sin fuga de datos."""
+    """Comprueba la construcción de perfiles regionales, clustering y
+    reducción PCA sin fuga de datos.
+    """
     fit_end = "2024-06-30"
-    
+
     profiles = build_regional_profiles(fit_end=fit_end, processed_dir=PROCESSED_DIR)
     assert len(profiles) == 25
 
     eval_df = evaluate_clusters(profiles_df=profiles, k_range=[2, 3])
     assert len(eval_df) == 2
 
-    clustered_df, km_model, scaler = fit_clusters(n_clusters=3, method="kmeans", profiles_df=profiles)
+    clustered_df, km_model, scaler = fit_clusters(
+        n_clusters=3,
+        method="kmeans",
+        profiles_df=profiles,
+    )
     assert "cluster" in clustered_df.columns
     assert len(clustered_df) == 25
 
