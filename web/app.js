@@ -1,9 +1,15 @@
 /* Niño Radar Peru — Interactive Dashboard (English default + ES toggle) */
 
+function alertColor(model) {
+  if (model?.status !== "trained") return "#475569";
+  return model.is_anomaly ? "#f97316" : "#38bdf8";
+}
+
 const CLUSTER_COLORS = ["#38bdf8", "#f97316", "#22c55e", "#a855f7", "#eab308", "#ec4899"];
 
 const I18N = {
   en: {
+    modelsLink: "Model evaluation",
     appTitle: "Niño Radar Peru",
     appSubtitle:
       "Unsupervised El Niño Regional Impact Monitor · Observed Climate Only (Not a Forecast)",
@@ -18,7 +24,7 @@ const I18N = {
     layerClusters: "Climate Regimes",
     layerAnomRate: "Anomaly Rate",
     layerRecentScore: "Recent Score",
-    layerProvinces: "195 Provinces (30d Rain)",
+    layerProvinces: "Provincial anomaly alerts",
     inspectorTitle: "Region Inspector",
     statCluster: "Cluster",
     statHoldoutRate: "Holdout Rate",
@@ -57,6 +63,7 @@ const I18N = {
     anomalyNo: "Normal",
   },
   es: {
+    modelsLink: "Evaluación de modelos",
     appTitle: "Niño Radar Perú",
     appSubtitle:
       "Monitor no supervisado de impacto de El Niño · Clima observado (no es pronóstico)",
@@ -71,7 +78,7 @@ const I18N = {
     layerClusters: "Regímenes Climáticos",
     layerAnomRate: "Tasa de Anomalías",
     layerRecentScore: "Score Reciente",
-    layerProvinces: "195 Provincias (Lluvia 30d)",
+    layerProvinces: "Alertas provinciales",
     inspectorTitle: "Inspector de Región",
     statCluster: "Cluster",
     statHoldoutRate: "Tasa Holdout",
@@ -179,15 +186,6 @@ function colorForScore(score) {
   if (score >= 0.59) return "#f97316";
   if (score >= 0.52) return "#f59e0b";
   return "#22c55e";
-}
-
-function colorForRain(mm) {
-  if (mm === null || mm === undefined) return "#334155";
-  if (mm >= 250) return "#1e3a8a";
-  if (mm >= 120) return "#2563eb";
-  if (mm >= 50) return "#38bdf8";
-  if (mm >= 15) return "#67e8f9";
-  return "#475569";
 }
 
 function renderBanner() {
@@ -344,7 +342,7 @@ function renderMapLayer() {
       style: (feat) => {
         const p = provByUbigeo[feat.properties?.FIRST_IDPR];
         return {
-          fillColor: colorForRain(p?.precip_sum_recent),
+          fillColor: alertColor(p?.local_model),
           weight: 0.6,
           color: "#1e293b",
           fillOpacity: 0.82,
@@ -357,7 +355,7 @@ function renderMapLayer() {
           `<strong>${p.province}</strong> (${p.region})<br/>30d rain: ${fmtNum(
             p.precip_sum_recent,
             1
-          )} mm<br/>Soil: ${fmtNum(p.soil_moisture_recent, 3)} m³/m³`,
+          )} mm<br/>Model: ${p.local_model?.model ?? "—"} · ${p.local_model?.date ?? "—"}<br/>Score: ${fmtNum(p.local_model?.score, 3)} / ${fmtNum(p.local_model?.threshold, 3)}<br/>Soil: ${fmtNum(p.soil_moisture_recent, 3)} m³/m³`,
           { sticky: true }
         );
         layer.on("click", () => selectRegion(p.region_code));
@@ -365,11 +363,9 @@ function renderMapLayer() {
     }).addTo(state.map);
 
     updateLegend([
-      { color: "#1e3a8a", label: "≥ 250 mm (30d)" },
-      { color: "#2563eb", label: "120 – 250 mm" },
-      { color: "#38bdf8", label: "50 – 120 mm" },
-      { color: "#67e8f9", label: "15 – 50 mm" },
-      { color: "#475569", label: "< 15 mm" },
+      { color: "#f97316", label: state.lang === "en" ? "Anomaly" : "Anomalía" },
+      { color: "#38bdf8", label: state.lang === "en" ? "Typical" : "Habitual" },
+      { color: "#475569", label: state.lang === "en" ? "Unavailable" : "Sin modelo" },
     ]);
     return;
   }
@@ -494,6 +490,11 @@ async function selectRegion(regionCode) {
   document.getElementById("insp-rate").textContent = fmtPct(r.holdout_anomaly_rate);
   document.getElementById("insp-score").textContent = fmtNum(r.latest_anomaly?.anomaly_score, 3);
 
+  const local = r.local_model;
+  const localLabel = state.lang === "en" ? "Local detector" : "Detector local";
+  document.getElementById("local-result").textContent = local
+    ? `${localLabel} · ${local.model} · ${local.date} · ${fmtNum(local.score, 3)} / ${fmtNum(local.threshold, 3)} · ${local.version}`
+    : "";
   const z = r.latest_anomaly?.z || {};
   setZBar("bar-p7", "val-p7", z.precip_7d);
   setZBar("bar-tmax", "val-tmax", z.tmax);

@@ -6,12 +6,12 @@ import pandas as pd
 ANOMALY_VARIABLES = ["z_tmax", "z_tmin", "z_precip_7d", "z_precip_30d", "z_soil"]
 
 
-def _ajustar_climatologia(
+def ajustar_climatologia(
     frame: pd.DataFrame,
     fit_start: str = "2000-01-01",
     fit_end: str = "2024-06-30",
 ) -> dict:
-    """Estima climatologías provisionales hasta que A entregue su módulo."""
+    """Estima la normal regional con una ventana circular de 31 días."""
     data = frame.copy()
     data["date"] = pd.to_datetime(data["date"])
     data = data.loc[
@@ -27,41 +27,19 @@ def _ajustar_climatologia(
     data["soil"] = data["soil_moisture"]
 
     raw_variables = ["tmax", "tmin", "precip_7d", "precip_30d", "soil"]
-    region_codes = sorted(data["region_code"].unique())
-    means: dict[tuple[str, int], dict[str, float]] = {}
-    stds: dict[tuple[str, int], dict[str, float]] = {}
-
-    accumulations: dict[tuple[str, int], dict[str, list[float]]] = {}
-    for region_code in region_codes:
-        for doy in range(1, 367):
-            surrounding = []
-            for offset in range(-15, 16):
-                shifted = ((doy - 1 + offset) % 366) + 1
-                surrounding.append(shifted)
-            rows = data[
-                (data["region_code"] == region_code)
-                & data["dayofyear"].isin(surrounding)
-            ]
-            if rows.empty:
-                continue
-            accumulations[(region_code, doy)] = {
-                variable: rows[variable].to_numpy(dtype=float).tolist()
-                for variable in raw_variables
-            }
-
-    global_std = {
-        variable: float(data[variable].std(ddof=0))
-        for variable in raw_variables
-    }
-    floor = {variable: max(0.05 * global_std[variable], 1e-6) for variable in raw_variables}
-
-    for key, values in accumulations.items():
-        means[key] = {}
-        stds[key] = {}
-        for variable, observations in values.items():
-            array = np.asarray(observations, dtype=float)
-            means[key][variable] = float(np.mean(array))
-            stds[key][variable] = max(float(np.std(array, ddof=0)), floor[variable])
+    means, stds = {}, {}
+    global_std = data[raw_variables].std(ddof=0).to_dict()
+    floor = {key: max(0.05 * value, 1e-6) for key, value in global_std.items()}
+    for region_code, region in data.groupby("region_code"):
+        days = region["dayofyear"].to_numpy()
+        values = region[raw_variables].to_numpy()
+        for day in range(1, 367):
+            window = values[(days - day + 15) % 366 <= 30]
+            if len(window):
+                key = (region_code, day)
+                means[key] = dict(zip(raw_variables, window.mean(axis=0)))
+                scale = np.maximum(window.std(axis=0), list(floor.values()))
+                stds[key] = dict(zip(raw_variables, scale))
 
     return {
         "means": means,
@@ -74,7 +52,7 @@ def _ajustar_climatologia(
     }
 
 
-def _aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
+def aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
     data = frame.copy()
     data["date"] = pd.to_datetime(data["date"])
     data = data.sort_values(["region_code", "date"]).reset_index(drop=True)
@@ -93,31 +71,14 @@ def _aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFram
         "precip_30d": "z_precip_30d",
         "soil": "z_soil",
     }
-    for raw_variable, z_name in mapping.items():
-        z_values = np.full(len(data), np.nan, dtype=float)
-        for index, row in data.reset_index(drop=True).iterrows():
-            doy = int(row["date"].day_of_year)
-            key = (row["region_code"], doy)
-            mean = climatology["means"].get(key, {}).get(raw_variable)
-            std = climatology["stds"].get(key, {}).get(raw_variable)
-            if mean is None or std is None:
-                z_values[index] = 0.0
-            else:
-                z_values[index] = (float(row[raw_variable]) - mean) / std
-        data[z_name] = z_values
+    keys = pd.MultiIndex.from_arrays([data["region_code"], data["date"].dt.day_of_year])
+    means = pd.DataFrame.from_dict(climatology["means"], orient="index").reindex(keys)
+    stds = pd.DataFrame.from_dict(climatology["stds"], orient="index").reindex(keys)
+    for variable, name in mapping.items():
+        mean = means[variable].to_numpy()
+        std = stds[variable].to_numpy()
+        data[name] = np.where(np.isnan(mean), 0.0, (data[variable].to_numpy() - mean) / std)
     return data
-
-
-def ajustar_climatologia(
-    frame: pd.DataFrame,
-    fit_start: str = "2000-01-01",
-    fit_end: str = "2024-06-30",
-) -> dict:
-    return _ajustar_climatologia(frame, fit_start, fit_end)
-
-
-def aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
-    return _aplicar_climatologia(frame, climatology)
 
 
 def construir_features(
@@ -125,7 +86,7 @@ def construir_features(
     climatology: dict,
     variables: list[str] | tuple[str, ...] | None = None,
 ) -> pd.DataFrame:
-    data = _aplicar_climatologia(frame, climatology)
+    data = aplicar_climatologia(frame, climatology)
     columns = ["date", "region_code", "region", *ANOMALY_VARIABLES]
     result = data[columns].copy()
     result[ANOMALY_VARIABLES] = result[ANOMALY_VARIABLES].replace(

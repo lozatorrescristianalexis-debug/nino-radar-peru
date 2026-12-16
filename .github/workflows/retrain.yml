@@ -1,72 +1,47 @@
-name: Retrain Model and Update Reports
-
+name: Retrain and publish territorial models
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * 1'
-
+concurrency:
+  group: territorial-publication
+  cancel-in-progress: false
 jobs:
   retrain:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
-
-      - name: Install dependencies
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m nino_radar.pipelines.train
+      - run: python maintenance/release.py verify
+      - run: pytest -q tests/test_territorial.py tests/test_api.py
+      - name: Archive candidates and publish verified predictions
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run training orchestrator
+          version=$(python -c 'import json; print(json.load(open("reports/active.json"))["version"])')
+          tar -czf models.tar.gz "models/runs/$version" "reports/territorial/$version"
+          gh release create "models-$version" models.tar.gz --target "$GITHUB_SHA" --title "Territorial models $version" --notes "Training source: $GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/active.json "reports/territorial/$version"
+          git commit -m "Publish territorial predictions $version"
+          git push origin HEAD:main
+      - name: Verify automatic deployment
+        if: vars.APP_URL != ''
+        env:
+          APP_URL: ${{ vars.APP_URL }}
         run: |
-          export PYTHONPATH=src
-          python train_all.py
-
-      - name: Verify generated reports
-        run: |
-          test -f reports/clusters.json
-          test -f reports/anomalies.json
-          test -f reports/anomalies_extra.json
-          python - <<'PY'
-          import json
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          for path_str in ["reports/clusters.json", "reports/anomalies.json"]:
-              p = Path(path_str)
-              assert p.exists(), f"Falta {path_str}"
-              data = json.loads(p.read_text(encoding="utf-8"))
-              assert "generated_at" in data, f"Falta generated_at en {path_str}"
-              gen_dt = datetime.strptime(data["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-              now = datetime.now(timezone.utc)
-              diff = (now - gen_dt).total_seconds()
-              assert -60 <= diff < 3600, f"{path_str} generated_at ({data['generated_at']}) no es reciente (diff: {diff}s)"
-
-          p_extra = Path("reports/anomalies_extra.json")
-          assert p_extra.exists(), "Falta reports/anomalies_extra.json"
-          mtime = p_extra.stat().st_mtime
-          now_ts = datetime.now(timezone.utc).timestamp()
-          diff_extra = now_ts - mtime
-          assert -60 <= diff_extra < 3600, f"reports/anomalies_extra.json no es reciente (mtime diff: {diff_extra}s)"
-
-          print("Verificación de reportes y generated_at exitosa.")
-          PY
-          python -m pytest tests/test_regimes_part_a.py
-
-      - name: Upload training reports
-        uses: actions/upload-artifact@v4
-        with:
-          name: retrain-reports
-          path: |
-            reports/clusters.json
-            reports/anomalies.json
-            reports/anomalies_extra.json
-          if-no-files-found: error
-          retention-days: 30
+          version=$(python -c 'import json; print(json.load(open("reports/active.json"))["version"])')
+          python maintenance/smoke.py "$APP_URL" --version "$version" --attempts 40

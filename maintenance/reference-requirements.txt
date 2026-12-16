@@ -1,0 +1,6 @@
+# Environment for the archived regional Isolation Forest used by the PSI monitor.
+scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0

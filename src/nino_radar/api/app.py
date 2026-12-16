@@ -9,7 +9,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from nino_radar.api.routes import RadarStore, build_router
+from nino_radar.api import climate, reference, status, territories
+from nino_radar.api.store import RadarStore
 
 DEFAULT_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -44,7 +45,8 @@ def create_app(
 
     store = RadarStore(reports_dir=rep_dir, processed_dir=proc_dir)
     application.state.store = store
-    application.include_router(build_router(store))
+    for module in (status, reference, climate, territories):
+        application.include_router(module.build_router(store))
 
     if ui_dir.exists():
         application.mount("/static", StaticFiles(directory=str(ui_dir)), name="static")

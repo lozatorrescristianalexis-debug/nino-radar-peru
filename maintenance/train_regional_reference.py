@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
+
 import yaml
 
+from nino_radar.anomaly.train import fit_and_save
 from nino_radar.data.loader import load_regions_daily
 from nino_radar.regimes.train import fit_and_save_regimes
-from nino_radar.anomaly.train import fit_and_save
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[1]
     processed_dir = project_root / "data" / "processed"
     configs_dir = project_root / "configs"
 
@@ -31,12 +31,14 @@ def main() -> None:
     frame = load_regions_daily(processed_dir)
 
     print("Ejecutando entrenamiento de Regímenes (Parte A)...")
-    regimes_report = fit_and_save_regimes(project_root)
+    fit_and_save_regimes(project_root)
     print("Reporte de Clústeres generado en reports/clusters.json")
 
     print("Ejecutando entrenamiento de Anomalías (Parte B)...")
-    anomaly_report = fit_and_save(frame, cutoffs, project_root)
-    print("Reportes de Anomalías generados en reports/anomalies.json y reports/anomalies_extra.json")
+    fit_and_save(frame, cutoffs, project_root)
+    print(
+        "Reportes de Anomalías generados en reports/anomalies.json y reports/anomalies_extra.json"
+    )
 
 
 if __name__ == "__main__":
