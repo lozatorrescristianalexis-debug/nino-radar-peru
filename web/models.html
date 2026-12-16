@@ -1,25 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Model evaluation · Niño Radar Peru</title>
-  <link rel="stylesheet" href="/static/app.css">
-  <script defer src="/static/models.js"></script>
-</head>
-<body>
-<header class="topbar"><h1>Model evaluation</h1><a class="btn-outline" href="/">Return to map</a></header>
-<main class="container">
-  <article class="card"><h2>Active release</h2><p id="release" role="status">Loading models…</p>
-    <label>Territorial level <select class="select-input" id="level"><option value="region">Region</option><option value="province">Province</option></select></label>
-    <label>Territory <select class="select-input" id="territory"></select></label>
-  </article>
-  <article class="card"><h2>Local anomaly detector</h2><p id="prediction"></p>
-    <p>Validation compares the alert rate on observed days and sensitivity to an artificial heat perturbation.</p>
-    <table><thead><tr><th>Candidate</th><th>Alert rate</th><th>Heat stress detection</th></tr></thead><tbody id="detectors"></tbody></table>
-  </article>
-  <article class="card"><h2>Climate profiles</h2><p id="profile"></p>
-    <table><thead><tr><th>Candidate</th><th>Coverage</th><th>Silhouette</th><th>Stability (ARI)</th></tr></thead><tbody id="clusters"></tbody></table>
-  </article>
-</main>
-</body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      lang="en"
+      content="Model evaluation for regional and provincial climate observations in Peru"
+    />
+    <title>Evaluación de modelos · Niño Radar Perú</title>
+    <link rel="stylesheet" href="/static/atlas.css" />
+    <script defer src="/static/profiles.js"></script>
+    <script defer src="/static/models.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="shell">
+        <a href="/" class="brand"
+          ><i class="radar" aria-hidden="true"></i>Niño Radar <b>Perú</b></a
+        ><a href="/" id="return">← Volver al mapa</a>
+      </nav>
+    </header>
+    <main class="shell models">
+      <section class="intro">
+        <p class="eyebrow">Resultados por territorio</p>
+        <h1>Evaluación de modelos</h1>
+        <p>
+          Consulta qué detector se eligió para cada lugar y cómo se comparó con
+          los demás.
+        </p>
+      </section>
+      <section class="model-card">
+        <div class="selects">
+          <label
+            >Nivel territorial<select id="level">
+              <option value="region">Región</option>
+              <option value="province">Provincia</option>
+            </select></label
+          >
+          <label>Territorio<select id="territory"></select></label>
+        </div>
+        <p id="release" role="status">Cargando modelos…</p>
+      </section>
+      <section class="model-card">
+        <h2>Detección de anomalías</h2>
+        <p id="prediction"></p>
+        <p>
+          La primera columna de porcentajes indica cuántos días marcó el
+          detector en la validación. La segunda muestra cuántas alteraciones
+          artificiales de calor logró identificar.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>Días marcados</th>
+                <th>Calor simulado detectado</th>
+              </tr>
+            </thead>
+            <tbody id="detectors"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="model-card">
+        <h2>Clasificación climática</h2>
+        <p id="profile"></p>
+        <p id="province-summary" hidden></p>
+        <p>
+          La cobertura indica qué proporción de territorios recibió un grupo. La
+          silueta mide la separación entre grupos y la estabilidad mide cuánto
+          se conserva la agrupación al repetir el análisis.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Cobertura</th>
+                <th>Silueta</th>
+                <th>Estabilidad</th>
+              </tr>
+            </thead>
+            <tbody id="clusters"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

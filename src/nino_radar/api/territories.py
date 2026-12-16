@@ -17,7 +17,6 @@ def build_router(store: RadarStore) -> APIRouter:
     def api_regions() -> dict[str, Any]:
         meta = store.regions_meta_df().copy()
         anomalies = store.read_report_optional("anomalies.json")
-        clusters = store.read_report_optional("clusters.json")
 
         anom_rate_map: dict[str, float] = {}
         recent_map: dict[str, dict[str, Any]] = {}
@@ -29,28 +28,13 @@ def build_router(store: RadarStore) -> APIRouter:
                 if reg not in recent_map or str(item["date"]) >= str(recent_map[reg]["date"]):
                     recent_map[reg] = item
 
-        cluster_map: dict[str, dict[str, Any]] = {}
-        if clusters:
-            for item in clusters.get("regions", []):
-                cluster_map[str(item["region"])] = item
-
         records = _clean_records(meta)
-        store.attach_models(records, "region")
+        profile_model = store.attach_models(records, "region")
         for rec in records:
             reg = rec["region"]
             rec["holdout_anomaly_rate"] = anom_rate_map.get(reg)
             rec["latest_anomaly"] = recent_map.get(reg)
-            c_info = cluster_map.get(reg)
-            if c_info:
-                rec["cluster"] = c_info.get("cluster")
-                rec["pc1"] = c_info.get("PC1", c_info.get("pca_x"))
-                rec["pc2"] = c_info.get("PC2", c_info.get("pca_y"))
-            else:
-                rec["cluster"] = None
-                rec["pc1"] = None
-                rec["pc2"] = None
-
-        return {"count": len(records), "regions": records}
+        return {"count": len(records), "regions": records, "profile_model": profile_model}
 
     @router.get("/api/regions/{region_code}/series", tags=["climate"])
     def api_region_series(
@@ -132,12 +116,13 @@ def build_router(store: RadarStore) -> APIRouter:
             stats["soil_moisture_recent"] = stats["soil_moisture_recent"].round(4)
 
         records = _clean_records(pmeta.merge(stats, on="province_code", how="left"))
-        store.attach_models(records, "province")
+        profile_model = store.attach_models(records, "province")
         return {
             "window_days": window_days,
             "window_end": max_date.strftime("%Y-%m-%d"),
             "count": int(len(records)),
             "provinces": records,
+            "profile_model": profile_model,
         }
 
     @router.get("/api/geojson/departamentos", tags=["geo"])

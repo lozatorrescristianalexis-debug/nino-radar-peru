@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Niño Radar Peru · Atlas climático</title>
+    <link rel="stylesheet" href="/static/atlas.css" />
+    <script defer src="/static/profiles.js"></script>
+    <script defer src="/static/atlas.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="shell">
+        <a class="brand" href="/"
+          ><i class="radar" aria-hidden="true"></i>Niño Radar <b>Perú</b></a
+        >
+        <div class="navlinks">
+          <a href="#explorar" aria-current="page">Atlas climático</a
+          ><a href="/static/models.html">Modelos</a
+          ><a href="/static/analysis.html">Análisis ↗</a>
+        </div>
+      </nav>
+    </header>
+    <main class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">
+            <span class="signal"></span> Observatorio de El Niño
+          </p>
+          <h1>El clima del Perú</h1>
+          <p>
+            Explora las señales del Pacífico y descubre dónde el clima se salió
+            de lo habitual.
+          </p>
+        </div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <section class="ocean" aria-labelledby="ocean-title">
+        <div>
+          <h2 id="ocean-title">Temperatura del Pacífico central</h2>
+          <strong id="ocean-value">—</strong>
+          <p id="ocean-note">Cargando la observación mensual…</p>
+        </div>
+        <figure>
+          <figcaption>Variación mensual <span>Niño 3.4 · °C</span></figcaption>
+          <svg
+            id="trend"
+            viewBox="0 0 400 76"
+            preserveAspectRatio="none"
+            aria-label="Variación de la temperatura respecto a lo habitual"
+            role="img"
+          ></svg>
+          <div class="axis">
+            <span id="trend-start"></span><span id="trend-end"></span>
+          </div>
+        </figure>
+      </section>
+      <section id="explorar">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Explorador territorial</p>
+            <h2 id="map-title">Mapa del Perú</h2>
+          </div>
+          <div class="switch" aria-label="Colorear el mapa por">
+            <button data-mode="signal" aria-pressed="true">Anomalías</button
+            ><button data-mode="profile" aria-pressed="false">
+              Perfiles climáticos
+            </button>
+          </div>
+        </div>
+        <div class="layout">
+          <article class="mapcard">
+            <div class="maphead">
+              <button id="back" hidden>← Perú</button
+              ><strong id="map-place">Territorio nacional</strong
+              ><small id="scale"></small>
+            </div>
+            <div class="mapfield">
+              <span class="north" aria-hidden="true">↑<br />N</span
+              ><svg id="map" aria-label="Mapa interactivo del Perú"></svg
+              ><output id="map-label" hidden></output>
+            </div>
+            <div class="legend" id="legend"></div>
+          </article>
+          <aside id="inspector">
+            <div class="selects">
+              <label
+                >Región<select id="regions">
+                  <option>Cargando…</option>
+                </select></label
+              ><label id="province-control" hidden
+                >Provincia<select id="provinces"></select
+              ></label>
+            </div>
+            <div id="detail" aria-live="polite">
+              <h3>Panorama nacional</h3>
+              <p>Cargando territorios…</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="reading">
+        <div>
+          <p class="eyebrow">Guía de lectura</p>
+          <h2>Cómo leer el atlas</h2>
+        </div>
+        <div>
+          <i class="sample orange"></i>
+          <h3>Anomalía local</h3>
+          <p>
+            El detector compara el día observado con el historial del lugar. Una
+            combinación poco frecuente de condiciones se marca como inusual.
+          </p>
+        </div>
+        <div>
+          <i class="sample violet"></i>
+          <h3>Perfil climático</h3>
+          <p>
+            Agrupa regiones o provincias con patrones parecidos de lluvia,
+            temperatura y humedad. El número identifica al grupo y no indica
+            gravedad.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <strong>Niño Radar Perú</strong
+        ><span>Clima observado · ERA5 / ERA5-Land y NOAA</span
+        ><a href="/static/analysis.html">Series históricas →</a>
+      </div>
+    </footer>
+  </body>
+</html>

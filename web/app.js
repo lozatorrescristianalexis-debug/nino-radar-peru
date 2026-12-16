@@ -1,608 +1,755 @@
-/* Niño Radar Peru — Interactive Dashboard (English default + ES toggle) */
-
-function alertColor(model) {
-  if (model?.status !== "trained") return "#475569";
-  return model.is_anomaly ? "#f97316" : "#38bdf8";
-}
-
-const CLUSTER_COLORS = ["#38bdf8", "#f97316", "#22c55e", "#a855f7", "#eab308", "#ec4899"];
-
-const I18N = {
-  en: {
-    modelsLink: "Model evaluation",
-    appTitle: "Niño Radar Peru",
-    appSubtitle:
-      "Unsupervised El Niño Regional Impact Monitor · Observed Climate Only (Not a Forecast)",
-    ensoStatus: "ENSO Status",
-    kpiEnso: "Pacific & Coastal ENSO",
-    kpiHoldout: "Holdout Anomaly Rate & Lift",
-    kpiDrift: "30-Day Data Drift Monitor",
-    kpiCoverage: "Reanalysis Coverage",
-    mapTitle: "Interactive Regional & Provincial Map",
-    mapSubtitle:
-      "Click any region to inspect climate anomalies, cluster regime, and rainfall history.",
-    layerClusters: "Climate Regimes",
-    layerAnomRate: "Anomaly Rate",
-    layerRecentScore: "Recent Score",
-    layerProvinces: "Provincial anomaly alerts",
-    inspectorTitle: "Region Inspector",
-    statCluster: "Cluster",
-    statHoldoutRate: "Holdout Rate",
-    statRecentScore: "Latest Score",
-    zTitle: "Latest Standardized Anomalies (z-score)",
-    regionSeriesTitle: "Monthly Rainfall & Mean Temp (2019–2026)",
-    pcaTitle: "Regional Response Profiles — PCA 2D",
-    clusterTableTitle: "Cluster Evaluation & Regimes",
-    clusterTableSub:
-      "Unsupervised K-Means & Hierarchical silhouette sweep (training period only).",
-    ensoChartTitle: "ENSO Indices Timeline (2000–2026)",
-    ensoChartSub: "NOAA CPC monthly Niño 3.4 & Coastal Niño 1+2 SST anomalies (°C).",
-    driftChartTitle: "30-Day Drift & PSI Timeline (2022–2026)",
-    driftChartSub:
-      "Isolation Forest rolling anomaly rate (with vs. without soil moisture) and Max PSI.",
-    rankingTitle: "Holdout Anomaly Rate by Region",
-    rankingSub: "Out-of-sample evaluation (2024-07-01 onward) with baseline detector comparison.",
-    recentTitle: "Recent Daily Observations",
-    recentSub: "Latest 7-day regional anomaly scores and z-score breakdown.",
-    onlyAnomalies: "Anomalies only",
-    colDate: "Date",
-    colRegion: "Region",
-    colScore: "Score",
-    colFlag: "Flag",
-    footerText:
-      "Niño Radar Peru · Monitoring tool based on observed climate data (not a forecast). Academic non-commercial use. Data attribution: Open-Meteo ERA5 / ERA5-Land, NOAA CPC & PSL, NASA POWER.",
-    driftAlert: "DRIFT ALERT",
-    driftNormal: "NORMAL",
-    demoPendingClusters:
-      "Clusters report (reports/clusters.json) is pending or stub — showing live anomaly & ENSO data.",
-    demoStubActive: "One or more model reports are flagged as stub (DEMO DATA).",
-    clustersUnavailable:
-      "Regime clustering report (reports/clusters.json) is not merged on this branch yet. Once merged, K-Means clusters and PCA 2D appear automatically with no UI changes.",
-    descriptiveNote: "descriptive, not causal",
-    anomalyYes: "ANOMALY",
-    anomalyNo: "Normal",
-  },
-  es: {
-    modelsLink: "Evaluación de modelos",
-    appTitle: "Niño Radar Perú",
-    appSubtitle:
-      "Monitor no supervisado de impacto de El Niño · Clima observado (no es pronóstico)",
-    ensoStatus: "Estado ENSO",
-    kpiEnso: "ENSO Pacífico y Costero",
-    kpiHoldout: "Tasa de Anomalías Holdout y Lift",
-    kpiDrift: "Monitor de Drift (30 días)",
-    kpiCoverage: "Cobertura de Reanálisis",
-    mapTitle: "Mapa Interactivo Regional y Provincial",
-    mapSubtitle:
-      "Haz clic en cualquier región para ver anomalías climáticas, régimen y serie histórica.",
-    layerClusters: "Regímenes Climáticos",
-    layerAnomRate: "Tasa de Anomalías",
-    layerRecentScore: "Score Reciente",
-    layerProvinces: "Alertas provinciales",
-    inspectorTitle: "Inspector de Región",
-    statCluster: "Cluster",
-    statHoldoutRate: "Tasa Holdout",
-    statRecentScore: "Último Score",
-    zTitle: "Últimas Anomalías Estandarizadas (z-score)",
-    regionSeriesTitle: "Lluvia Mensual y Temp. Media (2019–2026)",
-    pcaTitle: "Perfiles de Respuesta Regional — PCA 2D",
-    clusterTableTitle: "Evaluación de Clusters y Regímenes",
-    clusterTableSub:
-      "Barrido K-Means y jerárquico por silhouette (solo periodo de entrenamiento).",
-    ensoChartTitle: "Serie Histórica de Índices ENSO (2000–2026)",
-    ensoChartSub: "Anomalías mensuales Niño 3.4 y Niño 1+2 Costero de NOAA CPC (°C).",
-    driftChartTitle: "Serie de Drift y PSI a 30 Días (2022–2026)",
-    driftChartSub:
-      "Tasa móvil de Isolation Forest (con vs. sin humedad del suelo) y PSI máximo.",
-    rankingTitle: "Tasa de Anomalías Holdout por Región",
-    rankingSub: "Evaluación fuera de muestra (desde 2024-07-01) y contraste con líneas base.",
-    recentTitle: "Observaciones Diarias Recientes",
-    recentSub: "Últimos 7 días por región con score de anomalía y desglose z-score.",
-    onlyAnomalies: "Solo anomalías",
-    colDate: "Fecha",
-    colRegion: "Región",
-    colScore: "Score",
-    colFlag: "Estado",
-    footerText:
-      "Niño Radar Perú · Herramienta de monitoreo basada en clima observado (no es pronóstico). Uso académico no comercial. Datos: Open-Meteo ERA5 / ERA5-Land, NOAA CPC & PSL, NASA POWER.",
-    driftAlert: "ALERTA DE DRIFT",
-    driftNormal: "NORMAL",
-    demoPendingClusters:
-      "El reporte de clusters (reports/clusters.json) aún está pendiente o es stub — mostrando anomalías y ENSO reales.",
-    demoStubActive: "Uno o más reportes están marcados como stub (DEMO DATA).",
-    clustersUnavailable:
-      "El reporte de regímenes (reports/clusters.json) aún no está en esta rama. Al mergearse, el mapa de clusters y el PCA 2D aparecerán automáticamente.",
-    descriptiveNote: "descriptivo, no causal",
-    anomalyYes: "ANOMALÍA",
-    anomalyNo: "Normal",
-  },
-};
-
+const el = (id) => document.getElementById(id);
 const state = {
-  lang: "en",
-  layer: "clusters",
-  status: null,
-  enso: null,
-  anomalies: null,
-  drift: null,
-  clusters: null,
+  lang: "es",
+  layer: "signal",
+  basis: "provinces",
+  focus: null,
+  region: null,
+  province: null,
+  charts: {},
   regions: [],
   provinces: [],
-  geoDep: null,
-  geoProv: null,
-  selectedRegionCode: "PE-PIU",
-  map: null,
-  geoLayer: null,
-  charts: {},
 };
-
+const language = (es, en) => (state.lang === "es" ? es : en);
+const labels = {
+  compareDetectors: ["Comparar detectores", "Compare detectors"],
+  monitorDetail: ["Detalle del monitoreo", "Monitor details"],
+  navMap: ["Mapa", "Map"],
+  navSeries: ["Series", "Trends"],
+  modelsLink: ["Modelos", "Models"],
+  overview: ["Panorama climático", "Climate overview"],
+  ocean: ["Pacífico central", "Central Pacific"],
+  coast: ["Pacífico costero", "Coastal Pacific"],
+  unusualRegions: ["Regiones con anomalía", "Regions with anomalies"],
+  coverage: ["Cobertura territorial", "Territorial coverage"],
+  mapTitle: ["Mapa climático", "Climate map"],
+  signals: ["Anomalías", "Anomalies"],
+  profiles: ["Perfiles", "Profiles"],
+  basis: ["Lectura regional", "Regional reading"],
+  byProvinces: ["Por provincias", "By province"],
+  byModel: ["Modelo regional", "Regional model"],
+  frequency: ["Frecuencia", "Frequency"],
+  region: ["Región", "Region"],
+  province: ["Provincia", "Province"],
+  regionSeriesTitle: [
+    "Lluvia y temperatura mensual",
+    "Monthly rainfall and temperature",
+  ],
+  modelDetail: ["Detalle del modelo", "Model details"],
+  compare: ["Comparar modelos →", "Compare models →"],
+  series: ["Series y comparaciones", "Trends and comparisons"],
+  trends: ["Evolución", "Trends"],
+  groups: ["Grupos climáticos", "Climate groups"],
+  records: ["Observaciones", "Observations"],
+  ensoChartTitle: ["Temperatura del Pacífico", "Pacific temperature"],
+  ensoChartSub: [
+    "Diferencia mensual respecto al promedio histórico (°C).",
+    "Monthly difference from the historical average (°C).",
+  ],
+  driftChartTitle: ["Cambios en los datos", "Changes in the data"],
+  driftChartSub: [
+    "Frecuencia de anomalías y cambio en la distribución de los datos cada 30 días.",
+    "Anomaly frequency and changes in the data distribution every 30 days.",
+  ],
+  members: ["Territorios por grupo", "Territories by group"],
+  levelNote: [
+    "Cada región se compara con otras regiones y cada provincia con otras provincias.",
+    "Each region is compared with other regions and each province with other provinces.",
+  ],
+  rankingTitle: ["Días inusuales por región", "Unusual days by region"],
+  rankingSub: [
+    "Resultados del detector regional de referencia desde julio de 2024.",
+    "Regional reference detector results since July 2024.",
+  ],
+  recentTitle: ["Observaciones recientes", "Recent observations"],
+  recentSub: [
+    "Últimos siete días del registro regional.",
+    "Latest seven days of regional records.",
+  ],
+  onlyAnomalies: ["Solo anomalías", "Anomalies only"],
+  colDate: ["Fecha", "Date"],
+  colRegion: ["Región", "Region"],
+  colScore: ["Puntuación", "Score"],
+  colFlag: ["Señal", "Signal"],
+  anomalyYes: ["Inusual", "Unusual"],
+  anomalyNo: ["Habitual", "Typical"],
+  clustersUnavailable: ["Grupos sin datos.", "Group data unavailable."],
+  footerText: [
+    "Niño Radar Perú · Clima observado · ERA5 / ERA5-Land, NOAA y NASA POWER · Uso académico",
+    "Niño Radar Peru · Observed climate · ERA5 / ERA5-Land, NOAA and NASA POWER · Academic use",
+  ],
+};
 function t(key) {
-  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  return language(...labels[key]);
 }
-
-function applyLanguage() {
-  document.documentElement.lang = state.lang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (key) el.textContent = t(key);
-  });
-  if (state.status) renderBanner();
-  if (state.anomalies) {
-    renderKpis();
-    renderRecentTable();
-  }
-  if (state.map) renderMapLayer();
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) return null;
-  return res.json();
-}
-
+const SIGNALS = { typical: "#A3E635", unusual: "#E99A67", missing: "#9CA3AF" };
 function fmtPct(v) {
-  if (v === null || v === undefined || Number.isNaN(v)) return "--";
-  return `${(v * 100).toFixed(1)}%`;
+  return Number.isFinite(v) ? fmtNum(v * 100, 1) + "%" : "—";
 }
-
 function fmtNum(v, digits = 2, signed = false) {
-  if (v === null || v === undefined || Number.isNaN(v)) return "--";
-  const num = Number(v).toFixed(digits);
-  return signed && Number(v) > 0 ? `+${num}` : num;
+  return Number.isFinite(v)
+    ? v.toLocaleString(language("es-PE", "en-US"), {
+        maximumFractionDigits: digits,
+        signDisplay: signed ? "exceptZero" : "auto",
+      })
+    : "—";
 }
-
+function dateText(date, month = false) {
+  if (!date) return "—";
+  return new Date(date + "T12:00:00Z").toLocaleDateString(
+    language("es-PE", "en-US"),
+    {
+      month: "short",
+      year: "numeric",
+      day: month ? undefined : "numeric",
+      timeZone: "UTC",
+    },
+  );
+}
+async function fetchJson(url) {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+function signal(m) {
+  if (m?.status !== "trained" || typeof m.is_anomaly !== "boolean")
+    return ["missing", language("Sin lectura", "Unavailable")];
+  return m.is_anomaly
+    ? ["unusual", t("anomalyYes")]
+    : ["typical", t("anomalyNo")];
+}
 function colorForRate(rate) {
-  if (rate === null || rate === undefined) return "#334155";
-  if (rate >= 0.14) return "#dc2626";
-  if (rate >= 0.1) return "#f97316";
-  if (rate >= 0.06) return "#f59e0b";
-  if (rate >= 0.03) return "#38bdf8";
-  return "#1d4ed8";
+  if (!Number.isFinite(rate)) return SIGNALS.missing;
+  if (rate >= 0.2) return "#C66B54";
+  if (rate >= 0.1) return "#EDAB69";
+  if (rate >= 0.05) return "#C4B8DE";
+  return "#8CBAC6";
 }
-
-function colorForScore(score) {
-  if (score === null || score === undefined) return "#334155";
-  if (score >= 0.65) return "#dc2626";
-  if (score >= 0.59) return "#f97316";
-  if (score >= 0.52) return "#f59e0b";
-  return "#22c55e";
+function sparkline(id, values, color) {
+  const nums = values.slice(-18).filter(Number.isFinite);
+  if (nums.length < 2) return;
+  const min = Math.min(...nums),
+    range = Math.max(...nums) - min || 1;
+  const line = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "polyline",
+  );
+  line.setAttribute(
+    "points",
+    nums
+      .map((v, i) =>
+        [2 + (86 * i) / (nums.length - 1), 25 - (22 * (v - min)) / range].join(
+          ",",
+        ),
+      )
+      .join(" "),
+  );
+  line.setAttribute("fill", "none");
+  line.setAttribute("stroke", color);
+  line.setAttribute("stroke-width", "2");
+  el(id).replaceChildren(line);
 }
-
-function renderBanner() {
-  const banner = document.getElementById("demo-banner");
-  const text = document.getElementById("demo-banner-text");
-  if (!state.status || !state.status.demo_mode) {
-    banner.classList.add("hidden");
-    return;
-  }
-  banner.classList.remove("hidden");
-  const cArt = state.status.artifacts?.clusters;
-  if (!cArt?.exists || cArt?.stub) {
-    text.textContent = t("demoPendingClusters");
-  } else {
-    text.textContent = t("demoStubActive");
-  }
-}
-
 function renderKpis() {
-  if (state.enso?.latest) {
-    const lt = state.enso.latest;
-    const badge = document.getElementById("enso-badge");
-    badge.className = `enso-badge ${lt.enso_phase || "neutral"}`;
-    document.getElementById("enso-badge-phase").textContent = lt.phase;
-    document.getElementById("enso-badge-val").textContent = `Niño 3.4: ${fmtNum(
-      lt.nino34_anom,
-      2,
-      true
-    )} °C (${lt.date.slice(0, 7)})`;
-
-    document.getElementById("kpi-nino34").textContent = `${fmtNum(lt.nino34_anom, 2, true)} °C`;
-    document.getElementById("kpi-enso-sub").textContent =
-      `Niño 1+2: ${fmtNum(lt.nino12_anom, 2, true)} °C · ONI: ${fmtNum(lt.oni, 2, true)} · SOI: ${fmtNum(
-        lt.soi,
-        1,
-        true
-      )}`;
+  const latest = state.enso?.latest;
+  if (latest) {
+    el("kpi-nino34").textContent = fmtNum(latest.nino34_anom, 2, true) + " °C";
+    el("kpi-coast").textContent = fmtNum(latest.nino12_anom, 2, true) + " °C";
+    const period =
+      language("vs. promedio · ", "vs. average · ") +
+      dateText(latest.date, true);
+    el("kpi-enso-sub").textContent = period;
+    sparkline(
+      "pacific-trend",
+      state.enso.series.map((p) => p.nino34_anom),
+      "#A3E635",
+    );
+    sparkline(
+      "coastal-trend",
+      state.enso.series.map((p) => p.nino12_anom),
+      "#C3B2F5",
+    );
+    el("coast-month").textContent = period;
   }
-
-  if (state.anomalies) {
-    const rate = state.anomalies.summary?.holdout_anomaly_rate;
-    const lift = state.anomalies.enso_lift?.lift;
-    document.getElementById("kpi-anom-rate").textContent = `${fmtPct(rate)} · ${fmtNum(lift, 2)}×`;
-    document.getElementById("kpi-anom-sub").textContent =
-      `El Niño lift (${t("descriptiveNote")}) · fit ≤ ${state.anomalies.fit_end}`;
-
-    const drift = state.anomalies.drift || {};
-    const statusEl = document.getElementById("kpi-drift-status");
-    statusEl.innerHTML = drift.alert
-      ? `<span class="pill-alert danger">${t("driftAlert")}</span>`
-      : `<span class="pill-alert ok">${t("driftNormal")}</span>`;
-    document.getElementById("kpi-drift-sub").textContent =
-      `rate=${fmtPct(drift.anomaly_rate)} (thr ${fmtPct(drift.threshold)}) · PSI=${fmtNum(
-        drift.max_psi,
-        2
-      )} · ${drift.window_end || ""}`;
-  }
-
-  if (state.status?.data_coverage) {
-    const cov = state.status.data_coverage;
-    document.getElementById("kpi-coverage").textContent = `${cov.n_regions || 25} · ${
-      cov.n_provinces || 195
-    }`;
-    document.getElementById("kpi-coverage-sub").textContent = `ERA5 / ERA5-Land · ${
-      cov.date_min || "1982-01-01"
-    } → ${cov.date_max || "2026-12-06"}`;
-  }
+  const provinceBasis = state.basis === "provinces";
+  const readings = state.regions
+    .map((r) =>
+      provinceBasis
+        ? provincialReading(r.provincial_summary, "signal", state.lang).key
+        : signal(r.local_model)[0],
+    )
+    .filter((key) => key !== "missing");
+  el("kpi-anom-rate").textContent = readings.length
+    ? readings.filter((key) => key === "unusual").length +
+      " / " +
+      readings.length
+    : "—";
+  el("kpi-anom-sub").textContent = provinceBasis
+    ? language(
+        "con mayoría provincial inusual",
+        "with a provincial anomaly majority",
+      )
+    : t("byModel");
+  const coverage = state.status?.data_coverage;
+  el("kpi-coverage").textContent = coverage ? coverage.n_provinces : "—";
+  el("kpi-coverage-sub").textContent = coverage
+    ? language("provincias en ", "provinces in ") +
+      coverage.n_regions +
+      language(" regiones", " regions")
+    : "";
+  el("asof").textContent = coverage
+    ? language("Datos hasta el ", "Data through ") + dateText(coverage.date_max)
+    : "";
 }
-
 function initMap() {
-  state.map = L.map("peru-map", { zoomControl: true }).setView([-9.3, -75.0], 5);
-
-  const esriAttr = "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, NOAA";
-  const darkBase = L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-    { attribution: esriAttr, maxZoom: 12, minZoom: 4 }
-  );
-  const darkLabels = L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-    { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
-  );
-  const darkRadar = L.layerGroup([darkBase, darkLabels]);
-
-  const satellite = L.layerGroup([
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "Tiles &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 12, minZoom: 4 }
-    ),
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
-    ),
-  ]);
-
-  const oceanRelief = L.layerGroup([
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "Tiles &copy; Esri, GEBCO, NOAA, National Geographic", maxZoom: 12, minZoom: 4 }
-    ),
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "", maxZoom: 12, minZoom: 4, pane: "overlayPane" }
-    ),
-  ]);
-
-  const geojsonOnly = L.layerGroup();
-
-  darkRadar.addTo(state.map);
+  state.map = L.map("peru-map", {
+    zoomSnap: 0.25,
+    scrollWheelZoom: false,
+    zoomControl: false,
+  });
+  L.control.zoom({ position: "topright" }).addTo(state.map);
+  const root = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+  const tile = (name) =>
+    L.tileLayer(root + name + "/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles © Esri",
+      maxZoom: 13,
+    });
+  const terrain = tile("World_Topo_Map").addTo(state.map);
   L.control
     .layers(
       {
-        "Dark Radar": darkRadar,
-        "Satellite (Andes & Pacific)": satellite,
-        "Ocean & Relief": oceanRelief,
-        "GeoJSON Only": geojsonOnly,
+        Topográfico: terrain,
+        Satélite: tile("World_Imagery"),
+        Relieve: tile("Ocean/World_Ocean_Base"),
       },
       null,
-      { position: "topright", collapsed: true }
+      { position: "topright" },
     )
     .addTo(state.map);
-
-  // If clusters.json is not available yet, default map tab to Anomaly Rate so it's immediately rich
-  if (!state.clusters) {
-    state.layer = "anomaly_rate";
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.layer === state.layer);
-    });
-  }
-  renderMapLayer();
 }
-
-function updateLegend(items) {
-  const el = document.getElementById("map-legend");
-  el.innerHTML = items
-    .map(
-      (i) =>
-        `<div class="legend-item"><span class="legend-swatch" style="background:${i.color}"></span><span>${i.label}</span></div>`
-    )
-    .join("");
+function activeRows() {
+  return state.focus
+    ? state.provinces.filter((p) => p.region_code === state.focus)
+    : state.regions;
 }
-
-function renderMapLayer() {
-  if (!state.map) return;
-  if (state.geoLayer) {
-    state.map.removeLayer(state.geoLayer);
-    state.geoLayer = null;
-  }
-
-  const regByUbigeo = Object.fromEntries(state.regions.map((r) => [r.ubigeo_dep, r]));
-
-  if (state.layer === "provinces" && state.geoProv) {
-    const provByUbigeo = Object.fromEntries(state.provinces.map((p) => [p.ubigeo_prov, p]));
-    state.geoLayer = L.geoJSON(state.geoProv, {
-      style: (feat) => {
-        const p = provByUbigeo[feat.properties?.FIRST_IDPR];
-        return {
-          fillColor: alertColor(p?.local_model),
-          weight: 0.6,
-          color: "#1e293b",
-          fillOpacity: 0.82,
-        };
-      },
-      onEachFeature: (feat, layer) => {
-        const p = provByUbigeo[feat.properties?.FIRST_IDPR];
-        if (!p) return;
-        layer.bindTooltip(
-          `<strong>${p.province}</strong> (${p.region})<br/>30d rain: ${fmtNum(
-            p.precip_sum_recent,
-            1
-          )} mm<br/>Model: ${p.local_model?.model ?? "—"} · ${p.local_model?.date ?? "—"}<br/>Score: ${fmtNum(p.local_model?.score, 3)} / ${fmtNum(p.local_model?.threshold, 3)}<br/>Soil: ${fmtNum(p.soil_moisture_recent, 3)} m³/m³`,
-          { sticky: true }
-        );
-        layer.on("click", () => selectRegion(p.region_code));
-      },
-    }).addTo(state.map);
-
-    updateLegend([
-      { color: "#f97316", label: state.lang === "en" ? "Anomaly" : "Anomalía" },
-      { color: "#38bdf8", label: state.lang === "en" ? "Typical" : "Habitual" },
-      { color: "#475569", label: state.lang === "en" ? "Unavailable" : "Sin modelo" },
-    ]);
-    return;
-  }
-
-  if (state.geoDep) {
-    state.geoLayer = L.geoJSON(state.geoDep, {
-      style: (feat) => {
-        const r = regByUbigeo[feat.properties?.FIRST_IDDP];
-        let fill = "#334155";
-        if (r) {
-          if (state.layer === "clusters") {
-            fill =
-              r.cluster !== null && r.cluster !== undefined
-                ? CLUSTER_COLORS[r.cluster % CLUSTER_COLORS.length]
-                : "#334155";
-          } else if (state.layer === "anomaly_rate") {
-            fill = colorForRate(r.holdout_anomaly_rate);
-          } else if (state.layer === "recent_score") {
-            fill = colorForScore(r.latest_anomaly?.anomaly_score);
-          }
-        }
-        const selected = r && r.region_code === state.selectedRegionCode;
-        return {
-          fillColor: fill,
-          weight: selected ? 2.6 : 1,
-          color: selected ? "#ffffff" : "#0f172a",
-          fillOpacity: 0.78,
-        };
-      },
-      onEachFeature: (feat, layer) => {
-        const r = regByUbigeo[feat.properties?.FIRST_IDDP];
-        if (!r) return;
-        const cl = r.cluster !== null && r.cluster !== undefined ? `Cluster ${r.cluster}` : "N/A";
-        layer.bindTooltip(
-          `<strong>${r.region}</strong> (${r.macroregion})<br/>${cl} · Holdout: ${fmtPct(
-            r.holdout_anomaly_rate
-          )}<br/>Score: ${fmtNum(r.latest_anomaly?.anomaly_score, 3)}`,
-          { sticky: true }
-        );
-        layer.on("click", () => selectRegion(r.region_code));
-      },
-    }).addTo(state.map);
-  } else {
-    // Circle marker fallback if GeoJSON is unavailable
-    const group = L.layerGroup();
-    state.regions.forEach((r) => {
-      const color =
-        state.layer === "clusters" && r.cluster !== null
-          ? CLUSTER_COLORS[r.cluster % CLUSTER_COLORS.length]
-          : colorForRate(r.holdout_anomaly_rate);
-      L.circleMarker([r.lat, r.lon], {
-        radius: 9,
-        fillColor: color,
-        color: "#fff",
-        weight: 1,
-        fillOpacity: 0.85,
-      })
-        .bindTooltip(`<strong>${r.region}</strong>`)
-        .on("click", () => selectRegion(r.region_code))
-        .addTo(group);
-    });
-    state.geoLayer = group.addTo(state.map);
-  }
-
-  if (state.layer === "clusters") {
-    const uniqueClusters = [
-      ...new Set(state.regions.map((r) => r.cluster).filter((c) => c !== null && c !== undefined)),
-    ].sort((a, b) => a - b);
-    updateLegend(
-      uniqueClusters.length
-        ? uniqueClusters.map((c) => ({
-            color: CLUSTER_COLORS[c % CLUSTER_COLORS.length],
-            label: `Regime Cluster ${c}`,
-          }))
-        : [{ color: "#334155", label: "Pending clusters.json" }]
-    );
-  } else if (state.layer === "anomaly_rate") {
-    updateLegend([
-      { color: "#dc2626", label: "≥ 14% anomalous days" },
-      { color: "#f97316", label: "10% – 14%" },
-      { color: "#f59e0b", label: "6% – 10%" },
-      { color: "#38bdf8", label: "3% – 6%" },
-      { color: "#1d4ed8", label: "< 3%" },
-    ]);
-  } else {
-    updateLegend([
-      { color: "#dc2626", label: "Score ≥ 0.65 (high)" },
-      { color: "#f97316", label: "0.59 – 0.65 (alert)" },
-      { color: "#f59e0b", label: "0.52 – 0.59 (elevated)" },
-      { color: "#22c55e", label: "< 0.52 (normal)" },
-    ]);
-  }
-}
-
-function setZBar(barId, valId, z) {
-  const bar = document.getElementById(barId);
-  const label = document.getElementById(valId);
-  if (z === null || z === undefined) {
-    bar.style.width = "0%";
-    label.textContent = "--";
-    return;
-  }
-  const pct = Math.min(100, (Math.abs(z) / 4.5) * 100);
-  bar.style.width = `${pct}%`;
-  bar.style.background = z >= 0 ? (z >= 2 ? "#ef4444" : "#f97316") : "#38bdf8";
-  label.textContent = fmtNum(z, 2, true);
-}
-
-async function selectRegion(regionCode) {
-  state.selectedRegionCode = regionCode;
-  const select = document.getElementById("region-select");
-  if (select.value !== regionCode) select.value = regionCode;
-
-  const r = state.regions.find((x) => x.region_code === regionCode) || state.regions[0];
-  if (!r) return;
-
-  document.getElementById("inspector-title").textContent = r.region;
-  document.getElementById("inspector-meta").textContent =
-    `${r.region_code} · ${r.macroregion} · Capital: ${r.capital}`;
-  document.getElementById("insp-cluster").textContent =
-    r.cluster !== null && r.cluster !== undefined ? `C${r.cluster}` : "N/A";
-  document.getElementById("insp-rate").textContent = fmtPct(r.holdout_anomaly_rate);
-  document.getElementById("insp-score").textContent = fmtNum(r.latest_anomaly?.anomaly_score, 3);
-
-  const local = r.local_model;
-  const localLabel = state.lang === "en" ? "Local detector" : "Detector local";
-  document.getElementById("local-result").textContent = local
-    ? `${localLabel} · ${local.model} · ${local.date} · ${fmtNum(local.score, 3)} / ${fmtNum(local.threshold, 3)} · ${local.version}`
-    : "";
-  const z = r.latest_anomaly?.z || {};
-  setZBar("bar-p7", "val-p7", z.precip_7d);
-  setZBar("bar-tmax", "val-tmax", z.tmax);
-  setZBar("bar-soil", "val-soil", z.soil);
-
-  if (state.map && state.layer !== "provinces") renderMapLayer();
-
-  const seriesData = await fetchJson(
-    `/api/regions/${regionCode}/series?freq=monthly&start_date=2019-01-01`
+function provincesOfRegion() {
+  return state.provinces.filter(
+    (p) => p.region_code === state.region?.region_code,
   );
-  if (!seriesData?.series) return;
-
+}
+function mapKey(row) {
+  const model = row?.local_model;
+  if (!row?.province_code && state.basis === "provinces") {
+    if (state.layer === "anomaly_rate") {
+      const rate = row.provincial_summary?.holdout_rate;
+      return [colorForRate(rate), fmtPct(rate)];
+    }
+    const reading = provincialReading(
+      row.provincial_summary,
+      state.layer,
+      state.lang,
+    );
+    return [reading.color, reading.label];
+  }
+  if (state.layer === "clusters") {
+    const group = climateProfile(
+      row?.province_code ? "province" : "region",
+      model?.cluster,
+      state.lang,
+    );
+    return [group.color, group.label];
+  }
+  if (state.layer === "anomaly_rate")
+    return [colorForRate(model?.holdout_rate), fmtPct(model?.holdout_rate)];
+  const [key, label] = signal(model);
+  return [SIGNALS[key], label];
+}
+function renderMapLayer(fit = false) {
+  const local = Boolean(state.focus);
+  el("country").hidden = !local;
+  el("map-hint").textContent = local
+    ? state.region.region +
+      " · " +
+      activeRows().length +
+      language(" provincias", " provinces")
+    : language(
+        "Selecciona una región para abrir sus provincias.",
+        "Choose a region to open its provinces.",
+      );
+  el("regional-basis").hidden = !!state.province;
+  if (!local && state.basis === "provinces") {
+    el("map-hint").textContent =
+      state.layer === "anomaly_rate"
+        ? language(
+            "Días inusuales de las provincias sobre sus días evaluados.",
+            "Unusual provincial days as a share of evaluated days.",
+          )
+        : language(
+            "Cada provincia cuenta una vez. Mayoría: más de la mitad.",
+            "Each province counts once. A majority is more than half.",
+          );
+  }
+  document.querySelectorAll("[data-layer]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.layer === state.layer);
+    b.setAttribute("aria-pressed", String(b.dataset.layer === state.layer));
+  });
+  const rows = activeRows();
+  const keys = new Map(
+    rows.map((r) => {
+      const [color, label] = mapKey(r);
+      return [label, color];
+    }),
+  );
+  const legend =
+    state.layer === "anomaly_rate"
+      ? ["< 5%", "5–<10%", "10–<20%", "≥ 20%"].map((s, i) => [
+          s,
+          colorForRate([0, 0.05, 0.1, 0.2][i]),
+        ])
+      : [...keys].sort();
+  if (state.layer === "anomaly_rate" && rows.some((r) => mapKey(r)[1] === "—"))
+    legend.push(["—", SIGNALS.missing]);
+  el("map-legend").replaceChildren(
+    ...legend.map(([label, color]) => {
+      const tag = document.createElement("span"),
+        dot = document.createElement("i");
+      dot.style.background = color;
+      tag.append(dot, label);
+      return tag;
+    }),
+  );
+  if (!state.map) return;
+  if (state.geoLayer) state.geoLayer.remove();
+  const byId = new Map(
+    rows.map((r) => [local ? r.ubigeo_prov : r.ubigeo_dep, r]),
+  );
+  const lookup = (f) =>
+    byId.get(f.properties[local ? "FIRST_IDPR" : "FIRST_IDDP"]);
+  const geo = local ? state.geoProv : state.geoDep;
+  state.geoLayer = L.geoJSON(geo, {
+    filter: (f) => Boolean(lookup(f)),
+    style: (f) => {
+      const row = lookup(f);
+      const selected = row === (local ? state.province : state.region);
+      return {
+        fillColor: mapKey(row)[0],
+        fillOpacity: 0.82,
+        color: selected ? "#1F2937" : "white",
+        weight: selected ? 2.6 : 1.1,
+      };
+    },
+    onEachFeature: (f, layer) => {
+      const row = lookup(f);
+      layer.bindTooltip(
+        (local ? row.province : row.region) + " · " + mapKey(row)[1],
+        { sticky: true },
+      );
+      layer.on("click", () =>
+        local
+          ? chooseProvince(row.province_code)
+          : chooseRegion(row.region_code, true),
+      );
+    },
+  }).addTo(state.map);
+  if (fit) {
+    const bounds = state.geoLayer.getBounds();
+    if (bounds.isValid())
+      state.map.fitBounds(bounds, {
+        padding: [12, 12],
+        animate: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
+    else state.map.setView([-9.3, -75], 5);
+  }
+}
+function chooseRegion(code, focus) {
+  state.region =
+    state.regions.find((r) => r.region_code === code) || state.regions[0];
+  state.focus = focus ? state.region?.region_code : null;
+  state.province = null;
+  renderSelection(true);
+}
+function chooseProvince(code) {
+  state.province =
+    provincesOfRegion().find((p) => p.province_code === code) || null;
+  const zoom = !state.focus;
+  state.focus = state.region?.region_code;
+  renderSelection(zoom);
+}
+function metric(label, value) {
+  const box = document.createElement("div"),
+    title = document.createElement("span"),
+    n = document.createElement("strong");
+  box.className = "mini-stat";
+  title.textContent = label;
+  n.textContent = value;
+  box.append(title, n);
+  return box;
+}
+function renderSelection(fit = false) {
+  const province = state.province,
+    r = province || state.region;
+  if (!r) return;
+  const model = r.local_model,
+    level = province ? "province" : "region";
+  el("region-select").value = state.region.region_code;
+  el("province-select").replaceChildren(
+    new Option(language("Toda la región", "Entire region"), ""),
+    ...provincesOfRegion().map((p) => new Option(p.province, p.province_code)),
+  );
+  el("province-select").value = province?.province_code || "";
+  el("inspector-title").textContent = r[level];
+  el("inspector-meta").textContent =
+    (province ? state.region.region : r.macroregion) +
+    " · " +
+    dateText(model?.date);
+  const summary = state.region.provincial_summary;
+  const useSummary = !province && state.basis === "provinces";
+  const localSignal = signal(model);
+  const reading = provincialReading(summary, "signal", state.lang);
+  const group = useSummary
+    ? provincialReading(summary, "clusters", state.lang)
+    : climateProfile(level, model?.cluster, state.lang);
+  el("local-result").className = useSummary ? reading.key : localSignal[0];
+  el("local-result").textContent = useSummary ? reading.label : localSignal[1];
+  if (useSummary)
+    el("inspector-meta").textContent =
+      r.macroregion +
+      " · " +
+      t("byProvinces") +
+      " · " +
+      dateText(summary?.date);
+  el("stats").replaceChildren(
+    metric(
+      useSummary
+        ? language("Mayoría provincial", "Provincial majority")
+        : language("Grupo climático", "Climate group"),
+      group.label,
+    ),
+    metric(
+      useSummary
+        ? language("Días provinciales inusuales", "Unusual provincial days")
+        : language(
+            "Días inusuales en evaluación",
+            "Unusual days in evaluation",
+          ),
+      fmtPct(useSummary ? summary?.holdout_rate : model?.holdout_rate),
+    ),
+  );
+  el("composition").hidden = !!province || !summary?.total;
+  if (!el("composition").hidden) {
+    const observed = summary.unusual + summary.typical;
+    const missing = summary.total - observed;
+    const missingText = missing
+      ? language(" · sin lectura: ", " · missing: ") + missing
+      : "";
+    el("composition").textContent =
+      provincialBreakdown(summary, state.lang) +
+      " · " +
+      language("Señal inusual en ", "Unusual signal in ") +
+      summary.unusual +
+      "/" +
+      summary.total +
+      language(" provincias", " provinces") +
+      missingText;
+  }
+  el("regional-model").hidden = !!province;
+  el("regional-model").textContent = [
+    t("byModel"),
+    climateProfile("region", state.region.local_model?.cluster, state.lang)
+      .label,
+    signal(state.region.local_model)[1],
+    fmtPct(state.region.local_model?.holdout_rate),
+  ].join(" · ");
+  el("score-detail").textContent =
+    language(
+      "El perfil reúne territorios de clima similar. ",
+      "A profile groups territories with similar climates. ",
+    ) +
+    (model?.status === "trained"
+      ? model.model +
+        " · " +
+        language("Puntuación ", "Score ") +
+        fmtNum(model.score, 3) +
+        " · " +
+        language("Umbral ", "Threshold ") +
+        fmtNum(model.threshold, 3)
+      : "");
+  const z = province ? null : r.latest_anomaly?.z;
+  el("region-deviations").hidden = !z;
+  if (z) {
+    const rows = [
+      [language("Lluvia de 7 días", "7-day rainfall"), z.precip_7d],
+      [language("Temperatura máxima", "Maximum temperature"), z.tmax],
+      [language("Humedad del suelo", "Soil moisture"), z.soil],
+    ];
+    const heading = document.createElement("h3");
+    heading.textContent = language(
+      "Desviación regional (z)",
+      "Regional deviation (z)",
+    );
+    el("region-deviations").replaceChildren(
+      heading,
+      ...rows.map(([label, value]) => metric(label, fmtNum(value, 2, true))),
+    );
+  }
+  el("model-link").href =
+    "/static/models.html?" +
+    new URLSearchParams({ level, territory: r[level + "_code"] });
+  el("region-plot").hidden = Boolean(province);
+  el("province-readings").hidden = !province;
+  if (province) {
+    const title = document.createElement("h3");
+    title.textContent =
+      language("30 días hasta el ", "30 days through ") +
+      dateText(state.windowEnd);
+    el("province-readings").replaceChildren(
+      title,
+      metric(
+        language("Lluvia acumulada", "Total rain"),
+        fmtNum(r.precip_sum_recent, 1) + " mm",
+      ),
+      metric(
+        language("Temperatura media", "Mean temperature"),
+        fmtNum(r.tmean_recent, 1) + " °C",
+      ),
+      metric(
+        language("Máxima registrada", "Highest temperature"),
+        fmtNum(r.tmax_recent, 1) + " °C",
+      ),
+    );
+  } else renderRegionChart(r.region_code);
+  renderMapLayer(fit);
+  renderClustersAndPca();
+}
+let chartRequest = 0;
+async function renderRegionChart(regionCode) {
+  const request = ++chartRequest;
+  const chart = state.charts.regionSeries;
+  if (chart) {
+    chart.destroy();
+    state.charts.regionSeries = null;
+  }
+  const seriesData = await fetchJson(
+    "/api/regions/" + regionCode + "/series?freq=monthly&start_date=2019-01-01",
+  );
+  if (
+    request !== chartRequest ||
+    state.province ||
+    !seriesData?.series ||
+    !window.Chart
+  )
+    return;
   const labels = seriesData.series.map((d) => d.date.slice(0, 7));
   const precip = seriesData.series.map((d) => d.precip_sum);
   const tmean = seriesData.series.map((d) => d.tmean);
 
   if (state.charts.regionSeries) state.charts.regionSeries.destroy();
-  state.charts.regionSeries = new Chart(document.getElementById("region-series-chart"), {
-    type: "bar",
-    data: {
-      labels,
-      datasets: [
-        {
-          label: "Precip (mm/mo)",
-          data: precip,
-          backgroundColor: "rgba(56, 189, 248, 0.45)",
-          yAxisID: "y",
-        },
-        {
-          label: "Tmean (°C)",
-          data: tmean,
-          type: "line",
-          borderColor: "#f97316",
-          borderWidth: 2,
-          pointRadius: 0,
-          yAxisID: "y1",
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 10 } } },
-      scales: {
-        x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 }, grid: { display: false } },
-        y: {
-          position: "left",
-          ticks: { color: "#38bdf8" },
-          grid: { color: "rgba(148,163,184,0.1)" },
-        },
-        y1: {
-          position: "right",
-          ticks: { color: "#f97316" },
-          grid: { display: false },
+  state.charts.regionSeries = new Chart(
+    document.getElementById("region-series-chart"),
+    {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: language("Lluvia (mm)", "Rain (mm)"),
+            data: precip,
+            backgroundColor: "#A3E635",
+            yAxisID: "y",
+          },
+          {
+            label: language("Temperatura (°C)", "Temperature (°C)"),
+            data: tmean,
+            type: "line",
+            borderColor: "#7464A8",
+            borderWidth: 2,
+            pointRadius: 0,
+            yAxisID: "y1",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#49534f", boxWidth: 10 } } },
+        scales: {
+          x: {
+            ticks: { color: "#59655d", maxTicksLimit: 8 },
+            grid: { display: false },
+          },
+          y: {
+            position: "left",
+            ticks: { color: "#536073" },
+            grid: { color: "rgba(148,163,184,0.1)" },
+          },
+          y1: {
+            position: "right",
+            ticks: { color: "#7464A8" },
+            grid: { display: false },
+          },
         },
       },
     },
-  });
+  );
 }
 
+function renderRegionalComposition() {
+  el("pca-title").textContent = language(
+    "Distribución provincial por región",
+    "Provincial distribution by region",
+  );
+  el("pca-subtitle").textContent = language(
+    "Cada barra cuenta las provincias de una región.",
+    "Each bar counts the provinces in one region.",
+  );
+  const rows = state.regions.filter((r) => r.provincial_summary?.total);
+  const ids = new Set(
+    rows.flatMap((r) => r.provincial_summary.groups.map((g) => g.cluster)),
+  );
+  const datasets = Array.from(ids, (id) => {
+    const group = climateProfile("province", id, state.lang);
+    return {
+      label: group.label,
+      backgroundColor: group.color,
+      data: rows.map(
+        (r) =>
+          r.provincial_summary.groups.find((g) => g.cluster === id)?.count ?? 0,
+      ),
+    };
+  });
+  const members = new Map();
+  for (const r of state.regions) {
+    const { label, color } = provincialReading(
+      r.provincial_summary,
+      "clusters",
+      state.lang,
+    );
+    if (!members.has(label)) members.set(label, { color, names: [] });
+    members.get(label).names.push(r.region);
+  }
+  el("cluster-groups").replaceChildren(
+    ...Array.from(members, ([label, { names, color }]) =>
+      groupLine(label, names, color),
+    ),
+  );
+  const available = Boolean(window.Chart && datasets.length);
+  el("clusters-unavailable").textContent = t("clustersUnavailable");
+  el("clusters-unavailable").classList.toggle("hidden", available);
+  el("pca-chart").parentElement.hidden = !available;
+  state.charts.pca?.destroy();
+  delete state.charts.pca;
+  if (available)
+    state.charts.pca = new Chart(el("pca-chart"), {
+      type: "bar",
+      data: { labels: rows.map((r) => r.region), datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            ticks: { precision: 0 },
+            title: { display: true, text: t("province") },
+          },
+        },
+      },
+    });
+}
+function groupLine(label, names, color) {
+  const line = document.createElement("div"),
+    tag = document.createElement("span");
+  line.className = "cluster-group-row";
+  tag.className = "cluster-tag";
+  tag.style.background = color;
+  tag.textContent = label + " (" + names.length + ")";
+  line.append(tag, names.join(", "));
+  return line;
+}
 function renderClustersAndPca() {
-  const notice = document.getElementById("clusters-unavailable");
-  const groupsEl = document.getElementById("cluster-groups");
-  const evalBody = document.querySelector("#cluster-eval-table tbody");
-
-  if (!state.clusters) {
-    notice.textContent = t("clustersUnavailable");
-    notice.classList.remove("hidden");
-    groupsEl.innerHTML = "";
-    evalBody.innerHTML = `<tr><td colspan="4" class="muted">Waiting for reports/clusters.json</td></tr>`;
+  if (!state.focus && state.basis === "provinces") {
+    el("group-note").textContent = language(
+      "Regiones agrupadas por la mayoría de sus provincias.",
+      "Regions grouped by their provincial majority.",
+    );
+    renderRegionalComposition();
     return;
   }
-  notice.classList.add("hidden");
+  el("group-note").textContent = t("levelNote");
+  const level = state.focus ? "province" : "region";
+  const rows = activeRows();
+  const meta = state.profiles[level];
+  el("pca-title").textContent = state.focus
+    ? language("Provincias de ", "Provinces of ") + state.region.region
+    : language("Modelo regional del Perú", "Regional model for Peru");
+  const variance = meta?.explained_variance;
+  el("pca-subtitle").textContent = [
+    meta?.model,
+    language(
+      "Puntos cercanos indican climas similares.",
+      "Nearby points indicate similar climates.",
+    ),
+    Array.isArray(variance) && variance.length >= 2
+      ? language("Variación representada: ", "Variance shown: ") +
+        fmtPct(variance[0] + variance[1])
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
-  const varRatio =
-    state.clusters.pca_explained_variance_ratio ||
-    state.clusters.pca?.explained_variance_ratio ||
-    [];
-  if (varRatio.length >= 2) {
-    document.getElementById("pca-subtitle").textContent =
-      `PC1 (${(varRatio[0] * 100).toFixed(1)}%) vs PC2 (${(varRatio[1] * 100).toFixed(
-        1
-      )}%) · Total 2D variance: ${((varRatio[0] + varRatio[1]) * 100).toFixed(1)}%`;
+  const groups = new Map();
+  for (const row of rows) {
+    const id = row.local_model?.cluster ?? null;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(row);
   }
-
-  // Group regions by cluster
-  const grouped = {};
-  (state.clusters.regions || []).forEach((item) => {
-    const c = item.cluster;
-    if (!grouped[c]) grouped[c] = [];
-    grouped[c].push(item);
-  });
-
-  const datasets = Object.entries(grouped)
-    .sort((a, b) => Number(a[0]) - Number(b[0]))
-    .map(([c, items]) => ({
-      label: `Cluster ${c} (${items.length})`,
-      data: items.map((r) => ({
-        x: r.PC1 ?? r.pca_x ?? 0,
-        y: r.PC2 ?? r.pca_y ?? 0,
-        region: r.region,
-      })),
-      backgroundColor: CLUSTER_COLORS[Number(c) % CLUSTER_COLORS.length],
-      pointRadius: 6,
-      pointHoverRadius: 8,
-    }));
-
-  if (state.charts.pca) state.charts.pca.destroy();
+  const datasets = [];
+  const members = el("cluster-groups");
+  members.replaceChildren();
+  for (const [id, items] of [...groups].sort(
+    ([a], [b]) => (a ?? Infinity) - (b ?? Infinity),
+  )) {
+    const { label, color } = climateProfile(level, id, state.lang);
+    const caption = label + " (" + items.length + ")";
+    const data = items
+      .filter(
+        (r) =>
+          Number.isFinite(r.local_model?.pc1) &&
+          Number.isFinite(r.local_model?.pc2),
+      )
+      .map((r) => ({
+        x: r.local_model.pc1,
+        y: r.local_model.pc2,
+        territory: r[level],
+      }));
+    if (data.length)
+      datasets.push({
+        label: caption,
+        data,
+        backgroundColor: color,
+        pointRadius: 6,
+        pointHoverRadius: 8,
+      });
+    members.append(
+      groupLine(
+        label,
+        items.map((r) => r[level]),
+        color,
+      ),
+    );
+  }
+  state.charts.pca?.destroy();
+  delete state.charts.pca;
+  const notice = el("clusters-unavailable");
+  const available = Boolean(window.Chart && datasets.length);
+  notice.textContent = t("clustersUnavailable");
+  notice.classList.toggle("hidden", available);
+  el("pca-chart").parentElement.hidden = !available;
+  if (!available) return;
   state.charts.pca = new Chart(document.getElementById("pca-chart"), {
     type: "scatter",
     data: { datasets },
@@ -610,52 +757,28 @@ function renderClustersAndPca() {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { color: "#cbd5e1" } },
+        legend: { labels: { color: "#49534f" } },
         tooltip: {
           callbacks: {
             label: (ctx) =>
-              `${ctx.raw.region}: PC1=${ctx.raw.x.toFixed(2)}, PC2=${ctx.raw.y.toFixed(2)}`,
+              `${ctx.raw.territory}: PC1=${ctx.raw.x.toFixed(2)}, PC2=${ctx.raw.y.toFixed(2)}`,
           },
         },
       },
       scales: {
         x: {
-          title: { display: true, text: "PC1", color: "#94a3b8" },
-          ticks: { color: "#94a3b8" },
+          title: { display: true, text: "PC1", color: "#59655d" },
+          ticks: { color: "#59655d" },
           grid: { color: "rgba(148,163,184,0.1)" },
         },
         y: {
-          title: { display: true, text: "PC2", color: "#94a3b8" },
-          ticks: { color: "#94a3b8" },
+          title: { display: true, text: "PC2", color: "#59655d" },
+          ticks: { color: "#59655d" },
           grid: { color: "rgba(148,163,184,0.1)" },
         },
       },
     },
   });
-
-  groupsEl.innerHTML = Object.entries(grouped)
-    .sort((a, b) => Number(a[0]) - Number(b[0]))
-    .map(([c, items]) => {
-      const color = CLUSTER_COLORS[Number(c) % CLUSTER_COLORS.length];
-      return `<div class="cluster-group-row"><span class="cluster-tag" style="background:${color}">Cluster ${c}</span>${items
-        .map((x) => x.region)
-        .join(", ")}</div>`;
-    })
-    .join("");
-
-  const evalRows = state.clusters.cluster_evaluation || [];
-  evalBody.innerHTML = evalRows.length
-    ? evalRows
-        .map(
-          (row) => `<tr>
-            <td class="mono">${row.k}</td>
-            <td class="mono">${fmtNum(row.kmeans_silhouette, 3)}</td>
-            <td class="mono">${fmtNum(row.hierarchical_silhouette, 3)}</td>
-            <td class="mono">${fmtNum(row.kmeans_inertia, 1)}</td>
-          </tr>`
-        )
-        .join("")
-    : `<tr><td colspan="4" class="muted">Single-k summary loaded</td></tr>`;
 }
 
 function renderEnsoChart() {
@@ -673,23 +796,23 @@ function renderEnsoChart() {
       labels,
       datasets: [
         {
-          label: "Niño 3.4 anom (°C)",
+          label: language("Central · Niño 3.4 (°C)", "Central · Niño 3.4 (°C)"),
           data: n34,
-          borderColor: "#f97316",
-          backgroundColor: "rgba(249,115,22,0.12)",
+          borderColor: "#7464A8",
+          backgroundColor: "rgba(116,100,168,0.09)",
           fill: true,
           borderWidth: 2,
           pointRadius: 0,
         },
         {
-          label: "Coastal Niño 1+2 anom (°C)",
+          label: language("Costa · Niño 1+2 (°C)", "Coast · Niño 1+2 (°C)"),
           data: n12,
-          borderColor: "#38bdf8",
+          borderColor: "#38869A",
           borderWidth: 1.6,
           pointRadius: 0,
         },
         {
-          label: "+0.5 °C threshold",
+          label: language("Umbral +0.5 °C", "+0.5 °C threshold"),
           data: thrPos,
           borderColor: "rgba(239,68,68,0.5)",
           borderDash: [5, 5],
@@ -697,7 +820,7 @@ function renderEnsoChart() {
           pointRadius: 0,
         },
         {
-          label: "-0.5 °C threshold",
+          label: language("Umbral −0.5 °C", "−0.5 °C threshold"),
           data: thrNeg,
           borderColor: "rgba(56,189,248,0.4)",
           borderDash: [5, 5],
@@ -709,24 +832,48 @@ function renderEnsoChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+      plugins: { legend: { labels: { color: "#49534f", boxWidth: 12 } } },
       scales: {
-        x: { ticks: { color: "#94a3b8", maxTicksLimit: 10 }, grid: { display: false } },
-        y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
+        x: {
+          ticks: { color: "#59655d", maxTicksLimit: 10 },
+          grid: { display: false },
+        },
+        y: {
+          ticks: { color: "#59655d" },
+          grid: { color: "rgba(148,163,184,0.1)" },
+        },
       },
     },
   });
 }
 
 function renderDriftChart() {
+  const drift = state.anomalies?.drift;
+  el("drift-status").textContent = drift
+    ? [
+        drift.alert
+          ? language("Cambio detectado", "Change detected")
+          : language("Estable", "Stable"),
+        dateText(drift.window_end),
+        language("Tasa ", "Rate ") + fmtPct(drift.anomaly_rate),
+        language("Umbral ", "Threshold ") + fmtPct(drift.threshold),
+        "PSI " + fmtNum(drift.max_psi),
+      ].join(" · ")
+    : "—";
   const reasonsEl = document.getElementById("drift-reasons");
   const reasons = state.anomalies?.drift?.reasons || [];
-  reasonsEl.innerHTML = reasons.map((r) => `<span class="reason-pill">${r}</span>`).join("");
+  reasonsEl.innerHTML = reasons
+    .map((r) => `<span class="reason-pill">${r}</span>`)
+    .join("");
 
   if (!state.drift?.con_suelo) return;
   const labels = state.drift.con_suelo.map((d) => d.window_end.slice(0, 7));
-  const withSoil = state.drift.con_suelo.map((d) => +(d.anomaly_rate * 100).toFixed(2));
-  const noSoil = (state.drift.sin_suelo || []).map((d) => +(d.anomaly_rate * 100).toFixed(2));
+  const withSoil = state.drift.con_suelo.map(
+    (d) => +(d.anomaly_rate * 100).toFixed(2),
+  );
+  const noSoil = (state.drift.sin_suelo || []).map(
+    (d) => +(d.anomaly_rate * 100).toFixed(2),
+  );
   const maxPsi = state.drift.con_suelo.map((d) => +d.max_psi.toFixed(2));
 
   if (state.charts.drift) state.charts.drift.destroy();
@@ -736,26 +883,32 @@ function renderDriftChart() {
       labels,
       datasets: [
         {
-          label: "Anomaly rate (with soil, %)",
+          label: language(
+            "Con humedad del suelo (%)",
+            "With soil moisture (%)",
+          ),
           data: withSoil,
-          borderColor: "#ef4444",
+          borderColor: "#B05C42",
           borderWidth: 2,
           pointRadius: 1.5,
           yAxisID: "y",
         },
         {
-          label: "Anomaly rate (without soil, %)",
+          label: language(
+            "Sin humedad del suelo (%)",
+            "Without soil moisture (%)",
+          ),
           data: noSoil,
-          borderColor: "#a855f7",
+          borderColor: "#8870B8",
           borderDash: [4, 4],
           borderWidth: 1.6,
           pointRadius: 0,
           yAxisID: "y",
         },
         {
-          label: "Max PSI",
+          label: language("PSI máximo", "Max PSI"),
           data: maxPsi,
-          borderColor: "#38bdf8",
+          borderColor: "#38869A",
           borderWidth: 1.5,
           pointRadius: 0,
           yAxisID: "y1",
@@ -765,19 +918,30 @@ function renderDriftChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+      plugins: { legend: { labels: { color: "#49534f", boxWidth: 12 } } },
       scales: {
-        x: { ticks: { color: "#94a3b8", maxTicksLimit: 10 }, grid: { display: false } },
+        x: {
+          ticks: { color: "#59655d", maxTicksLimit: 10 },
+          grid: { display: false },
+        },
         y: {
           position: "left",
-          title: { display: true, text: "Anomaly rate (%)", color: "#ef4444" },
-          ticks: { color: "#ef4444" },
+          title: {
+            display: true,
+            text: language("Días inusuales (%)", "Unusual days (%)"),
+            color: "#B05C42",
+          },
+          ticks: { color: "#B05C42" },
           grid: { color: "rgba(148,163,184,0.1)" },
         },
         y1: {
           position: "right",
-          title: { display: true, text: "Max PSI", color: "#38bdf8" },
-          ticks: { color: "#38bdf8" },
+          title: {
+            display: true,
+            text: language("PSI máximo", "Max PSI"),
+            color: "#38869A",
+          },
+          ticks: { color: "#536073" },
           grid: { display: false },
         },
       },
@@ -790,6 +954,7 @@ function renderRankingChart() {
   const b = state.anomalies.baselines || {};
   document.getElementById("baselines-strip").innerHTML = [
     `Isolation Forest: ${fmtPct(state.anomalies.summary?.holdout_anomaly_rate)}`,
+    `El Niño · lift: ${fmtNum(state.anomalies.enso_lift?.lift)}×`,
     `Z-score: ${fmtPct(b.zscore_rate)}`,
     `IQR: ${fmtPct(b.iqr_rate)}`,
     `KNN: ${fmtPct(b.knn_rate)}`,
@@ -799,31 +964,40 @@ function renderRankingChart() {
     .join("");
 
   const sorted = [...(state.anomalies.summary?.by_region || [])].sort(
-    (a, b2) => b2.anomaly_rate - a.anomaly_rate
+    (a, b2) => b2.anomaly_rate - a.anomaly_rate,
   );
   if (state.charts.ranking) state.charts.ranking.destroy();
-  state.charts.ranking = new Chart(document.getElementById("region-ranking-chart"), {
-    type: "bar",
-    data: {
-      labels: sorted.map((r) => r.region),
-      datasets: [
-        {
-          label: "Holdout anomaly rate (%)",
-          data: sorted.map((r) => +(r.anomaly_rate * 100).toFixed(2)),
-          backgroundColor: sorted.map((r) => colorForRate(r.anomaly_rate)),
+  state.charts.ranking = new Chart(
+    document.getElementById("region-ranking-chart"),
+    {
+      type: "bar",
+      data: {
+        labels: sorted.map((r) => r.region),
+        datasets: [
+          {
+            label: language("Días inusuales (%)", "Unusual days (%)"),
+            data: sorted.map((r) => +(r.anomaly_rate * 100).toFixed(2)),
+            backgroundColor: sorted.map((r) => colorForRate(r.anomaly_rate)),
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: {
+            ticks: { color: "#59655d", maxRotation: 60, minRotation: 40 },
+            grid: { display: false },
+          },
+          y: {
+            ticks: { color: "#59655d" },
+            grid: { color: "rgba(148,163,184,0.1)" },
+          },
         },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { color: "#94a3b8", maxRotation: 60, minRotation: 40 }, grid: { display: false } },
-        y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
       },
     },
-  });
+  );
 }
 
 function renderRecentTable() {
@@ -831,7 +1005,10 @@ function renderRecentTable() {
   const onlyAnom = document.getElementById("only-anomalies").checked;
   const rows = [...(state.anomalies?.recent || [])]
     .filter((r) => (!onlyAnom ? true : r.is_anomaly))
-    .sort((a, b) => (a.date < b.date ? 1 : b.anomaly_score - a.anomaly_score));
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) || b.anomaly_score - a.anomaly_score,
+    );
 
   tbody.innerHTML = rows
     .slice(0, 120)
@@ -846,65 +1023,121 @@ function renderRecentTable() {
         <td class="mono">${fmtNum(r.z?.precip_7d, 2, true)}</td>
         <td class="mono">${fmtNum(r.z?.tmax, 2, true)}</td>
         <td class="mono">${fmtNum(r.z?.soil, 2, true)}</td>
-      </tr>`
+      </tr>`,
     )
     .join("");
 }
 
 async function bootstrap() {
-  const [status, enso, anomalies, drift, clusters, regionsResp, provResp, geoDep, geoProv] =
-    await Promise.all([
-      fetchJson("/api/status"),
-      fetchJson("/api/enso?start_year=2000"),
-      fetchJson("/api/anomalies"),
-      fetchJson("/api/drift"),
-      fetchJson("/api/clusters"),
-      fetchJson("/api/regions"),
-      fetchJson("/api/provinces?window_days=30"),
-      fetchJson("/api/geojson/departamentos"),
-      fetchJson("/api/geojson/provincias"),
-    ]);
+  const [
+    status,
+    enso,
+    anomalies,
+    drift,
+    regionsResp,
+    provResp,
+    geoDep,
+    geoProv,
+  ] = await Promise.all([
+    fetchJson("/api/status"),
+    fetchJson("/api/enso?start_year=2000"),
+    fetchJson("/api/anomalies"),
+    fetchJson("/api/drift"),
+    fetchJson("/api/regions"),
+    fetchJson("/api/provinces?window_days=30"),
+    fetchJson("/api/geojson/departamentos"),
+    fetchJson("/api/geojson/provincias"),
+  ]);
 
   state.status = status;
   state.enso = enso;
   state.anomalies = anomalies;
   state.drift = drift;
-  state.clusters = clusters;
+  state.profiles = {
+    region: regionsResp?.profile_model,
+    province: provResp?.profile_model,
+  };
   state.regions = regionsResp?.regions || [];
   state.provinces = provResp?.provinces || [];
   state.geoDep = geoDep;
   state.geoProv = geoProv;
 
-  const select = document.getElementById("region-select");
-  select.innerHTML = state.regions
-    .map((r) => `<option value="${r.region_code}">${r.region}</option>`)
-    .join("");
-  select.addEventListener("change", (e) => selectRegion(e.target.value));
-
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.layer = btn.dataset.layer;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderMapLayer();
-    });
-  });
-
-  document.getElementById("only-anomalies").addEventListener("change", renderRecentTable);
-  document.getElementById("lang-toggle").addEventListener("click", () => {
-    state.lang = state.lang === "en" ? "es" : "en";
-    applyLanguage();
-  });
-
-  renderBanner();
-  renderKpis();
-  initMap();
-  renderClustersAndPca();
-  renderEnsoChart();
-  renderDriftChart();
-  renderRankingChart();
-  renderRecentTable();
-  await selectRegion(state.selectedRegionCode);
+  state.windowEnd = provResp?.window_end;
+  el("region-select").replaceChildren(
+    ...state.regions.map((r) => new Option(r.region, r.region_code)),
+  );
+  el("region-select").onchange = (e) => chooseRegion(e.target.value, true);
+  el("province-select").onchange = (e) => chooseProvince(e.target.value);
+  el("country").onclick = () => chooseRegion(state.region.region_code, false);
+  document.querySelectorAll("[data-layer]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        state.layer = b.dataset.layer;
+        renderMapLayer();
+      }),
+  );
+  document.querySelectorAll("[data-view]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        document.querySelectorAll("[data-view]").forEach((other) => {
+          other.classList.toggle("active", other === b);
+          other.setAttribute("aria-pressed", String(other === b));
+        });
+        document
+          .querySelectorAll("[data-panel]")
+          .forEach(
+            (panel) => (panel.hidden = panel.dataset.panel !== b.dataset.view),
+          );
+        for (const chart of Object.values(state.charts)) chart?.resize();
+      }),
+  );
+  el("basis").onchange = (e) => {
+    state.basis = e.target.value;
+    renderKpis();
+    renderSelection();
+  };
+  el("only-anomalies").onchange = renderRecentTable;
+  el("lang-toggle").onclick = () => {
+    state.lang = language("en", "es");
+    translate();
+    renderSelection();
+  };
+  if (window.L) initMap();
+  else {
+    const link = document.createElement("a");
+    link.href = "/static/atlas.html";
+    link.textContent = language(
+      "Abrir el mapa sin cartografía de fondo →",
+      "Open map without base tiles →",
+    );
+    el("peru-map").append(link);
+  }
+  const params = new URLSearchParams(location.search),
+    p = state.provinces.find(
+      (item) => item.province_code === params.get("province"),
+    );
+  const code = p?.region_code || params.get("region");
+  translate();
+  chooseRegion(code || "PE-PIU", Boolean(code));
+  if (p) chooseProvince(p.province_code);
 }
-
+function translate() {
+  document.documentElement.lang = state.lang;
+  document
+    .querySelectorAll("[data-i18n]")
+    .forEach((n) => (n.textContent = t(n.dataset.i18n)));
+  el("lang-toggle").textContent = language("EN", "ES");
+  el("demo-banner").classList.toggle("hidden", !state.status?.demo_mode);
+  el("demo-banner-text").textContent = language(
+    "Algunos informes son de demostración o están pendientes.",
+    "Some reports are pending or use demo data.",
+  );
+  renderKpis();
+  if (window.Chart) {
+    renderEnsoChart();
+    renderDriftChart();
+    renderRankingChart();
+  }
+  renderRecentTable();
+}
 bootstrap();
