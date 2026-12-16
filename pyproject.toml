@@ -7,7 +7,7 @@ name = "nino-radar-peru"
 version = "0.1.0"
 description = "Radar de impacto de El Niño por región del Perú"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 [tool.setuptools.packages.find]
 where = ["src"]

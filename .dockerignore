@@ -7,3 +7,6 @@ __pycache__
 data/raw
 data/processed/provinces_daily
 data/processed/climate_regions_nasa_monthly.csv
+
+models/runs
+models/distribution

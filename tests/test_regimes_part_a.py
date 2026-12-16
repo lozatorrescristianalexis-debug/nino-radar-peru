@@ -91,11 +91,13 @@ def test_profiles_clustering_reduction() -> None:
     not (PROCESSED_DIR / "climate_regions_daily.csv.gz").exists(),
     reason="Datasets procesados aún no generados",
 )
-def test_train_and_clusters_report() -> None:
+def test_train_and_clusters_report(tmp_path) -> None:
     """Verifica que fit_and_save_regimes genere reports/clusters.json correctamente."""
-    report = fit_and_save_regimes(PROJECT_ROOT)
+    (tmp_path / "data").symlink_to(PROJECT_ROOT / "data")
+    (tmp_path / "configs").symlink_to(PROJECT_ROOT / "configs")
+    report = fit_and_save_regimes(tmp_path)
     assert report["schema_version"] == 1
     assert "regions" in report
     assert len(report["regions"]) == 25
-    assert (PROJECT_ROOT / "reports" / "clusters.json").exists()
+    assert (tmp_path / "reports" / "clusters.json").exists()
 

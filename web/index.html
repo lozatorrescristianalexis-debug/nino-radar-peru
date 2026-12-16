@@ -39,6 +39,7 @@
     </div>
 
     <div class="header-right">
+      <a class="btn-outline" href="/static/models.html" data-i18n="modelsLink">Model evaluation</a>
       <div id="enso-badge" class="enso-badge neutral">
         <span class="enso-badge-label" data-i18n="ensoStatus">ENSO Status</span>
         <strong id="enso-badge-phase">Loading…</strong>
@@ -100,7 +101,7 @@
               Recent Score
             </button>
             <button class="tab-btn" data-layer="provinces" data-i18n="layerProvinces">
-              195 Provinces (30d Rain)
+              Provincial anomaly alerts
             </button>
           </div>
         </div>
@@ -119,6 +120,7 @@
           <select id="region-select" class="select-input" aria-label="Select region"></select>
         </div>
 
+        <p id="local-result" class="muted"></p>
         <div class="inspector-stats">
           <div class="mini-stat">
             <span data-i18n="statCluster">Cluster</span>

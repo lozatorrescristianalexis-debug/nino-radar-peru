@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model evaluation · Niño Radar Peru</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/models.js"></script>
+</head>
+<body>
+<header class="topbar"><h1>Model evaluation</h1><a class="btn-outline" href="/">Return to map</a></header>
+<main class="container">
+  <article class="card"><h2>Active release</h2><p id="release" role="status">Loading models…</p>
+    <label>Territorial level <select class="select-input" id="level"><option value="region">Region</option><option value="province">Province</option></select></label>
+    <label>Territory <select class="select-input" id="territory"></select></label>
+  </article>
+  <article class="card"><h2>Local anomaly detector</h2><p id="prediction"></p>
+    <p>Validation compares the alert rate on observed days and sensitivity to an artificial heat perturbation.</p>
+    <table><thead><tr><th>Candidate</th><th>Alert rate</th><th>Heat stress detection</th></tr></thead><tbody id="detectors"></tbody></table>
+  </article>
+  <article class="card"><h2>Climate profiles</h2><p id="profile"></p>
+    <table><thead><tr><th>Candidate</th><th>Coverage</th><th>Silhouette</th><th>Stability (ARI)</th></tr></thead><tbody id="clusters"></tbody></table>
+  </article>
+</main>
+</body></html>

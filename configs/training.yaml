@@ -1,0 +1,10 @@
+seed: 42
+validation_start: '2018-01-01'
+min_training_days: 730
+reference_size: 1024
+alert_quantile: 0.98
+neighbors: [5, 20]
+forest_trees: [32, 64]
+clusters: [2, 3, 4, 5]
+dbscan_eps: [0.6, 1.2, 2.0]
+min_cluster_coverage: 0.8

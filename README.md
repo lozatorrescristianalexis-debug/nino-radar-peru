@@ -1,6 +1,24 @@
 # nino-radar-peru
 Radar de impacto de El Niño por región del Perú: aprendizaje no supervisado con despliegue y CI/CD automatizados.
 
+## Recorrido de la segunda unidad
+
+1. [Informe técnico y guion de exposición de 23 minutos](docs/SEGUNDA_UNIDAD.md)
+2. [Dataset y catálogo de variables](docs/DATA_CATALOG.md)
+3. [Entrenamiento territorial](src/nino_radar/pipelines/train.py), [algoritmos](src/nino_radar/models/) y [configuración](configs/training.yaml)
+4. [Métricas](src/nino_radar/metrics/) y [selección](src/nino_radar/selection/)
+5. [Versión activa](reports/active.json), [modelos para la exposición](models/distribution/) y [mantenimiento e integración continua](maintenance/README.md)
+
+Con Python 3.12, instalar y arrancar desde la raíz:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+uvicorn nino_radar.api.app:app --port 8000
+```
+
+Abrir el [radar local](http://localhost:8000/) y elegir **Model evaluation** para comparar candidatos, inspeccionar una provincia y comprobar su versión. La aplicación incluye predicciones verificadas. Para reproducir el entrenamiento completo ejecutar `python train_all.py`.
+
 ## Datos procesados (`data/processed/`)
 
 Consulta el diccionario completo de columnas y guía de uso por rol (incluyendo las 195 provincias) en [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md).
