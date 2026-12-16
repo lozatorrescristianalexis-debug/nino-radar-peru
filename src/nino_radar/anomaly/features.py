@@ -6,7 +6,7 @@ import pandas as pd
 ANOMALY_VARIABLES = ["z_tmax", "z_tmin", "z_precip_7d", "z_precip_30d", "z_soil"]
 
 
-def _ajustar_climatologia(
+def ajustar_climatologia(
     frame: pd.DataFrame,
     fit_start: str = "2000-01-01",
     fit_end: str = "2024-06-30",
@@ -52,7 +52,7 @@ def _ajustar_climatologia(
     }
 
 
-def _aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
+def aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
     data = frame.copy()
     data["date"] = pd.to_datetime(data["date"])
     data = data.sort_values(["region_code", "date"]).reset_index(drop=True)
@@ -81,24 +81,12 @@ def _aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFram
     return data
 
 
-def ajustar_climatologia(
-    frame: pd.DataFrame,
-    fit_start: str = "2000-01-01",
-    fit_end: str = "2024-06-30",
-) -> dict:
-    return _ajustar_climatologia(frame, fit_start, fit_end)
-
-
-def aplicar_climatologia(frame: pd.DataFrame, climatology: dict) -> pd.DataFrame:
-    return _aplicar_climatologia(frame, climatology)
-
-
 def construir_features(
     frame: pd.DataFrame,
     climatology: dict,
     variables: list[str] | tuple[str, ...] | None = None,
 ) -> pd.DataFrame:
-    data = _aplicar_climatologia(frame, climatology)
+    data = aplicar_climatologia(frame, climatology)
     columns = ["date", "region_code", "region", *ANOMALY_VARIABLES]
     result = data[columns].copy()
     result[ANOMALY_VARIABLES] = result[ANOMALY_VARIABLES].replace(

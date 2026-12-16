@@ -29,7 +29,7 @@ El verificador carga el ganador de cada territorio, recalcula las predicciones c
 ## Reentrenar y revertir
 
 1. Revisar el catálogo, los datos procesados y los cortes. El histórico provincial completo está particionado por región. Para reconstruir datos desde origen, consultar el [catálogo](../docs/DATA_CATALOG.md) y suministrar los activos locales originales a `python -m nino_radar.data.pipeline --lenguajes-dir RUTA`. El calendario de entrenamiento utiliza la última instantánea incorporada al repositorio.
-2. Ejecutar `python train_all.py`. Cada ejecución escribe en un directorio nuevo. Un fallo de cobertura o reproducción impide cambiar el puntero activo. El directorio parcial permite investigar el error.
+2. Ejecutar `python -m nino_radar.pipelines.train`. Cada ejecución escribe en un directorio nuevo. Un fallo de cobertura o reproducción impide cambiar el puntero activo. El directorio parcial permite investigar el error.
 3. Abrir la pantalla **Model evaluation**, seleccionar una provincia y comparar el código de versión con `reports/active.json`.
 4. Para revertir, restaurar los archivos del release anterior bajo `models/runs/<versión>/` y `reports/territorial/<versión>/`, conservar el dataset correspondiente y ejecutar `python maintenance/release.py activate --version ID`. El comando verifica antes de activar. Para reflejar esa reversión en Render, publicar el cambio de puntero en la rama conectada.
 5. Ante una alerta de drift, comprobar primero fecha, cobertura, estacionalidad y posibles cambios de fuente. Comparar el detector local con la referencia regional. Una alerta por distribución merece revisión antes de modificar umbrales.
@@ -44,7 +44,7 @@ python3.12 -m venv /tmp/radar-reference-env
 PYTHONPATH=src /tmp/radar-reference-env/bin/python -m nino_radar.anomaly.drift --output reports/drift.json
 ```
 
-Para regenerar los informes científicos regionales de referencia existe `maintenance/train_regional_reference.py`. Utilizar el entorno de la referencia con las demás dependencias de la aplicación y conservar el bundle anterior antes de regenerarlo. La operación semanal territorial utiliza `train_all.py`.
+Para regenerar los informes científicos regionales de referencia existe `maintenance/train_regional_reference.py`. Utilizar el entorno de la referencia con las demás dependencias de la aplicación y conservar el bundle anterior antes de regenerarlo. La operación semanal territorial utiliza `python -m nino_radar.pipelines.train`.
 
 ## Comprobar un servicio
 
