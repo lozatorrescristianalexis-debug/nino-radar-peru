@@ -14,7 +14,6 @@ Radar de impacto de El Niño por región y provincia del Perú. Aprendizaje **no
 | **Aplicación en producción** | https://nino-radar-peru.onrender.com |
 | **Documentación de la API (Swagger)** | https://nino-radar-peru.onrender.com/docs |
 | **Estado del servicio** | https://nino-radar-peru.onrender.com/health |
-| **Informe técnico y guion de exposición (23 min)** | [`docs/SEGUNDA_UNIDAD.md`](docs/SEGUNDA_UNIDAD.md) |
 | **Manual de mantenimiento e integración continua** | [`maintenance/README.md`](maintenance/README.md) |
 | **Catálogo de datos** | [`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md) |
 | **Video de la exposición** | PENDIENTE: agregar la URL después de la grabación |
