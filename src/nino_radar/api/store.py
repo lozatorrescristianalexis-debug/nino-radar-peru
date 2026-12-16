@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 from fastapi import HTTPException
+
+from .provincial_summary import provincial_summary
 
 
 def _clean_records(df: pd.DataFrame) -> list[dict[str, Any]]:
@@ -119,13 +122,22 @@ class RadarStore:
         return self.read_report(f"territorial/{version}/results.json", "territorial models")
 
     def attach_models(self, records, level):
-        if not (self.reports_dir / "active.json").exists():
-            return
-        release = self.active_models()
+        release = self.active_models() if (self.reports_dir / "active.json").exists() else None
+        territories = release["territories"][level] if release else {}
+        if level == "region" and (self.processed_dir / "provinces_metadata.csv").exists():
+            models = release["territories"]["province"] if release else {}
+            by_region = defaultdict(list)
+            for province in self.provinces_meta_df().itertuples(index=False):
+                by_region[province.region_code].append(models.get(province.province_code, {}))
+            for record in records:
+                record["provincial_summary"] = provincial_summary(by_region[record["region_code"]])
         for record in records:
-            row = release["territories"][level].get(record[level + "_code"])
+            row = territories.get(record[level + "_code"], {})
+            for key in ("cluster", "pc1", "pc2"):
+                record[key] = row.get(key)
             if row:
                 record["local_model"] = {
                     key: value for key, value in row.items() if key != "validation"
                 }
                 record["local_model"]["version"] = release["version"]
+        return release["regimes"][level] if release else None
